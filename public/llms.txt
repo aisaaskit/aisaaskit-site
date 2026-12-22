@@ -1,22 +1,23 @@
 # AISaaS Kit
 
-> Coding-agent-first TypeScript runtime, delivery CLI (`aisaaskit`) and Control Plane for AI SaaS on Cloudflare Workers.
+> Coding-agent-first TypeScript SDK (`@aisaaskit/kit`), delivery CLI (`aisaaskit`) and Control Plane for AI SaaS. Cloudflare Workers is the built-in deployment adapter today; the Web-Standard runtime and SQL/storage/KV adapters are portable for Node and future deploy targets such as Vercel.
 
 ## Install & Connect
 - Global CLI: `npm i -g aisaaskit`
 - Project scaffolder: `npm create aisaaskit@latest my-app`
-- Official skills (9 workflows): `aisaaskit skill install --global --agent all`
+- Official skills (9 workflows, L1–L4): `aisaaskit skill install --global --agent all`
 - Read-only MCP config: `aisaaskit mcp config --client claude`
 - Control Plane Dashboard: https://dashboard.aisaaskit.app
 - Coding agent entry file: https://aisaaskit.app/SKILL.md
 
 ## Documentation
-- [Coding agent instructions](https://aisaaskit.app/SKILL.md): Progressive schema discovery, full lifecycle workflow and strict human approval boundaries.
+- [Coding agent instructions](https://aisaaskit.app/SKILL.md): Progressive schema discovery, full closed-loop workflow and strict human approval boundaries.
 - [Quickstart](https://aisaaskit.app/docs): Coding-agent-first setup and local CLI fallback.
-- [Agent workflows](https://aisaaskit.app/docs/workflows): Six ready-to-copy prompt recipes, human-vs-agent guardrails and all 9 official skills.
+- [Agent workflows](https://aisaaskit.app/docs/workflows): Seven ready-to-copy prompt recipes, human-vs-agent guardrails and all 9 official skills.
 - [CLI reference](https://aisaaskit.app/docs/cli): Pre-build discovery, commands, MCP, JSON results and exit codes 0..9.
-- [Runtime](https://aisaaskit.app/docs/kit): SQL adapters, tenant storage, AI routing, identity, billing and extractors.
+- [Runtime](https://aisaaskit.app/docs/kit): Portable SQL/KV/R2/S3 adapters, AI routing, first-party `/e` tracking with QA isolation, Managed Modules, Astro UI blocks and extractors.
 - [Agents](https://aisaaskit.app/docs/agent): Protocol v2 streaming, approvals, WorkspaceFS, auto-compaction and bubblewrap isolation.
-- [Evaluation & Control Plane](https://aisaaskit.app/docs/evals): Canary evals, dynamic gateway routing, walkthroughs and Growth Ops.
+- [Evaluation & Control Plane](https://aisaaskit.app/docs/evals): Canary evals, dynamic gateway routing, walkthroughs and LoopLogs.
+- [Growth, distribution & L4 evolution](https://aisaaskit.app/docs/growth): Multi-site audit, 8D diagnosis, 4-layer economics, observation-window experiments, distribution & IndexNow attribution, and L1–L4 self-evolution.
 - [Packages](https://aisaaskit.app/packages): Published npm modules (`aisaaskit`, `create-aisaaskit`, `@aisaaskit/*`) and all 9 agent skills.
 - [Playground](https://aisaaskit.app/playground): Generate commands and TypeScript locally in the browser.

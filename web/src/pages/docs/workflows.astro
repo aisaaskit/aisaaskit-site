@@ -10,7 +10,7 @@ const recipes = [
     title: '1. Discover & launch a new SaaS from scratch',
     skills: 'aisaas-site-discovery → aisaas-dev',
     prompt:
-      'Use aisaaskit discover brief to validate "invoice extractor" and compare demand, SERP competitors, pain points and domain availability. Once I approve a direction, scaffold a tool-first Worker with aisaaskit app init, export an AppGraph baseline and run aisaaskit app verify --json.',
+      'Use aisaaskit discover brief to validate "invoice extractor" and compare demand, SERP competitors, pain points and domain availability. Once I approve a direction, scaffold a tool-first app with aisaaskit app init, export an AppGraph baseline and run aisaaskit app verify --json.',
     commands: `aisaaskit discover brief "invoice extractor" --json
 aisaaskit discover domain invoicepilot.app --json
 aisaaskit app init invoicepilot --template tool-first --json
@@ -64,8 +64,19 @@ aisaaskit growth change log --help
 aisaaskit growth experiment create --help`,
   },
   {
+    id: 'distribution',
+    title: '6. Track promotion launches, SEO guards & IndexNow',
+    skills: 'aisaas-growth-ops · promote · seo-geo-component-guard',
+    prompt:
+      'Audit all 12 static SEO/GEO guards with aisaaskit qa seo --json, register our launch directory and newsletter submissions via aisaaskit growth distribution add, check directory gaps with aisaaskit promote gap and preview IndexNow URL submission.',
+    commands: `aisaaskit qa seo --json
+aisaaskit growth distribution add --app my-app --env production --channel directory --target-name "AI Tools Directory" --submitted-url https://my-app.example --status submitted --json
+aisaaskit promote gap --help
+aisaaskit growth indexnow --app my-app --env production --urls https://my-app.example/ --dry-run --json`,
+  },
+  {
     id: 'release',
-    title: '6. Reviewed production release',
+    title: '7. Reviewed production release',
     skills: 'aisaas-dev',
     prompt:
       'Verify sandbox is green, generate a production deployment plan with aisaaskit deploy plan --env production --json, summarize the commit, migrations and build proof, and STOP to wait for my explicit production approval token before pushing.',
@@ -119,7 +130,7 @@ const guardrails = [
 
 <Docs
   heading="Agent workflows"
-  description="Six ready-to-copy prompt recipes, human-vs-agent approval guardrails and all nine official skills for building and operating AI SaaS with a coding agent."
+  description="Seven ready-to-copy prompt recipes, human-vs-agent approval guardrails and all nine official skills for building and operating AI SaaS with a coding agent."
 >
   <p>
     Equip your agent once with{' '}
@@ -128,10 +139,11 @@ const guardrails = [
     , <code>cursor</code>, <code>antigravity</code> or <code>all</code>), sign
     in to{' '}
     <a href="https://dashboard.aisaaskit.app">dashboard.aisaaskit.app</a>, then
-    paste any recipe below.
+    paste any recipe below. For deep dives on funnels, distribution and L4
+    evolution, see <a href="/docs/growth">Growth &amp; evolution →</a>.
   </p>
 
-  <h2>Six prompt recipes</h2>
+  <h2>Seven prompt recipes</h2>
   {recipes.map((recipe) => (
     <section id={recipe.id}>
       <h3>{recipe.title}</h3>

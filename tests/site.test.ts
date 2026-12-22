@@ -42,6 +42,11 @@ describe('CLI builder', () => {
       expect(cmd).not.toContain('npm i -g @aisaaskit/cli')
       expect(cmd).not.toMatch(/(^|\n)aisaas /)
     }
+    expect(examples).toHaveLength(5)
+    expect(examples.map(([name]) => name)).toContain('Agent + Sandbox (SDK)')
+    expect(examples.map(([name]) => name)).toContain(
+      'Edge Runtime + Tracking (SDK)',
+    )
   })
   it('matches the mounted capabilities and release settings', () => {
     const { commands, code } = build('report-app', true, 6, 0.12, true)
@@ -112,11 +117,12 @@ describe('published contracts', () => {
     expect(skills).toHaveLength(9)
     expect(Object.values(EXIT_CODES)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
   })
-  it('lists every canonical page once including /docs/workflows', () => {
+  it('lists every canonical page once including /docs/workflows and /docs/growth', () => {
     const xml = readFileSync('public/sitemap.xml', 'utf8')
     const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])
-    expect(locs).toHaveLength(9)
+    expect(locs).toHaveLength(10)
     expect(locs).toContain('https://aisaaskit.app/docs/workflows')
+    expect(locs).toContain('https://aisaaskit.app/docs/growth')
     expect(locs).toEqual(
       ['/', ...links.map((l) => l.href)].map(
         (p) => 'https://aisaaskit.app' + p,
@@ -126,6 +132,7 @@ describe('published contracts', () => {
     expect(skillDoc).toContain('npm i -g aisaaskit')
     expect(skillDoc).toContain('npm create aisaaskit@latest my-app')
     expect(skillDoc).toContain('https://dashboard.aisaaskit.app')
+    expect(skillDoc).toContain('https://aisaaskit.app/docs/growth')
     expect(skillDoc).not.toContain('npm i -g @aisaaskit/cli')
     expect(skillDoc).not.toMatch(/```sh[\s\S]*?&&[\s\S]*?```/)
   })

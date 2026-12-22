@@ -3,8 +3,17 @@ import Docs from '../../layouts/Docs.astro'
 import Code from '../../components/Code.astro'
 ---
 
-<Docs description="Use individual Kit modules inside a Worker or an existing TypeScript service. Pick the adapters that match your database, object store and identity provider.">
+<Docs description="Portable Web-Standard TypeScript modules with swappable SQL, storage, AI routing, first-party tracking, Managed Modules and Astro UI blocks.">
   <Code code="npm i @aisaaskit/kit @aisaaskit/core" />
+  <p>
+    <code>@aisaaskit/kit</code> is built on portable Web-Standard{' '}
+    <code>Request</code>/<code>Response</code> handlers and swappable storage
+    adapters. Cloudflare Workers is the first-class built-in deployment adapter
+    today, while the same application and agent code runs in Node.js or
+    containers and is structured so additional deployment adapters (such as
+    Vercel) can plug into the same contract without rewriting business logic.
+  </p>
+
   <h2>SQL and key-value adapters</h2>
   <p>
     Import factories from <code>@aisaaskit/kit/adapters</code>. A{' '}
@@ -39,6 +48,7 @@ export function sessions(db: D1DatabaseLike) {
   return createSqlAgentSessionStore(createCloudflareD1Adapter(db))
 }`}
   />
+
   <h2 id="storage">Tenant storage</h2>
   <p>
     Use <code>createCloudflareR2Storage</code> or{' '}
@@ -63,35 +73,106 @@ export function reportKey(owner: string) {
     a column migration. Choose the <a href="/playground">D1 SQL preset</a> to
     require a database binding.
   </p>
+
   <h2 id="routing">AI Router</h2>
   <p>
     Use <code>createDynamicAiRouter</code> from <code>@aisaaskit/kit/ai</code>{' '}
-    to resolve a route for an actor. Choose a primary model and ordered
-    fallbacks. The OpenAI-compatible transport can point at OpenRouter or
-    Cloudflare AI Gateway. Configure provider credentials on the server and
-    enforce the run budget with <code>maxCostUsd</code>.
+    to resolve a route for an actor with TTL caching, Control Plane overrides,
+    ordered fallbacks and zero-throw local fallback. The OpenAI-compatible
+    transport can point at OpenRouter or Cloudflare AI Gateway. Configure
+    provider credentials on the server and enforce the run budget with{' '}
+    <code>maxCostUsd</code>.
   </p>
-  <h2>Identity and billing</h2>
+
+  <h2 id="tracking">First-party tracking &amp; QA isolation</h2>
   <p>
-    Use <code>/auth</code> for session and API-key utilities or{' '}
-    <code>/auth-bridge</code> for verified Better Auth, Clerk, Supabase and JWT
-    identities. In <code>/billing</code>, verify Stripe or Paddle webhooks with{' '}
-    <code>verifyAndNormalizeBillingWebhook</code> before updating access. Define
-    plan limits with <code>defineEntitlements</code> from{' '}
-    <code>/entitlements</code>.
+    Mount the same-origin <code>POST /e</code> collector with{' '}
+    <code>createTrackingRoutes</code> from{' '}
+    <code>@aisaaskit/kit/tracking</code> and initialize the client with{' '}
+    <code>createBrowserTracker</code> / <code>getBrowserTracker</code> from{' '}
+    <code>@aisaaskit/kit/browser</code>. Server-side environment bindings
+    authoritatively stamp <code>env</code> and <code>project_id</code>, while{' '}
+    <code>classifyTraffic</code> and <code>isQaSession</code> automatically
+    isolate <code>?utm_source=qa</code>, <code>internal=1</code> and{' '}
+    <code>X-AISaaS-QA: 1</code> traffic as <code>is_internal: true</code> so
+    browser walkthroughs never skew real funnel metrics.
   </p>
-  <h2>SEO, extractors and templates</h2>
+  <Code
+    label="tracking.ts"
+    code={`import { createTrackingRoutes } from '@aisaaskit/kit/tracking'
+import { tracking } from '../shared/tracking'
+
+export function mountTracking(app: Hono) {
+  createTrackingRoutes(app, {
+    projectId: 'my-app',
+    events: tracking.events,
+  })
+}`}
+  />
+
+  <h2 id="managed-modules">Managed Modules (zero-eject upgrades)</h2>
+  <p>
+    Four high-risk platform subsystems can stay SDK-managed instead of being
+    copied into userland code: <code>commerce</code> (
+    <code>@aisaaskit/kit/commerce</code>), <code>tracking-server</code> (
+    <code>@aisaaskit/kit/tracking</code>), <code>tracking-browser</code> (
+    <code>@aisaaskit/kit/browser</code>) and <code>billing-ui</code> (
+    <code>@aisaaskit/kit/billing-ui</code>). Keeping them managed lets{' '}
+    <code>aisaaskit app upgrade --apply --json</code> deliver security, webhook
+    and protocol fixes automatically. <code>aisaaskit app verify --json</code>{' '}
+    audits managed status and flags shadowed primitives or ejected drift.
+  </p>
+  <Code
+    label="Upgrade managed SDK modules"
+    code={`aisaaskit app upgrade --dry-run --json
+aisaaskit app upgrade --apply --install --json
+aisaaskit app verify --json`}
+  />
+
+  <h2 id="blocks">Built-in Astro UI &amp; SEO/GEO blocks</h2>
+  <p>
+    The <code>tool-first</code> template ships zero-JS-first Astro components
+    split into application blocks and answer-engine SEO/GEO blocks:
+  </p>
+  <dl>
+    <div>
+      <dt>Agent &amp; billing blocks</dt>
+      <dd>
+        <code>AgentChat.astro</code> (refreshed in-place via{' '}
+        <code>aisaaskit app add agent --update-ui --json</code> without touching{' '}
+        <code>server/agent.ts</code>), <code>PricingTable.astro</code>,{' '}
+        <code>QuotaBar.astro</code>, <code>UpgradeDialog.astro</code>,{' '}
+        <code>JobProgress.astro</code> and <code>FeedbackCard.astro</code>.
+      </dd>
+    </div>
+    <div>
+      <dt>SEO/GEO &amp; layout blocks</dt>
+      <dd>
+        <code>AnswerCard.astro</code>, <code>ComparisonTable.astro</code>,{' '}
+        <code>FaqAccordion.astro</code> (synced to{' '}
+        <code>buildFaqPageJsonLd</code>), <code>RelatedLinks.astro</code>,{' '}
+        <code>ResponsivePicture.astro</code> and <code>ResultSpacer.astro</code>{' '}
+        (prevents CLS).
+      </dd>
+    </div>
+  </dl>
+
+  <h2>Identity, billing &amp; extractors</h2>
+  <p>
+    Use <code>@aisaaskit/kit/auth</code> for session and API-key utilities or{' '}
+    <code>@aisaaskit/kit/auth-bridge</code> for verified Better Auth, Clerk,
+    Supabase and JWT identities. In <code>@aisaaskit/kit/billing</code> and{' '}
+    <code>@aisaaskit/kit/commerce</code>, verify Stripe or Paddle webhooks
+    before updating access, and define plan limits with{' '}
+    <code>defineEntitlements</code> from <code>@aisaaskit/kit/entitlements</code>
+    .
+  </p>
   <p>
     Build canonical and social tags with <code>buildPageHeadMeta</code> and{' '}
-    <code>renderPageHeadHtml</code> from <code>@aisaaskit/kit/seo</code>. The
-    template renders AnswerCard, ComparisonTable and RelatedLinks into HTML.
-    Pass the visible FAQ items to <code>buildFaqPageJsonLd</code> so search
-    engines see the same answers as readers.
-  </p>
-  <p>
-    Use <code>aisaaskit app init --with extractors</code> (or{' '}
+    <code>renderPageHeadHtml</code> from <code>@aisaaskit/kit/seo</code>. Pass{' '}
+    <code>--with extractors</code> to <code>app init</code> (or install{' '}
     <code>@aisaaskit/extractors</code>) to ingest video, transcripts, comments
-    and web pages for analysis, or pass <code>--template game-portal</code> for
-    HTML5 portals alongside <code>@aisaaskit/plugin-game</code>.
+    and web pages, or pass <code>--template game-portal</code> for HTML5 portals
+    alongside <code>@aisaaskit/plugin-game</code>.
   </p>
 </Docs>

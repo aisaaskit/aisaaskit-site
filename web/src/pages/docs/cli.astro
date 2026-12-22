@@ -41,9 +41,11 @@ const reasons = [
   />
   <h2 id="release">What changed in v0.2.23</h2>
   <p>
-    For a documentation site or a Worker without demo billing and database
+    For a documentation site or a lean app without demo billing and database
     bindings, start with <code>--minimal</code>. Use <code>--only</code> to
-    install one skill in the current project.
+    install one skill in the current project. Cloudflare Workers is the
+    first-class built-in deploy adapter today; the portable runtime contract is
+    designed to accommodate future adapters such as Vercel.
   </p>
   <Code
     code={

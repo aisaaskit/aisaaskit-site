@@ -59,12 +59,21 @@ export const links = [
   [
     '/docs/workflows',
     'Agent workflows',
-    'Six prompt recipes, approval guardrails and all 9 skills.',
+    'Seven prompt recipes, approval guardrails and all 9 skills.',
   ],
   ['/docs/cli', 'CLI reference', 'Inspect commands and handle failures.'],
-  ['/docs/kit', 'Kit runtime', 'Choose storage, auth and AI adapters.'],
+  [
+    '/docs/kit',
+    'Kit runtime',
+    'Portable SQL, storage, AI, tracking, managed modules and UI blocks.',
+  ],
   ['/docs/agent', 'Agents & sandbox', 'Stream runs and approve tool calls.'],
   ['/docs/evals', 'Evals & delivery', 'Test behavior before a release.'],
+  [
+    '/docs/growth',
+    'Growth & evolution',
+    '8D diagnosis, experiments, distribution, SEO/IndexNow and L1–L4 loops.',
+  ],
   ['/packages', 'Packages', 'Browse npm modules and coding skills.'],
   ['/playground', 'Playground', 'Configure an agent in your browser.'],
 ].map(([href, title, description]) => ({ href, title, description }))
@@ -124,7 +133,7 @@ export const faq = [
   {
     question: 'Can I use Kit outside Cloudflare Workers?',
     answer:
-      'Yes. Import individual TypeScript modules and supply compatible adapters. For example, a Node.js service can use PostgreSQL for sessions and S3-compatible object storage. The tool-first deployment path targets Workers.',
+      'Yes. Cloudflare Workers is the first-class built-in deploy adapter today, while @aisaaskit/kit is built on portable Web-Standard Request/Response handlers and swappable adapters (D1, Node SQLite, PostgreSQL, MySQL, R2/S3 and KV/Redis). You can run Kit in Node.js or containers today, and future deploy adapters such as Vercel plug into the same contract without rewriting app or agent logic.',
   },
   {
     question: 'When do I need the sandbox runner?',

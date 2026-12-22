@@ -82,9 +82,19 @@ const head = renderPageHeadHtml(
           AISaaS Kit
         </a>
         <nav aria-label="Footer">
-          {[links[0], links[1], links[6], links[7]].map((item) => (
-            <a href={item.href}>{item.title}</a>
-          ))}
+          {links
+            .filter((item) =>
+              [
+                '/docs',
+                '/docs/workflows',
+                '/docs/growth',
+                '/packages',
+                '/playground',
+              ].includes(item.href),
+            )
+            .map((item) => (
+              <a href={item.href}>{item.title}</a>
+            ))}
           <a href="https://dashboard.aisaaskit.app">Dashboard ↗</a>
           <a href="/SKILL.md">SKILL.md</a>
           <a href="/llms.txt">llms.txt</a>

@@ -4,7 +4,7 @@ import Code from '../../components/Code.astro'
 import { createCmd, install, baseline, verify } from '../../../../public/js/builder.js'
 
 const starterPrompt =
-  'Read https://aisaaskit.app/SKILL.md and use aisaaskit to build a Cloudflare Workers AI SaaS app with an approval-gated agent copilot, verify contracts, run evals, and walk through sandbox.'
+  'Read https://aisaaskit.app/SKILL.md and use aisaaskit to build an AI SaaS app with an approval-gated agent copilot, verify contracts, run evals, and walk through sandbox.'
 ---
 
 <Docs description="Equip Claude Code, Codex, Cursor or Antigravity with AISaaS Kit in three steps, or run the CLI manually for local development.">
@@ -12,7 +12,9 @@ const starterPrompt =
   <p>
     AISaaS Kit is designed for coding agents first. Every CLI command returns
     structured JSON with exit codes <code>0..9</code>, progressive schema
-    discovery and explicit approval boundaries.
+    discovery and explicit approval boundaries. Cloudflare Workers is the
+    built-in deploy adapter today, while the runtime and storage adapters stay
+    portable on Web Standards.
   </p>
 
   <h3>1. Install the unified CLI</h3>
@@ -57,8 +59,8 @@ aisaaskit whoami --env sandbox --json`}
   <Code label="Starter prompt" code={starterPrompt} />
   <p>
     Want specialized prompts for market discovery, dynamic AI routing, targeted
-    QA repair or growth audits? See{' '}
-    <a href="/docs/workflows">Agent workflows (6 prompt recipes) →</a>.
+    QA repair, distribution attribution or growth audits? See{' '}
+    <a href="/docs/workflows">Agent workflows (7 prompt recipes) →</a>.
   </p>
 
   <h2>Manual CLI &amp; local development</h2>

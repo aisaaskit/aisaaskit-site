@@ -12,11 +12,50 @@ import Code from '../components/Code.astro'
 import { faq, packages, links } from '../data/landing'
 import { examples } from '../data/examples'
 import { install, createCmd } from '../../../public/js/builder.js'
+
 const agentSetup = `${install}
 aisaaskit skill install --global --agent claude
 aisaaskit mcp config --client claude`
 const agentPrompt =
-  'Read https://aisaaskit.app/SKILL.md and use aisaaskit to build a Cloudflare Workers AI SaaS app with an approval-gated agent copilot, verify contracts, run evals, and walk through sandbox.'
+  'Read https://aisaaskit.app/SKILL.md and use aisaaskit to build an AI SaaS app with an approval-gated agent copilot, verify contracts, run evals, and walk through sandbox.'
+
+const synergy = [
+  [
+    'CLI · aisaaskit',
+    'Execution hands',
+    'Structured JSON envelopes, exit codes 0..9, AppGraph contract diffs, plan-gated deploy and headless browser QA.',
+    '/docs/cli',
+  ],
+  [
+    'SDK · @aisaaskit/kit',
+    'Portable runtime & UI',
+    'Web-Standard handlers, D1/PG/MySQL/R2/S3 adapters, dynamic AI router, Protocol v2 Agent, /e tracking, Managed Modules and Astro blocks.',
+    '/docs/kit',
+  ],
+  [
+    'Skills · 9 SOPs',
+    'Domain playbook',
+    'L1–L4 workflows teaching Claude Code, Codex, Cursor and Antigravity when to discover, verify, audit, experiment, distribute and evolve.',
+    '/docs/workflows',
+  ],
+  [
+    'Control Plane',
+    'Live eyes & ledger',
+    'dashboard.aisaaskit.app for LoopLogs, R2 QA screenshots, eval baselines, hot AI routing, cross-site growth and distribution attribution.',
+    'https://dashboard.aisaaskit.app',
+  ],
+]
+
+const loopStages = [
+  ['01', 'Discover', 'Demand, SERP & domains', '/docs/cli#discover'],
+  ['02', 'Build', 'Portable SDK & Agent', '/docs/kit'],
+  ['03', 'Deploy & QA', 'Plans & browser walks', '/docs/agent'],
+  ['04', 'Self-Repair', 'Evals & LoopLogs', '/docs/evals'],
+  ['05', 'Growth', '8D diagnose & experiments', '/docs/growth'],
+  ['06', 'Distribute', 'SEO, IndexNow & channels', '/docs/growth#distribution'],
+  ['07', 'L4 Evolve', 'Blind replay → Skills', '/docs/growth#evolution'],
+]
+
 const features = [
   [
     '01',
@@ -27,8 +66,8 @@ const features = [
   ],
   [
     '02',
-    'Scaffold & edge runtime',
-    'Scaffold tool-first (full or --minimal) and game-portal Workers. Compose SQL adapters (Cloudflare D1, Node SQLite, PostgreSQL, MySQL or a DO SQLite bridge), tenant-isolated R2/S3 storage, auth, Paddle/Stripe billing, entitlements, SEO/GEO guards and @aisaaskit/extractors.',
+    'Scaffold & portable runtime',
+    'Scaffold tool-first (full or --minimal) and game-portal apps. Compose portable Web-Standard handlers, SQL adapters (D1, Node SQLite, PostgreSQL, MySQL), tenant-isolated R2/S3 storage, /e tracking with QA isolation, Managed Modules, Astro UI blocks and @aisaaskit/extractors.',
     '/docs/kit',
     'create-aisaaskit · @aisaaskit/kit · extractors',
   ],
@@ -42,7 +81,7 @@ const features = [
   [
     '04',
     'Contracts & browser QA',
-    'Diff AppGraph contracts (0/1/2-arg snapshots), enforce static SEO/GEO and QA isolation checks, run qa smoke with transient retry and walk desktop + mobile routes in headless Chromium with R2 screenshot evidence.',
+    'Diff AppGraph contracts (0/1/2-arg snapshots), enforce 12 static SEO/GEO and QA isolation checks, run qa smoke with transient retry and walk desktop + mobile routes in headless Chromium with R2 screenshot evidence.',
     '/docs/cli',
     'app graph · app verify · qa',
   ],
@@ -62,10 +101,10 @@ const features = [
   ],
   [
     '07',
-    'Growth Ops, MCP, Skills & L1–L4 evolution',
-    'Run multi-site growth audit, 8-dimension growth diagnose, 4-layer economics, distribution tracking and observation-window experiments. Equip coding agents with 9 official Skills, aisaaskit mcp serve, @aisaaskit/plugin-game and @aisaaskit/plugin-ml for 3–5B vertical model flywheels and L1–L4 evolution.',
-    '/docs/workflows',
-    'growth · mcp · 9 skills · plugins',
+    'Growth, Distribution & L1–L4 evolution',
+    'Run multi-site growth audit, 8-dimension growth diagnose, 4-layer economics, observation-window experiments, distribution & IndexNow attribution, promote kits and L4 blind-replay evolution across 9 official Skills, MCP, @aisaaskit/plugin-game and @aisaaskit/plugin-ml.',
+    '/docs/growth',
+    'growth · promote · mcp · 9 skills · plugins',
   ],
 ]
 ---
@@ -73,7 +112,7 @@ const features = [
 <Base
   canonicalUrl="https://aisaaskit.app/"
   title="AISaaS Kit — Build AI SaaS at the edge"
-  description="Build AI SaaS on Cloudflare Workers with a TypeScript runtime and a CLI for agent tools, isolated execution, evaluations and controlled deployments."
+  description="Coding-agent-first TypeScript SDK, CLI and Control Plane to discover, build, evaluate, deploy, distribute and evolve AI SaaS apps. Cloudflare Workers adapter built in; portable Web-Standard runtime."
 >
   <div class="wrap">
     <section class="hero">
@@ -87,9 +126,10 @@ const features = [
           at the <em>edge.</em>
         </h1>
         <p>
-          A coding-agent-first TypeScript kit, CLI and Control Plane for
-          Cloudflare Workers. Discover, scaffold, evaluate, deploy and grow AI
-          SaaS apps.
+          A coding-agent-first TypeScript SDK, CLI and Control Plane to
+          discover, build, evaluate, deploy and grow AI SaaS. Cloudflare Workers
+          adapter built in; portable Web-Standard runtime ready for additional
+          targets.
         </p>
         <div class="actions">
           <a class="button blue" href="/docs">
@@ -132,7 +172,7 @@ const features = [
             <p class="agent-note">
               Swap <code>claude</code> for <code>codex</code>,{' '}
               <code>cursor</code> or <code>all</code> ·{' '}
-              <a href="/docs/workflows">6 prompt recipes →</a>
+              <a href="/docs/workflows">7 prompt recipes →</a>
             </p>
           </div>
           <div class="install" data-panel hidden>
@@ -171,17 +211,41 @@ const features = [
           Runtime
         </a>
         <a href="#architecture" class="pin p3">
-          Edge
+          Closed Loop
         </a>
       </div>
     </section>
+
+    <section class="section synergy-wrap" aria-labelledby="synergy-heading">
+      <div class="eyebrow">Four-layer synergy</div>
+      <div class="section-head">
+        <h2 id="synergy-heading">
+          Skills × CLI × SDK × Control Plane
+        </h2>
+        <a href="/docs/workflows">How agents use the stack →</a>
+      </div>
+      <div class="synergy">
+        {synergy.map(([layer, role, copy, href]) => (
+          <a href={href}>
+            <div class="kicker">
+              {layer}
+              <span>↗</span>
+            </div>
+            <h3>{role}</h3>
+            <p>{copy}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
     <TurnDemo />
     <CliDemo />
+
     <section class="section">
       <div class="eyebrow">Capabilities · 7 lifecycle stages</div>
       <div class="section-head">
         <h2>From discovery to self-evolution</h2>
-        <a href="/docs/workflows">Agent workflows →</a>
+        <a href="/docs/growth">Growth &amp; L4 loops →</a>
       </div>
       <div class="matrix">
         {features.map(([num, name, copy, url, pkg]) => (
@@ -196,9 +260,10 @@ const features = [
         ))}
       </div>
     </section>
+
     <section class="section" data-switch>
-      <div class="eyebrow">Code examples</div>
-      <h2>Start with a command</h2>
+      <div class="eyebrow">CLI &amp; TypeScript SDK</div>
+      <h2>Start with a command — or wire the SDK directly</h2>
       <div class="choices">
         {examples.map(([name], i) => (
           <button data-choice aria-pressed={i === 0}>
@@ -213,40 +278,50 @@ const features = [
         </div>
       ))}
     </section>
+
     <section class="section" id="architecture">
-      <div class="eyebrow">Architecture</div>
+      <div class="eyebrow">Closed-loop architecture</div>
       <AnswerCard
-        heading="What runs where?"
-        summary="The CLI prepares a release. A Worker handles requests and calls the services you configure. The Control Plane collects release and evaluation evidence for the next review."
+        heading="End-to-end closed loop & portable runtime"
+        summary="Every release feeds telemetry, screenshots and eval scorecards back into Control Plane LoopLogs. Cloudflare Workers is the built-in deploy adapter today; the Web-Standard runtime and adapters are portable so future targets like Vercel plug into the same contract."
       />
       <div class="topology">
-        <div class="flow">
-          <a href="/docs/cli">CLI / Coding agent</a>
-          <span>plan → push</span>
-          <a class="core" href="/docs/kit">
-            Edge Worker
-          </a>
-          <span>usage → logs</span>
-          <a href="https://dashboard.aisaaskit.app">Control Plane Dashboard ↗</a>
+        <div class="loop-grid" role="list" aria-label="Seven-stage closed loop">
+          {loopStages.map(([num, label, detail, href]) => (
+            <a class="loop-node" href={href} role="listitem">
+              <span class="loop-num">{num}</span>
+              <strong>{label}</strong>
+              <small>{detail}</small>
+            </a>
+          ))}
         </div>
-        <div class="branches">
+        <div class="branches runtime-bar">
+          <a class="core-branch" href="/docs/kit">
+            App Runtime
+            <small>Web Standards · Cloudflare adapter today, extensible to Vercel &amp; Node</small>
+          </a>
           <a href="/docs/kit#storage">
-            D1 / R2 / SQL<small>Sessions &amp; WorkspaceFS</small>
+            SQL &amp; Storage
+            <small>D1 · Node SQLite · PG · MySQL · R2 / S3</small>
           </a>
           <a href="/docs/evals#control-plane">
-            Model Gateway Catalog<small>Dynamic routing &amp; failover</small>
+            Model Gateway Catalog
+            <small>Dynamic routing, failover &amp; cost caps</small>
           </a>
           <a href="/docs/agent#runner">
-            bwrap sandbox<small>Isolated execution</small>
+            bwrap sandbox
+            <small>Isolated Linux execution</small>
           </a>
         </div>
         <div class="return">
-          ↶ &nbsp; Dashboard → CLI &nbsp; / &nbsp; Review evals and plan the
-          next change
+          ↶ &nbsp; Feeds back into the next cycle &nbsp; / &nbsp; LoopLogs &amp;
+          blind replays sharpen the next build, experiment and skill version
         </div>
       </div>
     </section>
+
     <Comparison />
+
     <div class="section">
       <div class="eyebrow">Ecosystem</div>
       <ComparisonTable
@@ -256,7 +331,7 @@ const features = [
         rows={packages}
       />
       <a class="more" href="/packages">
-        Installation commands and skills →
+        Installation commands and all 9 skills →
       </a>
     </div>
     <div class="section">
@@ -265,7 +340,7 @@ const features = [
     <div class="section">
       <RelatedLinks
         heading="Explore the kit"
-        links={[links[0], links[1], links[7]]}
+        links={[links[1], links[3], links[6]]}
       />
     </div>
   </div>

@@ -26,6 +26,7 @@ const pages = [
   '/docs/kit',
   '/docs/agent',
   '/docs/evals',
+  '/docs/growth',
   '/packages',
   '/playground',
 ]
@@ -52,7 +53,14 @@ try {
     p.on('requestfailed', (r) => issues.push([r.url(), r.failure()]))
     for (const path of full
       ? pages
-      : ['/', '/docs', '/docs/workflows', '/packages', '/playground']) {
+      : [
+          '/',
+          '/docs',
+          '/docs/workflows',
+          '/docs/growth',
+          '/packages',
+          '/playground',
+        ]) {
       const res = await p.goto(new URL(path + '?utm_source=qa', url).href)
       assert.equal(res.status(), 200, path)
       assert.equal(
@@ -221,12 +229,16 @@ try {
         )
         assert.equal(await player.textContent(), 'Play')
         const height = (await demo.boundingBox()).height
+        assert.equal(await p.locator('.synergy > a').count(), 4)
+        assert.equal(await p.locator('.loop-grid > .loop-node').count(), 7)
         const steps = [
+          'aisaaskit discover brief',
           'aisaaskit app init',
           'aisaaskit app add agent',
           'aisaaskit deploy push',
           'aisaaskit qa walkthrough',
           'aisaaskit agent eval run',
+          'aisaaskit growth diagnose',
         ]
         for (const [i, cmd] of steps.entries()) {
           await demo.locator('.options button').nth(i).click()
@@ -310,10 +322,18 @@ try {
         }
       }
       if (path === '/docs/workflows') {
-        assert.equal(await p.locator('article section h3').count(), 6)
+        assert.equal(await p.locator('article section h3').count(), 7)
         assert.equal(await p.locator('#skills-matrix + p + dl dt').count(), 9)
         for (const text of await p.locator('.snippet code').allTextContents()) {
           assert(!text.includes('&&'), 'Workflow snippet contains &&: ' + text)
+        }
+      }
+      if (path === '/docs/growth') {
+        assert.equal(await p.locator('#loop-levels tbody tr').count(), 4)
+        assert.equal(await p.locator('#distribution').count(), 1)
+        assert.equal(await p.locator('#evolution').count(), 1)
+        for (const text of await p.locator('.snippet code').allTextContents()) {
+          assert(!text.includes('&&'), 'Growth snippet contains &&: ' + text)
         }
       }
       if (path === '/packages') {

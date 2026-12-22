@@ -8,21 +8,106 @@ import {
   deploy,
   qa,
 } from '../../../public/js/builder.js'
+
 export const equip = `${install}
 aisaaskit skill install --global --agent claude
 aisaaskit mcp config --client claude
 aisaaskit login --env sandbox`
+
 export const discover = `aisaaskit discover brief "invoice extractor" --json
 ${createCmd}
 cd my-app
 pnpm install
 pnpm dev`
+
+export const agentSdk = `import { z } from 'zod'
+import {
+  createAgentLoop,
+  createAgentHttpHandler,
+  defineAgentTool,
+} from '@aisaaskit/kit/agent'
+import {
+  createHttpSandboxAdapter,
+  createSandboxTools,
+} from '@aisaaskit/kit/sandbox'
+
+const summarizeTool = defineAgentTool({
+  name: 'save_summary',
+  description: 'Save a structured review note',
+  parameters: z.object({ title: z.string(), body: z.string() }),
+  requireApproval: 'always',
+  risk: 'medium',
+  execute: async (args) => ({ saved: args.title }),
+})
+
+const sandbox = createHttpSandboxAdapter({
+  baseUrl: env.SANDBOX_URL,
+  apiKey: env.SANDBOX_API_KEY,
+  sandboxId: actorId,
+})
+
+const agent = createAgentLoop({
+  router,
+  model: 'default',
+  sessionStore,
+  tools: [
+    summarizeTool,
+    ...createSandboxTools(sandbox, {
+      network: 'off',
+      requireExecApproval: true,
+    }),
+  ],
+  maxSteps: 10,
+  maxCostUsd: 0.25,
+})
+
+export const handleAgent = createAgentHttpHandler(agent, {
+  basePath: '/api/agent',
+  defaultStream: true,
+  resolveActorKey: () => actorId,
+})`
+
+export const runtimeSdk = `import { Hono } from 'hono'
+import { createCloudflareD1Adapter } from '@aisaaskit/kit/adapters'
+import { createDynamicAiRouter } from '@aisaaskit/kit/ai'
+import { createTrackingRoutes } from '@aisaaskit/kit/tracking'
+import { tracking } from '../shared/tracking'
+
+const app = new Hono()
+
+// First-party POST /e collector with automatic QA traffic isolation
+createTrackingRoutes(app, {
+  projectId: 'my-app',
+  events: tracking.events,
+})
+
+// Dynamic per-site AI routing backed by Control Plane + local fallback
+export function makeRuntime(env: Env) {
+  const db = createCloudflareD1Adapter(env.DB)
+  const router = createDynamicAiRouter({
+    projectId: 'my-app',
+    env,
+    defaultRoute: {
+      primary: { model: 'openai/gpt-4.1-mini' },
+      fallbacks: [{ model: 'anthropic/claude-sonnet-4' }],
+    },
+  })
+  return { db, router }
+}`
+
+export const growthCli = `aisaaskit growth sync status --env production --json
+aisaaskit growth diagnose --app my-app --days 7 --env production --json
+aisaaskit growth distribution add --app my-app --env production --channel directory --target-name "Launch Directory" --submitted-url https://my-app.example --status submitted --json
+aisaaskit growth indexnow --app my-app --env production --urls https://my-app.example/ --dry-run --json
+aisaaskit qa seo --json`
+
 export const quick = install + '\n' + init + '\ncd my-app\npnpm install\npnpm dev'
 export const mount = baseline + '\naisaaskit app add agent --json\n' + verify
 export const sandbox = `aisaaskit app add agent --with-sandbox --json
 # On the Linux runner host, with bubblewrap installed
 npm i -g @aisaaskit/sandbox-runner
 SANDBOX_ISOLATION=bwrap SANDBOX_DISABLE_NETWORK=true aisaas-sandbox-runner`
+
 export const examples = [
   [
     'Equip Coding Agent',
@@ -30,23 +115,25 @@ export const examples = [
     'Install the CLI, equip all 9 official skills, print MCP config for your agent and sign in to the Control Plane.',
   ],
   [
-    'Discover & Scaffold',
+    'Agent + Sandbox (SDK)',
+    agentSdk,
+    'Portable Web-Standard Request/Response handler with approval-gated tools, maxCostUsd caps and Linux bwrap sandbox isolation.',
+  ],
+  [
+    'Edge Runtime + Tracking (SDK)',
+    runtimeSdk,
+    'Swap D1 for Node SQLite, PostgreSQL or MySQL via SqlDatabaseAdapter; route AI dynamically and isolate ?utm_source=qa traffic automatically.',
+  ],
+  [
+    'Discover & Scaffold (CLI)',
     discover,
-    'Validate demand before building, scaffold with create-aisaaskit and start the local Worker.',
+    'Validate demand before building, scaffold with create-aisaaskit and start the local development server.',
   ],
   [
-    'Agent & Sandbox',
-    baseline + '\n' + sandbox + '\n' + verify,
-    'Adds server/agent.ts, AgentChat.astro and tests/agent.eval.ts. Shell calls require approval; keep the Linux bwrap runner private.',
-  ],
-  [
-    'Eval, Deploy & Growth',
-    evaluate +
-      '\n' +
-      deploy +
-      '\n' +
-      qa +
-      '\naisaaskit growth diagnose --app my-app --days 7 --env production --json',
-    'Run one step at a time after sandbox login. Stop on any failed or inconclusive gate.',
+    'Growth & Distribute (CLI)',
+    growthCli,
+    'Check analytics freshness, run 8-dimension diagnosis, log distribution launches, submit IndexNow URLs and audit SEO/GEO guards.',
   ],
 ]
+
+export { evaluate, deploy, qa }
