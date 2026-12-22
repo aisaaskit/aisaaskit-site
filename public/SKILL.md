@@ -72,7 +72,7 @@ Use `--routes /,/copilot` once `/copilot` exists. Confirm the eval verdict passe
 
 ## 5. Control Plane & dynamic AI routing
 
-Sign in to the Control Plane at https://dashboard.aisaaskit.app to manage multi-site fleets, shared Model Gateway Catalog entries, per-site dynamic routing with hot failover and cost caps, R2 artifacts, LoopLogs and Growth Ops:
+Sign in to AISaaS Console at https://console.aisaaskit.app to manage workspaces, RBAC, multi-site fleets, shared Model Gateway Catalog entries, per-site dynamic routing with hot failover and cost caps, R2 artifacts, LoopLogs and Growth Ops:
 
 ```sh
 aisaaskit login --env sandbox

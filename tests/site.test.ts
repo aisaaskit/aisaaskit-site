@@ -131,7 +131,7 @@ describe('published contracts', () => {
     const skillDoc = readFileSync('public/SKILL.md', 'utf8')
     expect(skillDoc).toContain('npm i -g aisaaskit')
     expect(skillDoc).toContain('npm create aisaaskit@latest my-app')
-    expect(skillDoc).toContain('https://dashboard.aisaaskit.app')
+    expect(skillDoc).toContain('https://console.aisaaskit.app')
     expect(skillDoc).toContain('https://aisaaskit.app/docs/growth')
     expect(skillDoc).not.toContain('npm i -g @aisaaskit/cli')
     expect(skillDoc).not.toMatch(/```sh[\s\S]*?&&[\s\S]*?```/)

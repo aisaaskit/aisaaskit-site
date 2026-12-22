@@ -7,7 +7,7 @@
 - Project scaffolder: `npm create aisaaskit@latest my-app`
 - Official skills (9 workflows, L1–L4): `aisaaskit skill install --global --agent all`
 - Read-only MCP config: `aisaaskit mcp config --client claude`
-- Control Plane Dashboard: https://dashboard.aisaaskit.app
+- AISaaS Console (Control Plane): https://console.aisaaskit.app
 - Coding agent entry file: https://aisaaskit.app/SKILL.md
 
 ## Documentation
