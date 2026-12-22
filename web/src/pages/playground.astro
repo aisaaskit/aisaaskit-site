@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/BaseLayout.astro'
+import Code from '../components/Code.astro'
+import ResultSpacer from '../components/ResultSpacer.astro'
+import { build } from '../../../public/js/builder.js'
+const initial = build()
+---
+
+<Base
+  title="CLI playground — AISaaS Kit"
+  description="Configure an agent, generate CLI commands and copy the matching TypeScript edits for your tool-first project. No API key required."
+>
+  <div class="wrap inner">
+    <div class="eyebrow">Playground</div>
+    <h1>CLI command builder</h1>
+    <p class="intro">
+      Configure a tool-first app and preview the code as you type. Everything
+      runs in this browser. No keys, model calls or deployments.
+    </p>
+    <div class="builder">
+      <form id="builder">
+        <h2>Project settings</h2>
+        <label>
+          Project name
+          <input
+            name="project"
+            value="my-app"
+            maxlength="40"
+            required
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </label>
+        <label>
+          Max steps per run
+          <input name="steps" type="number" min="1" max="50" value="10" />
+        </label>
+        <label>
+          Cost limit per run (USD)
+          <input
+            name="cost"
+            type="number"
+            min="0.01"
+            max="10"
+            step="0.01"
+            value="0.25"
+          />
+        </label>
+        <label class="check">
+          <input name="sandbox" type="checkbox" />
+          Add an isolated runner
+        </label>
+        <label class="check">
+          <input name="release" type="checkbox" />
+          Include sandbox deployment
+        </label>
+        <button class="button" type="reset">
+          Reset settings
+        </button>
+        <p id="error" role="alert"></p>
+      </form>
+      <ResultSpacer minHeight="480px" label="Generated setup">
+        <Code id="commands" label="01 / Terminal" code={initial.commands} />
+        <p>
+          Run each command separately. Pause after adding the agent. In{' '}
+          <code>server/agent.ts</code>, replace the block from{' '}
+          <code>const agent = createAgentLoop</code> through the return of{' '}
+          <code>createAgentHandlers</code> inside{' '}
+          <code>createRequestAgentHandlers</code>.
+        </p>
+        <Code id="agent" label="02 / server/agent.ts" code={initial.code} />
+        <p id="runner-note" hidden>
+          Set SANDBOX_URL and SANDBOX_API_KEY on the Worker.{' '}
+          <a href="/docs/agent#runner">Configure the Linux runner</a> before
+          using shell tools.
+        </p>
+        <p>
+          For live inference, configure the model gateway on the server. The
+          generated eval uses scripted responses.{' '}
+          <a href="/docs/evals">Review release prerequisites →</a>
+        </p>
+      </ResultSpacer>
+    </div>
+  </div>
+</Base>

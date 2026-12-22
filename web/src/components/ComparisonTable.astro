@@ -12,7 +12,11 @@ export interface Props {
 const { id = 'comparison', heading, caption, columns, rows } = Astro.props
 ---
 
-<section id={id} aria-labelledby={`${id}-heading`} data-geo-block="comparison-table">
+<section
+  id={id}
+  aria-labelledby={`${id}-heading`}
+  data-geo-block="comparison-table"
+>
   <h2 id={`${id}-heading`}>{heading}</h2>
   <table>
     <caption>{caption}</caption>
@@ -27,8 +31,8 @@ const { id = 'comparison', heading, caption, columns, rows } = Astro.props
       {rows.map((row) => (
         <tr>
           <th scope="row">{row.metric}</th>
-          <td>{row.freeTier}</td>
-          <td>{row.proTier}</td>
+          <td>{row.version}</td>
+          <td>{row.purpose}</td>
         </tr>
       ))}
     </tbody>

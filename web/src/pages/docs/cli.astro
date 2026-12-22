@@ -1,0 +1,78 @@
+---
+import Docs from '../../layouts/Docs.astro'
+import Code from '../../components/Code.astro'
+import { EXIT_CODES } from '@aisaaskit/core/contracts'
+const reasons = [
+  'Command completed. Read the verdict before continuing.',
+  'Execution failed. Inspect the error reason.',
+  'Invalid arguments or unknown command. Check the schema.',
+  'A required capability is unavailable.',
+  'Authentication or approval is required.',
+  'The operation timed out. Check its state before retrying.',
+  'Access was denied. Check the account and permissions.',
+  'A verification gate failed. Resolve the failed checks.',
+  'The configured budget was exceeded.',
+  'The request conflicts with an existing contract.',
+]
+---
+
+<Docs description="Discover commands from the installed CLI, inspect their effects and handle JSON results in a shell or coding agent.">
+  <h2>Discover a command</h2>
+  <p>
+    Start at the service list. Narrow the query to a domain and then a command.
+    The compact response includes its input schema, side effects, risk and
+    confirmation requirements.
+  </p>
+  <Code
+    code={
+      'aisaas --help\naisaas schema --json\naisaas schema app --json\naisaas schema "app init" --compact --json'
+    }
+  />
+  <h2>Service reference</h2>
+  <p>
+    Use <code>--help</code> before running writes. Execute project commands
+    inside the repository or pass the linked app ID. Sign in separately for each
+    remote environment.
+  </p>
+  {[
+    [
+      'Discovery and project setup',
+      'aisaas discover --help\naisaas app --help\naisaas app inspect --json\naisaas doctor --json',
+    ],
+    [
+      'Environment and data',
+      'aisaas whoami --env sandbox --json\naisaas env check --env sandbox --json\naisaas db status --env sandbox --json',
+    ],
+    [
+      'Delivery and QA',
+      'aisaas deploy --help\naisaas qa seo --json\naisaas qa walkthrough --serve --browser --all-pages --json',
+    ],
+    [
+      'Agents and automation',
+      'aisaas agent --help\naisaas skill list --json\naisaas mcp serve --dry-run --json\naisaas patrol --help',
+    ],
+    [
+      'Operations and feedback',
+      'aisaas growth --help\naisaas ticket --help\naisaas promote --help',
+    ],
+  ].map(([label, code]) => (
+    <Code label={label} code={code} />
+  ))}
+  <h2>Exit codes</h2>
+  <p>
+    When parsing <code>--json</code>, inspect <code>ok</code>,{' '}
+    <code>status</code>, <code>verdict</code> and <code>error.exit_code</code>.
+    An inconclusive verdict leaves evidence missing even when the process exits
+    successfully.
+  </p>
+  <dl>
+    {Object.entries(EXIT_CODES).map(([name, n]) => (
+      <div>
+        <dt>
+          {n} · {name}
+        </dt>
+        <dd>{reasons[n]}</dd>
+      </div>
+    ))}
+  </dl>
+</Docs>

@@ -1,0 +1,230 @@
+{
+  "schema": "aisaas.app.graph/v1",
+  "project_id": "aisaaskit",
+  "graph_digest": "3aa34ae7aa63bd67c86eb87b47749532b76712e6690088f25e52f6fa0e4ad335",
+  "nodes": [
+    {
+      "id": "action:health",
+      "kind": "action",
+      "name": "health",
+      "source": {
+        "file": "server/index.ts",
+        "line": 7
+      },
+      "meta": {
+        "http": "GET /api/health"
+      }
+    },
+    {
+      "id": "channel:web",
+      "kind": "channel",
+      "name": "web",
+      "source": {
+        "file": "aisaas.config.ts",
+        "line": 1
+      },
+      "meta": {}
+    },
+    {
+      "id": "funnel:core_tool",
+      "kind": "funnel",
+      "name": "core_tool",
+      "source": {
+        "file": ".aisaas/profile.yaml",
+        "line": 16
+      },
+      "meta": {
+        "declared_events": [
+          "page_engaged",
+          "tool_started",
+          "tool_generated",
+          "export_copied"
+        ]
+      }
+    },
+    {
+      "id": "page:/",
+      "kind": "page",
+      "name": "/",
+      "source": {
+        "file": "web/src/pages/index.astro",
+        "line": 1
+      },
+      "meta": {
+        "noindex": false
+      }
+    },
+    {
+      "id": "page:/docs",
+      "kind": "page",
+      "name": "/docs",
+      "source": {
+        "file": "web/src/pages/docs/index.astro",
+        "line": 1
+      },
+      "meta": {
+        "noindex": false
+      }
+    },
+    {
+      "id": "page:/docs/agent",
+      "kind": "page",
+      "name": "/docs/agent",
+      "source": {
+        "file": "web/src/pages/docs/agent.astro",
+        "line": 1
+      },
+      "meta": {
+        "noindex": false
+      }
+    },
+    {
+      "id": "page:/docs/cli",
+      "kind": "page",
+      "name": "/docs/cli",
+      "source": {
+        "file": "web/src/pages/docs/cli.astro",
+        "line": 1
+      },
+      "meta": {
+        "noindex": false
+      }
+    },
+    {
+      "id": "page:/docs/evals",
+      "kind": "page",
+      "name": "/docs/evals",
+      "source": {
+        "file": "web/src/pages/docs/evals.astro",
+        "line": 1
+      },
+      "meta": {
+        "noindex": false
+      }
+    },
+    {
+      "id": "page:/docs/kit",
+      "kind": "page",
+      "name": "/docs/kit",
+      "source": {
+        "file": "web/src/pages/docs/kit.astro",
+        "line": 1
+      },
+      "meta": {
+        "noindex": false
+      }
+    },
+    {
+      "id": "page:/packages",
+      "kind": "page",
+      "name": "/packages",
+      "source": {
+        "file": "web/src/pages/packages.astro",
+        "line": 1
+      },
+      "meta": {
+        "noindex": false
+      }
+    },
+    {
+      "id": "page:/playground",
+      "kind": "page",
+      "name": "/playground",
+      "source": {
+        "file": "web/src/pages/playground.astro",
+        "line": 1
+      },
+      "meta": {
+        "noindex": false
+      }
+    },
+    {
+      "id": "tracking_event:export_copied",
+      "kind": "tracking_event",
+      "name": "export_copied",
+      "source": {
+        "file": "shared/tracking.ts",
+        "line": 7
+      },
+      "meta": {
+        "source": "client",
+        "passive": false,
+        "destinations": []
+      }
+    },
+    {
+      "id": "tracking_event:page_engaged",
+      "kind": "tracking_event",
+      "name": "page_engaged",
+      "source": {
+        "file": "shared/tracking.ts",
+        "line": 4
+      },
+      "meta": {
+        "source": "client",
+        "passive": false,
+        "destinations": []
+      }
+    },
+    {
+      "id": "tracking_event:tool_generated",
+      "kind": "tracking_event",
+      "name": "tool_generated",
+      "source": {
+        "file": "shared/tracking.ts",
+        "line": 6
+      },
+      "meta": {
+        "source": "client",
+        "passive": false,
+        "destinations": []
+      }
+    },
+    {
+      "id": "tracking_event:tool_started",
+      "kind": "tracking_event",
+      "name": "tool_started",
+      "source": {
+        "file": "shared/tracking.ts",
+        "line": 5
+      },
+      "meta": {
+        "source": "client",
+        "passive": false,
+        "destinations": []
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "page:/",
+      "to": "channel:web",
+      "kind": "distributes_to",
+      "meta": {}
+    },
+    {
+      "from": "tracking_event:export_copied",
+      "to": "funnel:core_tool",
+      "kind": "feeds_funnel",
+      "meta": {}
+    },
+    {
+      "from": "tracking_event:page_engaged",
+      "to": "funnel:core_tool",
+      "kind": "feeds_funnel",
+      "meta": {}
+    },
+    {
+      "from": "tracking_event:tool_generated",
+      "to": "funnel:core_tool",
+      "kind": "feeds_funnel",
+      "meta": {}
+    },
+    {
+      "from": "tracking_event:tool_started",
+      "to": "funnel:core_tool",
+      "kind": "feeds_funnel",
+      "meta": {}
+    }
+  ]
+}

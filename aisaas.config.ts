@@ -8,7 +8,7 @@ export const aisaasConfig = {
     production: 'https://aisaaskit.app',
   },
   channels: ['web'],
-  capabilities: ['analytics', 'seo'],
+  capabilities: ['seo'],
   plugins: [],
 } as const
 

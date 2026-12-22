@@ -1,0 +1,50 @@
+---
+import Docs from '../../layouts/Docs.astro'
+import Code from '../../components/Code.astro'
+import { quick, mount } from '../../data/examples'
+---
+
+<Docs description="Create a Cloudflare Workers app, mount an agent and run a local evaluation before connecting a live model.">
+  <h2>1. Start the development server</h2>
+  <p>
+    Use Node.js 24 with npm, pnpm and Git. From a writable parent directory,
+    install the CLI and create a new project. The first build prepares the
+    template’s local database.
+  </p>
+  <Code code={quick} />
+  <p>
+    Visit <code>http://127.0.0.1:4321</code> in a browser. Stop the server with
+    Ctrl+C before changing the scaffold. All remaining commands run inside{' '}
+    <code>my-app</code>.
+  </p>
+  <h2>2. Mount the agent</h2>
+  <p>
+    Save the starting AppGraph, install the agent capability and compare the new
+    contracts. Use the <a href="/playground">playground</a> instead if you want
+    a shell runner or custom limits.
+  </p>
+  <Code code={mount} />
+  <p>
+    Inspect <code>server/agent.ts</code> for the runtime and{' '}
+    <code>tests/agent.eval.ts</code> for the scripted suite. The CLI registers
+    the agent routes in <code>server/index.ts</code>.
+  </p>
+  <h2>3. Verify locally</h2>
+  <Code
+    code={'pnpm typecheck\npnpm test\npnpm build\naisaas agent eval run --json'}
+  />
+  <p>
+    The generated suite can run without model credentials. Check that the
+    verdict passes and the judge catches the canary. For live chat, supply{' '}
+    <code>AI_GATEWAY_URL</code>, <code>AI_MODEL</code> and{' '}
+    <code>AI_API_KEY</code> as server bindings. Keep keys out of source control
+    and browser code.
+  </p>
+  <h2>4. Prepare a release</h2>
+  <p>
+    Initialize Git if needed, review the files and commit the app. Configure the
+    assigned domain and isolated resources before creating the first{' '}
+    <a href="/docs/evals">sandbox plan</a>. A production push requires explicit
+    approval.
+  </p>
+</Docs>

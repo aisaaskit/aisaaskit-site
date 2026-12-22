@@ -1,8 +1,8 @@
 project_id: aisaaskit
 name: aisaaskit
 template: tool-first
-capabilities: [analytics, seo]
-primary_goal: "Deliver an instant, login-free first-paint tool experience with clear SEO/GEO citations and first-party funnel tracking."
+capabilities: [seo]
+primary_goal: "Publish developer documentation and an offline CLI configurator."
 autonomy:
   level: A2
   pull_interval_seconds: 120
@@ -14,8 +14,8 @@ autonomy:
     allow_schema_migrations: false
 funnels:
   - id: core_tool
-    name: "Core Tool Activation Funnel"
-    events: [page_engaged, tool_started, tool_generated, signed_in, upgrade_intent, demo_paid, csv_exported]
+    name: "Command builder"
+    events: [page_engaged, tool_started, tool_generated, export_copied]
 guardrails:
   - zero_login_wall_public_entry
   - faq_jsonld_exact_parity

@@ -8,13 +8,21 @@ export interface Props {
   items: readonly FaqItem[]
 }
 
-const { id = 'faq', heading = 'Frequently Asked Questions', items } = Astro.props
+const {
+  id = 'faq',
+  heading = 'Frequently Asked Questions',
+  items,
+} = Astro.props
 
 // Single source of truth: FAQPage JSON-LD is generated from the EXACT SAME `items` array
 const faqJsonLd = buildFaqPageJsonLd(items)
 ---
 
-<section id={id} aria-labelledby={`${id}-heading`} data-geo-block="faq-accordion">
+<section
+  id={id}
+  aria-labelledby={`${id}-heading`}
+  data-geo-block="faq-accordion"
+>
   <h2 id={`${id}-heading`}>{heading}</h2>
   <div class="faq-list">
     {items.map((item) => (

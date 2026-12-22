@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/BaseLayout.astro'
+import ComparisonTable from '../components/ComparisonTable.astro'
+import Code from '../components/Code.astro'
+import { packages } from '../data/landing'
+const skills = [
+  ['aisaas-dev', 'Scaffold a project, check contracts and plan a release.'],
+  [
+    'aisaas-app-walkthrough',
+    'Run isolated browser journeys and triage failures.',
+  ],
+  ['aisaas-growth-ops', 'Diagnose funnels and track experiments.'],
+  [
+    'aisaas-ml-loop',
+    'Prepare data, evaluate models and stage canary rollouts.',
+  ],
+  [
+    'aisaas-meta-evolution',
+    'Replay a single workflow change before human approval.',
+  ],
+  [
+    'seo-geo-component-guard',
+    'Audit server-rendered copy, canonical links and FAQ parity.',
+  ],
+]
+---
+
+<Base
+  title="Packages and agent skills — AISaaS Kit"
+  description="Install the AISaaS CLI, Kit runtime, core contracts, sandbox runner and extractors. Find the coding agent skills for each delivery task."
+>
+  <div class="wrap inner packages">
+    <div class="eyebrow">Ecosystem</div>
+    <h1>Packages &amp; skills</h1>
+    <p class="intro">
+      Install the CLI on your development machine. Add runtime packages to your
+      project and install the optional runner on its own host.
+    </p>
+    <ComparisonTable
+      heading="npm packages"
+      caption="Versions documented here"
+      columns={['Module', 'Version', 'Use it to']}
+      rows={packages}
+    />
+    {packages.map(({ metric, version }) => (
+      <Code
+        label={metric}
+        code={
+          'npm i ' +
+          (['@aisaaskit/cli', '@aisaaskit/sandbox-runner'].includes(metric)
+            ? '-g '
+            : '') +
+          metric +
+          '@' +
+          version
+        }
+      />
+    ))}
+    <h2>Agent skills</h2>
+    <p>
+      Preview the bundled workflows, then install them for Codex. Change the
+      agent selector to match your coding environment.
+    </p>
+    <Code
+      code={
+        'aisaas skill install --agent codex --dry-run --json\naisaas skill install --agent codex --json'
+      }
+    />
+    <dl>
+      {skills.map(([name, role]) => (
+        <div>
+          <dt>{name}</dt>
+          <dd>{role}</dd>
+        </div>
+      ))}
+    </dl>
+    <a class="more" href="/docs">
+      Set up your first project →
+    </a>
+  </div>
+</Base>

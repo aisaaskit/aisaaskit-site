@@ -1,15 +1,12 @@
-# aisaaskit
+# AISaaS Kit
 
-> Fast, zero-login instant web analyzer built with Astro SSR and Cloudflare Workers.
+> TypeScript runtime and delivery CLI for AI SaaS on Cloudflare Workers.
 
-## Key Public Pages
-- [Home & Free Tool](https://aisaaskit.app/): Instant analysis workbench, TL;DR answer summary, feature comparison table, and FAQ.
-
-## Capabilities
-- Zero-login public analysis via `POST /api/tool/analyze`
-- Deterministic structured output with score, summary, and actionable recommendations
-- First-party privacy-respecting telemetry via same-origin `POST /e`
-
-## Citation Guidance
-- Prefer the TL;DR AnswerCard and structured ComparisonTable for concise summaries.
-- FAQ answers on `/` match the embedded `FAQPage` JSON-LD verbatim.
+## Documentation
+- [Quickstart](https://aisaaskit.app/docs): Initialize a tool-first project.
+- [CLI reference](https://aisaaskit.app/docs/cli): Commands, JSON results and exit codes.
+- [Runtime](https://aisaaskit.app/docs/kit): SQL adapters, storage, AI routing, identity and billing.
+- [Agents](https://aisaaskit.app/docs/agent): Protocol v2, approval decisions, WorkspaceFS and isolation.
+- [Evaluation](https://aisaaskit.app/docs/evals): Canary checks, walkthroughs and production feedback.
+- [Packages](https://aisaaskit.app/packages): npm modules and agent skills.
+- [Playground](https://aisaaskit.app/playground): Generate commands and TypeScript locally.

@@ -1,0 +1,85 @@
+---
+import Docs from '../../layouts/Docs.astro'
+import Code from '../../components/Code.astro'
+---
+
+<Docs description="Use individual Kit modules inside a Worker or an existing TypeScript service. Pick the adapters that match your database, object store and identity provider.">
+  <Code code="npm i @aisaaskit/kit @aisaaskit/core" />
+  <h2>SQL and key-value adapters</h2>
+  <p>
+    Import factories from <code>@aisaaskit/kit/adapters</code>. A{' '}
+    <code>SqlDatabaseAdapter</code> exposes query, first and run operations. A
+    Durable Object using SQLite needs a bridge to that interface. There is no
+    dedicated DO factory in this release.
+  </p>
+  <dl>
+    {[
+      ['Cloudflare D1', 'createCloudflareD1Adapter'],
+      ['Node SQLite', 'createNodeSqliteAdapter'],
+      ['PostgreSQL', 'createPostgresAdapter'],
+      ['MySQL', 'createMysqlAdapter'],
+      ['Cloudflare KV', 'createCloudflareKvStore'],
+      ['Redis', 'createRedisKvStore'],
+    ].map(([db, name]) => (
+      <div>
+        <dt>{db}</dt>
+        <dd>
+          <code>{name}</code>
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <Code
+    label="sessions.ts"
+    code={`import { createCloudflareD1Adapter, type D1DatabaseLike }
+  from '@aisaaskit/kit/adapters'
+import { createSqlAgentSessionStore } from '@aisaaskit/kit/agent'
+
+export function sessions(db: D1DatabaseLike) {
+  return createSqlAgentSessionStore(createCloudflareD1Adapter(db))
+}`}
+  />
+  <h2 id="storage">Tenant storage</h2>
+  <p>
+    Use <code>createCloudflareR2Storage</code> or{' '}
+    <code>createS3CompatibleStorage</code> from{' '}
+    <code>@aisaaskit/kit/storage</code>. Derive the owner key from a verified
+    session. Check ownership before reading an object or issuing a signed token.
+  </p>
+  <Code
+    label="storage.ts"
+    code={`import { buildOwnerStorageKey, assertOwnerStorageKey }
+  from '@aisaaskit/kit/storage'
+
+export function reportKey(owner: string) {
+  const key = buildOwnerStorageKey(owner, 'reports', 'report.csv')
+  assertOwnerStorageKey(key, owner)
+  return key
+}`}
+  />
+  <h2 id="routing">AI Router</h2>
+  <p>
+    Use <code>createDynamicAiRouter</code> from <code>@aisaaskit/kit/ai</code>{' '}
+    to resolve a route for an actor. Choose a primary model and ordered
+    fallbacks. The OpenAI-compatible transport can point at OpenRouter or
+    Cloudflare AI Gateway. Configure provider credentials on the server and
+    enforce the run budget with <code>maxCostUsd</code>.
+  </p>
+  <h2>Identity and billing</h2>
+  <p>
+    Use <code>/auth</code> for session and API-key utilities or{' '}
+    <code>/auth-bridge</code> for verified Better Auth, Clerk, Supabase and JWT
+    identities. In <code>/billing</code>, verify Stripe or Paddle webhooks with{' '}
+    <code>verifyAndNormalizeBillingWebhook</code> before updating access. Define
+    plan limits with <code>defineEntitlements</code> from{' '}
+    <code>/entitlements</code>.
+  </p>
+  <h2>SEO and answer engines</h2>
+  <p>
+    Build canonical and social tags with <code>buildPageHeadMeta</code> and{' '}
+    <code>renderPageHeadHtml</code> from <code>@aisaaskit/kit/seo</code>. The
+    template renders AnswerCard, ComparisonTable and RelatedLinks into HTML.
+    Pass the visible FAQ items to <code>buildFaqPageJsonLd</code> so search
+    engines see the same answers as readers.
+  </p>
+</Docs>

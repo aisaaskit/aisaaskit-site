@@ -2,83 +2,77 @@ export interface FaqItem {
   question: string
   answer: string
 }
-
 export interface ComparisonRow {
   metric: string
-  freeTier: string
-  proTier: string
+  version: string
+  purpose: string
 }
-
 export interface RelatedLinkItem {
   href: string
   title: string
   description: string
 }
-
-export const LANDING_META = {
-  title: 'aisaaskit — Content Readiness Checker',
-  description:
-    'Run fast, login-free structured analysis with zero-JS SSR first paint, clear metrics, and privacy-first reporting.',
-  canonicalPath: '/',
-} as const
-
-export const ANSWER_CARD = {
-  heading: 'How your score works',
-  summary:
-    'Each draft starts at 50 points. We add 20 points at 30 words, 10 more at 80 words, 10 for a heading and 10 for a link. The score measures structure and length. It cannot predict search rankings.',
-  highlights: [
-    'Use Markdown or HTML headings to make sections easy to scan.',
-    'Include a link to the original source of each important claim.',
+export const version = '0.2.22'
+export const packages = [
+  [
+    'cli',
+    version,
+    'Scaffold apps, inspect contracts, run QA and plan releases.',
   ],
-} as const
-
-export const COMPARISON_COLUMNS = ['Capability', 'Free Public Tool', 'Pro Plan'] as const
-
-export const COMPARISON_ROWS: readonly ComparisonRow[] = [
+  [
+    'kit',
+    version,
+    'Compose AI routing, agent sessions, storage, identity and billing.',
+  ],
+  ['core', version, 'Share schema types, CLI contracts and exit codes.'],
+  [
+    'sandbox-runner',
+    version,
+    'Host the HTTP execution and file service on a Linux machine.',
+  ],
+  [
+    'extractors',
+    '0.1.0',
+    'Extract video, transcripts, comments and web pages for analysis.',
+  ],
+].map(([name, version, purpose]) => ({
+  metric: '@aisaaskit/' + name,
+  version,
+  purpose,
+}))
+export const links = [
+  ['/docs', 'Quickstart', 'Create a project and run it locally.'],
+  ['/docs/cli', 'CLI reference', 'Inspect commands and handle failures.'],
+  ['/docs/kit', 'Kit runtime', 'Choose storage, auth and AI adapters.'],
+  ['/docs/agent', 'Agents & sandbox', 'Stream runs and approve tool calls.'],
+  ['/docs/evals', 'Evals & delivery', 'Test behavior before a release.'],
+  ['/packages', 'Packages', 'Browse npm modules and coding skills.'],
+  ['/playground', 'Playground', 'Configure an agent in your browser.'],
+].map(([href, title, description]) => ({ href, title, description }))
+export const faq = [
   {
-    metric: 'Analyze text', freeTier:'Included',proTier:'Included'
-  },
-  { metric: 'Copy summary',freeTier:'Included',proTier:'Included'},
-  { metric: 'CSV download',freeTier:'Unavailable',proTier:'Included'},
-] as const
-
-export const FAQ_ITEMS: readonly FaqItem[] = [
-  {
-    question: 'Do I need an account to use aisaaskit?',
+    question: 'Do I need an API key to get started?',
     answer:
-      'No. The core analyzer is publicly accessible with zero login wall so you can run checks immediately.',
+      'No. You can scaffold an app, use the command builder and run the generated scripted evaluation without a model key. Live inference needs a configured gateway and credentials.',
   },
   {
-    question: 'How does aisaaskit calculate the readiness score?',
+    question: 'Can I use Kit outside Cloudflare Workers?',
     answer:
-      'The analyzer evaluates visible word count, heading hierarchy, and reference link structure to produce a transparent 0-100 score.',
+      'Yes. Import individual TypeScript modules and supply compatible adapters. For example, a Node.js service can use PostgreSQL for sessions and S3-compatible object storage. The tool-first deployment path targets Workers.',
   },
   {
-    question: 'Is my submitted text kept private?',
+    question: 'When do I need the sandbox runner?',
     answer:
-      'Yes. Analysis runs on isolated Cloudflare Workers and stores the word count and score. Your draft text is not stored.',
-  },
-] as const
-
-export const RELATED_LINKS: readonly RelatedLinkItem[] = [
-  {
-    href: '/#workbench',
-    title: 'Instant Analyzer Workbench',
-    description: 'Paste any snippet and get a deterministic readiness score immediately.',
+      'Use it when an agent needs to run shell commands. File tools can use WorkspaceFS directly. For untrusted execution, configure Linux bubblewrap explicitly and disable networking on the runner.',
   },
   {
-    href: '/#comparison',
-    title: 'Free vs Pro Comparison',
-    description: 'Compare analysis and export options.',
+    question: 'Can a coding agent deploy to production on its own?',
+    answer:
+      'Production push requires a release plan and an explicit approval token. The --yes flag alone cannot authorize it. Review the commit and build proof before approving a plan.',
   },
   {
-    href: '/#faq',
-    title: 'Frequently Asked Questions',
-    description: 'Read verified answers about privacy, scoring, and public access.',
+    question: 'What happens if an evaluation judge misses a canary?',
+    answer:
+      'A surviving canary invalidates the judge. Inspect the assertion and the deliberately failing case before treating the scorecard as release evidence.',
   },
-  {
-    href: '/llms.txt',
-    title: 'AI Crawler Summary (llms.txt)',
-    description: 'Machine-readable overview of capabilities and citation guidance.',
-  },
-] as const
+]

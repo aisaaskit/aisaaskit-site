@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://aisaaskit.app/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://aisaaskit.app/pricing</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://aisaaskit.app/</loc></url>
+  <url><loc>https://aisaaskit.app/docs</loc></url>
+  <url><loc>https://aisaaskit.app/docs/cli</loc></url>
+  <url><loc>https://aisaaskit.app/docs/kit</loc></url>
+  <url><loc>https://aisaaskit.app/docs/agent</loc></url>
+  <url><loc>https://aisaaskit.app/docs/evals</loc></url>
+  <url><loc>https://aisaaskit.app/packages</loc></url>
+  <url><loc>https://aisaaskit.app/playground</loc></url>
 </urlset>

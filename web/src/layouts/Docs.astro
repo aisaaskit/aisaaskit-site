@@ -1,0 +1,45 @@
+---
+import Base from './BaseLayout.astro'
+import { links } from '../data/landing'
+interface Props {
+  description: string
+  heading?: string
+}
+const { description, heading } = Astro.props
+const index = links.findIndex(
+  (item) =>
+    item.href === Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, ''),
+)
+const current = links[index]
+const next = links[index + 1]
+---
+
+<Base title={current.title + ' — AISaaS Kit docs'} description={description}>
+  <div class="docs wrap">
+    <aside>
+      <div class="eyebrow">Documentation</div>
+      <button class="contents" aria-controls="docs-nav" aria-expanded="false">
+        Browse documentation
+      </button>
+      <nav aria-label="Documentation" id="docs-nav">
+        {links.slice(0, 5).map((item, i) => (
+          <a href={item.href} aria-current={index === i ? 'page' : undefined}>
+            {item.title}
+          </a>
+        ))}
+      </nav>
+    </aside>
+    <article>
+      <div class="eyebrow">Guide / 0{index + 1}</div>
+      <h1>{heading || current.title}</h1>
+      <p>{description}</p>
+      <slot />
+      <nav class="next" aria-label="Guide navigation">
+        <a href={index ? links[index - 1].href : '/'}>
+          ← {index ? links[index - 1].title : 'Home'}
+        </a>
+        <a href={next.href}>{next.title} →</a>
+      </nav>
+    </article>
+  </div>
+</Base>

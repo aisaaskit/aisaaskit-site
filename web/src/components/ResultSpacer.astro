@@ -5,7 +5,11 @@ export interface Props {
   label?: string
 }
 
-const { id = 'result-region', minHeight = '240px', label = 'Analysis result' } = Astro.props
+const {
+  id = 'result-region',
+  minHeight = '240px',
+  label = 'Analysis result',
+} = Astro.props
 ---
 
 <div
@@ -14,18 +18,7 @@ const { id = 'result-region', minHeight = '240px', label = 'Analysis result' } =
   data-result-spacer="true"
   aria-label={label}
   aria-live="polite"
-  style={`min-height: ${minHeight};`}
+  data-min-height={minHeight}
 >
   <slot />
 </div>
-
-<style>
-  .result-spacer {
-    display: block;
-    border: 1px dashed #cbd5e1;
-    border-radius: 0.5rem;
-    padding: 1rem 1.25rem;
-    background: #f9fafb;
-    contain: layout;
-  }
-</style>
