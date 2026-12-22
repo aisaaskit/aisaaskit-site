@@ -13,6 +13,13 @@ app.get('*', async (c) => {
     return c.text('User-agent: *\nDisallow: /\n')
   const asset = await c.env.ASSETS.fetch(c.req.raw)
   const response = new Response(asset.body, asset)
+  // Keep edge-injected scripts out of documents protected by the same-origin CSP.
+  if (asset.headers.get('Content-Type')?.includes('text/html')) {
+    response.headers.set(
+      'Cache-Control',
+      'public, max-age=0, must-revalidate, no-transform',
+    )
+  }
   if (!production) response.headers.set('X-Robots-Tag', 'noindex, nofollow')
   response.headers.set(
     'Content-Security-Policy',

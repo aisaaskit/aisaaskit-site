@@ -71,12 +71,18 @@ describe('published contracts', () => {
     async (ENVIRONMENT) => {
       const env = {
         ENVIRONMENT,
-        ASSETS: { fetch: async () => new Response('public') },
+        ASSETS: {
+          fetch: async () =>
+            new Response('public', {
+              headers: { 'Content-Type': 'text/html' },
+            }),
+        },
       }
       const page = await app.request('/', {}, env)
       expect(page.headers.get('X-Robots-Tag')).toBe(
         ENVIRONMENT === 'production' ? null : 'noindex, nofollow',
       )
+      expect(page.headers.get('Cache-Control')).toContain('no-transform')
       expect(page.headers.get('Content-Security-Policy')).toContain(
         "script-src 'self';",
       )
