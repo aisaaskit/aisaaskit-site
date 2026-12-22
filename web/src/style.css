@@ -769,7 +769,10 @@ label {
   font-weight: 510;
   margin-top: 20px;
 }
+select,
 input {
+  color: var(--ink);
+  background: white;
   border: 1px solid #aab5c8;
   border-radius: 5px;
   width: 100%;
@@ -952,6 +955,20 @@ li code {
   aside nav {
     display: none;
   }
+  body:has(.drawer-open) {
+    overflow: hidden;
+  }
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    background: rgb(13 23 47 / 38%);
+    backdrop-filter: blur(2px);
+  }
+  .drawer-open {
+    z-index: 6;
+    background: white;
+  }
   .mast nav.open,
   aside nav.open {
     display: grid;
@@ -964,10 +981,19 @@ li code {
     border-radius: 0 0 8px 8px;
     left: 0;
     right: 0;
-    box-shadow: 0 14px 22px #11204212;
+    padding-bottom: calc(25px + env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 158px);
+    overflow-y: auto;
+    box-shadow:
+      0 16px 32px #101e4333,
+      0 3px 8px #101e4314;
+  }
+  aside nav.open {
+    position: static;
+    margin-bottom: 12px;
   }
   .mast nav.open {
-    padding: 16px 5.5% 22px;
+    padding: 16px 5.5% calc(28px + env(safe-area-inset-bottom));
   }
   .mast nav a {
     padding: 10px;
@@ -1086,6 +1112,11 @@ li code {
   .choices button {
     font-size: 13px;
     text-align: left;
+  }
+  pre.scrollable {
+    mask-image: linear-gradient(to right, black calc(100% - 46px), transparent);
+    scrollbar-color: #95acde #202f46;
+    scrollbar-width: thin;
   }
   .snippet pre {
     padding: 15px;
@@ -1210,5 +1241,289 @@ p a {
   }
   .p2 {
     left: 0;
+  }
+}
+.version {
+  margin-left: -46px;
+  border: 1px solid #cfdafd;
+  background: #f2f5ff;
+  font: 12px var(--mono);
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+.paused .snippet {
+  background: #303949;
+  color: #d2daea;
+}
+.paused .file span:after {
+  content: ' · Paused';
+  color: #ffe2a1;
+}
+#skills .choices {
+  gap: 26px;
+}
+@media (max-width: 950px) {
+  .version {
+    margin-left: -19px;
+  }
+}
+@media (max-width: 760px) {
+  .version {
+    margin-right: auto;
+  }
+  #skills .choices {
+    gap: 6px;
+    border: 0;
+  }
+  #skills .choices button {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    text-align: center;
+  }
+  #skills button[aria-pressed='true'] {
+    border-color: currentColor;
+    background: #eef3ff;
+  }
+  #skills p code {
+    white-space: nowrap;
+  }
+}
+.audience .choices {
+  display: flex;
+  gap: 22px;
+  margin: 0 0 10px;
+  border: 0;
+}
+.audience .choices button {
+  font-size: 13px;
+  padding: 3px 0 6px;
+}
+.audience .install {
+  width: 100%;
+}
+.hero {
+  padding-block: clamp(32px, 3.6vw, 58px);
+}
+#turn {
+  display: grid;
+  grid-template-columns: 0.86fr 2fr;
+  gap: 25px;
+  align-items: center;
+  padding: 24px;
+  margin-bottom: 30px;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.demo-head .eyebrow {
+  margin-bottom: 8px;
+}
+.demo-head h2 {
+  font-size: 24px;
+}
+.demo-head p {
+  font-size: 13px;
+  margin: 6px 0 16px;
+}
+.demo-head .button {
+  height: 39px;
+  font-size: 14px;
+}
+.demo-body {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  border: 1px solid #cfd7e5;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.demo-body,
+.demo-task,
+.stream {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.demo-task .file {
+  color: #1a2b47;
+  padding: 10px 16px;
+  border-bottom-color: var(--line);
+}
+#risk {
+  background: #fff2d6;
+  color: #7d4107;
+  font-size: 12px;
+  padding: 1px 7px;
+  border-radius: 4px;
+}
+.task-body {
+  padding: 14px 16px;
+}
+.task-body p,
+.task-body code {
+  font-size: 13px;
+}
+#command {
+  display: block;
+  margin-top: 8px;
+  color: #273e91;
+}
+.decisions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.decisions .button {
+  font-size: 13px;
+  height: 36px;
+  padding: 0 13px;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+#deny {
+  color: #9e2a26;
+}
+.stream {
+  background: #101523;
+  color: #edf2ff;
+  padding: 16px;
+  font: 13px/1.7 var(--mono);
+}
+.event-label {
+  color: #a7baff;
+  font: 12px var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.stream p {
+  font:
+    14px/1.6 Inter,
+    sans-serif;
+  color: #ccd3e5;
+  margin-top: 10px;
+}
+.stream ol {
+  list-style: none;
+  margin: 9px 0 0;
+  padding: 0;
+  font-size: 12px;
+}
+.stream li:before {
+  content: '› ';
+  color: #8aa5ff;
+}
+.stream samp {
+  display: block;
+  color: #a9ebd3;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#download {
+  display: inline-block;
+  background: #202f4e;
+  color: #d2e0ff;
+  border: 1px solid #4d6796;
+  padding: 5px 12px;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+.compare table {
+  font-size: 14px;
+  table-layout: fixed;
+}
+.compare th,
+.compare td {
+  padding: 15px 10px;
+}
+.compare tbody tr:first-child {
+  background: #eef3ff;
+}
+.compare td span {
+  display: none;
+}
+.compare a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sources {
+  font-size: 14px;
+}
+@media (max-width: 1000px) {
+  #turn {
+    grid-template-columns: 1fr;
+  }
+  .demo-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .demo-head p {
+    margin: 6px 0 0;
+  }
+  .compare table,
+  .compare tbody,
+  .compare caption {
+    display: block;
+  }
+  .compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .compare tbody tr {
+    display: block;
+    padding: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .compare tbody th {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 2px 0 8px;
+    border: 0;
+  }
+  .compare td {
+    display: grid;
+    grid-template-columns: 34% 1fr;
+    gap: 14px;
+    white-space: normal;
+    border: 0;
+    padding: 5px 0;
+  }
+  .compare td span {
+    display: block;
+    font-weight: 560;
+    color: #2b3548;
+  }
+}
+@media (max-width: 760px) {
+  #turn {
+    padding: 16px;
+    gap: 16px;
+  }
+  .demo-head {
+    align-items: start;
+    flex-direction: column;
+  }
+  .demo-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .demo-head .button {
+    width: 100%;
+  }
+  .stream ol {
+    font-size: 11px;
+  }
+  .task-body {
+    padding: 12px;
+  }
+  .compare td {
+    font-size: 13px;
   }
 }

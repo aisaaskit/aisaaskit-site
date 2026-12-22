@@ -1,4 +1,6 @@
 ---
+import TurnDemo from '../components/TurnDemo.astro'
+import Comparison from '../components/Comparison.astro'
 import Base from '../layouts/BaseLayout.astro'
 import ResponsivePicture from '../components/ResponsivePicture.astro'
 import AnswerCard from '../components/AnswerCard.astro'
@@ -7,7 +9,7 @@ import RelatedLinks from '../components/RelatedLinks.astro'
 import FaqAccordion from '../components/FaqAccordion.astro'
 import ResultSpacer from '../components/ResultSpacer.astro'
 import Code from '../components/Code.astro'
-import { faq, packages, links, version } from '../data/landing'
+import { faq, packages, links } from '../data/landing'
 import { examples, stages } from '../data/examples'
 import { install } from '../../../public/js/builder.js'
 const features = [
@@ -50,8 +52,8 @@ const features = [
   <div class="wrap">
     <section class="hero">
       <div class="lead">
-        <a class="release" href="/docs/agent">
-          <span>v{version}</span> Agent Protocol v2 <b>↗</b>
+        <a class="release" href="#turn">
+          <span>Protocol v2</span> Try an approval <b>↓</b>
         </a>
         <h1>
           Build AI SaaS
@@ -70,14 +72,34 @@ const features = [
             <span class="prompt">&gt;_</span> Playground
           </a>
         </div>
-        <div class="install">
-          <span aria-hidden="true">$</span>
-          <code>{install
-              .split(' ')
-              .map((word, i) => [i ? ' ' : '', <span>{word}</span>])}</code>
-          <button data-copy aria-label="Copy quickstart command">
-            Copy
-          </button>
+        <div data-switch class="audience">
+          <div class="choices" role="group" aria-label="Quickstart audience">
+            <button data-choice aria-pressed="true">
+              For Humans
+            </button>
+            <button data-choice aria-pressed="false">
+              For Coding Agents
+            </button>
+          </div>
+          <div class="install" data-panel>
+            <span aria-hidden="true">$</span>
+            <code>{install
+                .split(' ')
+                .map((word, i) => [i ? ' ' : '', <span>{word}</span>])}</code>
+            <button data-copy aria-label="Copy quickstart command">
+              Copy
+            </button>
+          </div>
+          <div class="install" data-panel hidden>
+            <code>
+              Read https://aisaaskit.app/SKILL.md and initialize a new AISaaS
+              app with the minimal tool-first template. Verify it locally and
+              stop before deployment.
+            </code>
+            <button data-copy aria-label="Copy coding agent instructions">
+              Copy
+            </button>
+          </div>
         </div>
       </div>
       <div class="art">
@@ -100,6 +122,7 @@ const features = [
         </a>
       </div>
     </section>
+    <TurnDemo />
     <section
       class="pipeline"
       data-switch
@@ -196,6 +219,7 @@ const features = [
         </div>
       </div>
     </section>
+    <Comparison />
     <div class="section">
       <div class="eyebrow">Ecosystem</div>
       <ComparisonTable

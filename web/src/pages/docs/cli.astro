@@ -28,6 +28,45 @@ const reasons = [
       'aisaas --help\naisaas schema --json\naisaas schema app --json\naisaas schema "app init" --compact --json'
     }
   />
+  <h2 id="release">What changed in v0.2.23</h2>
+  <p>
+    For a documentation site or a Worker without demo billing and database
+    bindings, start with <code>--minimal</code>. Use <code>--only</code> to
+    install one skill in the current project.
+  </p>
+  <Code
+    code={
+      'aisaas app init my-docs --template tool-first --minimal --json\ncd my-docs\naisaas skill install --agent codex --only aisaas-dev --json'
+    }
+  />
+  <h3>Compare contracts</h3>
+  <p>
+    With no paths, the CLI looks for a cached baseline. Inspect{' '}
+    <code>baseline_source</code> to confirm the comparison. With one path, it
+    compares the specified snapshot to your workspace. Two paths compare saved
+    snapshots.
+  </p>
+  <Code
+    code={
+      'aisaas app graph diff --json\naisaas app graph export --out .aisaas/base.json --json\n# Make your changes before comparing\naisaas app graph diff .aisaas/base.json --json'
+    }
+  />
+  <h3>Investigate failures</h3>
+  <p>
+    For a linked sandbox, group failures from logs. To inspect specific pages,
+    pass comma-separated paths to <code>--routes</code> instead of scanning the
+    entire site.
+  </p>
+  <Code
+    code={
+      'aisaas app logs --failures --env sandbox --json\naisaas qa walkthrough --env sandbox --browser --routes / --json'
+    }
+  />
+  <p>
+    See <a href="/docs/agent#replay">Protocol v2 changes</a> for stream recovery
+    and cancellation, or{' '}
+    <a href="/docs/evals#latest">review a deployment plan</a>.
+  </p>
   <h2>Service reference</h2>
   <p>
     Use <code>--help</code> before running writes. Execute project commands

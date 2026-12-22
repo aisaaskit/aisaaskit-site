@@ -1,0 +1,57 @@
+<section id="turn" aria-labelledby="sample-title">
+  <div class="demo-head">
+    <div>
+      <div class="eyebrow">Agent Protocol v2</div>
+      <h2 id="sample-title">Review a tool call</h2>
+      <p>Local simulation · No model or shell calls</p>
+    </div>
+    <button class="button blue" id="run">
+      Run sample turn
+    </button>
+  </div>
+  <div class="demo-body">
+    <div class="demo-task">
+      <div class="file">
+        <span>bash_exec</span>
+        <span id="risk" hidden>
+          Medium risk
+        </span>
+      </div>
+      <div class="task-body">
+        <p>
+          Write a short note to <code>outputs/report.txt</code>.
+        </p>
+        <code id="command">
+          printf '%s\n' 'Ready for review' | tee outputs/report.txt
+        </code>
+        <label hidden id="edit-label">
+          Note text
+          <input id="note" value="Ready for review" maxlength="64" required />
+        </label>
+        <div class="decisions" hidden>
+          <button id="approve" class="button dark">
+            Approve
+          </button>
+          <button id="edit" class="button">
+            Edit
+          </button>
+          <button id="deny" class="button">
+            Deny
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="stream" aria-live="polite">
+      <span class="event-label">Event stream</span>
+      <p id="ready">
+        Start a turn, inspect the arguments and decide whether the agent can
+        write the file.
+      </p>
+      <ol id="events"></ol>
+      <a id="download" download="report.txt" hidden>
+        ↓ report.txt
+      </a>
+    </div>
+  </div>
+</section>
+<script is:inline type="module" src="/js/turn.js"></script>

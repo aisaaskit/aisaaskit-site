@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import app from '../server/index'
-import { build, install } from '../public/js/builder.js'
-import { faq, links, packages } from '../web/src/data/landing'
+import { build, install, copilot } from '../public/js/builder.js'
+import { faq, links, packages, version } from '../web/src/data/landing'
 import { buildFaqPageJsonLd } from '@aisaaskit/kit/seo'
 import { EXIT_CODES } from '@aisaaskit/core/contracts'
 
@@ -16,12 +16,29 @@ describe('CLI builder', () => {
     const { commands, code } = build('report-app', true, 6, 0.12, true)
     expect(commands).toContain('cd report-app')
     expect(commands).toContain('app add agent --with-sandbox')
-    expect(commands).toContain('--plan "$PLAN_ID"')
+    expect(commands).toContain('--plan latest')
     expect(commands).not.toContain('production')
     expect(code).toContain('resolveSandbox: () => sandboxAdapter')
     expect(code).toContain('maxSteps: 6')
     expect(code).toContain('maxCostUsd: 0.12')
   })
+  it.each(['r2', 'd1', 'memory'])(
+    'selects the %s workspace and mount route',
+    (storage) => {
+      const output = build('files', false, 5, 0.25, false, storage)
+      expect(output.commands.includes('--minimal')).toBe(storage === 'memory')
+      expect(output.workspace.includes('createR2WorkspaceFS')).toBe(
+        storage === 'r2',
+      )
+      expect(output.workspace.includes('createSqlWorkspaceFS')).toBe(
+        storage !== 'memory',
+      )
+      expect(output.commands).toContain('--routes /copilot')
+      expect(copilot).toContain('<AgentChat />')
+    },
+  )
+  it('rejects unknown storage', () =>
+    expect(() => build('test', false, 1, 1, false, 'other')).toThrow())
   it.each([
     'test;id',
     '$(date)',
@@ -46,6 +63,15 @@ describe('CLI builder', () => {
 })
 describe('published contracts', () => {
   it('uses the public package set and exit codes', () => {
+    for (const name of ['core', 'kit']) {
+      const installed = JSON.parse(
+        readFileSync(
+          'node_modules/@aisaaskit/' + name + '/package.json',
+          'utf8',
+        ),
+      )
+      expect(installed.version).toBe(version)
+    }
     expect(packages.map((p) => p.metric)).toHaveLength(5)
     expect(Object.values(EXIT_CODES)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
   })

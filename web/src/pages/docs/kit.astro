@@ -57,6 +57,12 @@ export function reportKey(owner: string) {
   return key
 }`}
   />
+  <p>
+    For agent files, <code>createSqlWorkspaceFS</code> uses owner-scoped SQL
+    records. In v0.2.23, <code>readBytes</code> restores binary content without
+    a column migration. Choose the <a href="/playground">D1 SQL preset</a> to
+    require a database binding.
+  </p>
   <h2 id="routing">AI Router</h2>
   <p>
     Use <code>createDynamicAiRouter</code> from <code>@aisaaskit/kit/ai</code>{' '}

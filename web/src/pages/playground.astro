@@ -2,7 +2,8 @@
 import Base from '../layouts/BaseLayout.astro'
 import Code from '../components/Code.astro'
 import ResultSpacer from '../components/ResultSpacer.astro'
-import { build } from '../../../public/js/builder.js'
+import { build, copilot } from '../../../public/js/builder.js'
+import { version } from '../data/landing'
 const initial = build()
 ---
 
@@ -11,7 +12,7 @@ const initial = build()
   description="Configure an agent, generate CLI commands and copy the matching TypeScript edits for your tool-first project. No API key required."
 >
   <div class="wrap inner">
-    <div class="eyebrow">Playground</div>
+    <div class="eyebrow">Playground / v{version}</div>
     <h1>CLI command builder</h1>
     <p class="intro">
       Configure a tool-first app and preview the code as you type. Everything
@@ -30,6 +31,18 @@ const initial = build()
             autocomplete="off"
             spellcheck="false"
           />
+        </label>
+        <label>
+          Workspace storage
+          <select name="storage">
+            <option value="r2">R2 + D1 fallback</option>
+            <option value="d1">D1 SQL</option>
+            <option value="memory">Minimal (no DB)</option>
+          </select>
+        </label>
+        <label class="check">
+          <input name="minimal" type="checkbox" />
+          Use --minimal
         </label>
         <label>
           Max steps per run
@@ -62,13 +75,36 @@ const initial = build()
       <ResultSpacer minHeight="480px" label="Generated setup">
         <Code id="commands" label="01 / Terminal" code={initial.commands} />
         <p>
-          Run each command separately. Pause after adding the agent. In{' '}
-          <code>server/agent.ts</code>, replace the block from{' '}
-          <code>const agent = createAgentLoop</code> through the return of{' '}
-          <code>createAgentHandlers</code> inside{' '}
-          <code>createRequestAgentHandlers</code>.
+          Run one step at a time. After adding the agent, edit{' '}
+          <code>createRequestAgentHandlers</code> in{' '}
+          <code>server/agent.ts</code>. Replace the block starting at{' '}
+          <code>const r2Bucket</code> and ending just before{' '}
+          <code>const workspaceTools</code>.
         </p>
-        <Code id="agent" label="02 / server/agent.ts" code={initial.code} />
+        <Code
+          id="storage-code"
+          label="02 / WorkspaceFS"
+          code={initial.workspace}
+        />
+        <p id="storage-note">
+          Bind STORAGE or R2 for files and DB for D1 fallback. Without either,
+          files live in memory.
+        </p>
+        <p>
+          Replace the block from <code>const agent = createAgentLoop</code>{' '}
+          through the return of <code>createAgentHandlers</code>.
+        </p>
+        <Code id="agent" label="03 / server/agent.ts" code={initial.code} />
+        <p>
+          Create the page below before running the route check. Set the
+          production site URL in <code>astro.config.mjs</code> for canonical
+          links. The CLI adds the component and API handlers separately.
+        </p>
+        <Code
+          id="copilot"
+          label="04 / web/src/pages/copilot.astro"
+          code={copilot}
+        />
         <p id="runner-note" hidden>
           Set SANDBOX_URL and SANDBOX_API_KEY on the Worker.{' '}
           <a href="/docs/agent#runner">Configure the Linux runner</a> before
@@ -79,6 +115,24 @@ const initial = build()
           generated eval uses scripted responses.{' '}
           <a href="/docs/evals">Review release prerequisites →</a>
         </p>
+        <details>
+          <summary>Maintenance commands</summary>
+          <p>
+            Use these separately. Review local UI edits before refreshing the
+            two generated chat files. The logs command needs a linked
+            application and sandbox access.
+          </p>
+          <Code
+            code={
+              'aisaas skill install --agent codex --only aisaas-dev --dry-run --json\naisaas app graph diff --json\naisaas app add agent --update-ui --json\naisaas app logs --env sandbox --failures --json'
+            }
+          />
+          <p>
+            <a href="/docs/agent#replay">
+              Resume streams, cancel turns and replay session history →
+            </a>
+          </p>
+        </details>
       </ResultSpacer>
     </div>
   </div>

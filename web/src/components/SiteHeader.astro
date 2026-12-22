@@ -1,5 +1,5 @@
 ---
-import { links } from '../data/landing'
+import { links, version } from '../data/landing'
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
 ---
 
@@ -8,6 +8,9 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
     <a href="/" class="brand">
       <img src="/mark.png" alt="" width="34" height="26" />
       AISaaS Kit
+    </a>
+    <a class="version" href="/docs/cli#release">
+      v{version}
     </a>
     <button class="menu" aria-controls="nav" aria-expanded="false">
       Menu
@@ -25,7 +28,7 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
           {title}
         </a>
       ))}
-      <a class="npm" href="https://www.npmjs.com/package/@aisaaskit/cli">
+      <a class="npm" href="https://www.npmjs.com/org/aisaaskit">
         npm ↗
       </a>
       <a class="button dark" href={links[0].href}>

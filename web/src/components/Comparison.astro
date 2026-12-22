@@ -1,0 +1,131 @@
+---
+const columns = [
+  'Delivery',
+  'Contract checks',
+  'Approval & isolation',
+  'Evals & canaries',
+  'Operations',
+]
+const tools = [
+  [
+    'AISaaS Kit',
+    '/docs',
+    'Edge CLI for Worker apps, plans and releases',
+    'AppGraph diff gates breaking changes',
+    'Per-call review and optional bwrap runner',
+    'Agent eval with canary checks',
+    'LoopLogs across four feedback loops',
+  ],
+  [
+    'Cloudflare Agents SDK',
+    'https://developers.cloudflare.com/agents/',
+    'Workers deployment with Wrangler',
+    'Define app checks in CI',
+    'Tool approvals and Cloudflare Sandbox integration',
+    'Choose test suites and release criteria',
+    'Agent tracing and Workers logs',
+  ],
+  [
+    'Mastra',
+    'https://mastra.ai/docs/agents/human-in-the-loop',
+    'Agent application build and deployment',
+    'Workflow schemas and project tests',
+    'Tool approval and suspend/resume',
+    'Scorers for agent and workflow outputs',
+    'Trace agent and workflow spans',
+  ],
+  [
+    'Trigger.dev',
+    'https://trigger.dev/docs/ai/evals',
+    'Deploy background tasks',
+    'Task validation and project tests',
+    'Wait for an approval token',
+    'Build evaluation runs as tasks',
+    'Inspect task runs and traces',
+  ],
+  [
+    'SaaS starter',
+    '',
+    'Template and hosting provider',
+    'Project-specific CI',
+    'Depends on integrations',
+    'Project-defined test suite',
+    'Hosting and analytics tools',
+  ],
+]
+---
+
+<section class="section compare">
+  <div class="eyebrow">Choosing a stack</div>
+  <h2>Why AISaaS Kit?</h2>
+  <p class="intro">
+    Use the same CLI to compare application contracts, check agent behavior and
+    promote a reviewed Worker build. Compare where each stack handles review,
+    execution and regression tests.
+  </p>
+  <table>
+    <caption>
+      Typical workflows by platform. A SaaS starter is a template category. Each
+      row shows one approach. Integrations vary.
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Stack</th>
+        {columns.map((label) => (
+          <th scope="col">{label}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {tools.map(([name, url, ...cells]) => (
+        <tr>
+          <th scope="row">{url ? <a href={url}>{name}</a> : name}</th>
+          {cells.map((cell, i) => (
+            <td>
+              <span aria-hidden="true">{columns[i]}</span>
+              {cell}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="sources">
+    Reference guides ·{' '}
+    <a href="https://developers.cloudflare.com/agents/tools/sandbox/">
+      Cloudflare Sandbox
+    </a>{' '}
+    · <a href="https://mastra.ai/docs/evals/overview">Mastra evals</a> ·{' '}
+    <a href="https://trigger.dev/product/human-in-the-loop">
+      Trigger.dev approvals
+    </a>
+  </p>
+</section>
+<section class="section">
+  <div class="eyebrow">Reference architectures</div>
+  <h2>Built with AISaaS Kit</h2>
+  <div class="matrix showcase">
+    <a href="/SKILL.md">
+      <div class="kicker">
+        LIVE / aisaaskit.app <span>↗</span>
+      </div>
+      <h3>This developer site</h3>
+      <p>
+        The CLI scaffolds and ships the site. Astro renders HTML at build time,
+        Kit supplies metadata and a Worker serves it under a same-origin script
+        policy. The playground runs offline after loading.
+      </p>
+    </a>
+    <a href="/playground">
+      <div class="kicker">
+        BLUEPRINT / Copilot <span>→</span>
+      </div>
+      <h3>Document analysis SaaS</h3>
+      <p>
+        Store uploads in R2, persist sessions in D1 and ask the user before
+        running a command. A private Linux runner can process documents without
+        network access and return a downloadable report.
+      </p>
+    </a>
+  </div>
+</section>

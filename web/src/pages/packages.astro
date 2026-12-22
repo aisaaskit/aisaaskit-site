@@ -3,6 +3,12 @@ import Base from '../layouts/BaseLayout.astro'
 import ComparisonTable from '../components/ComparisonTable.astro'
 import Code from '../components/Code.astro'
 import { packages } from '../data/landing'
+const agents = [
+  ['Codex', 'codex', '.codex/skills'],
+  ['Claude Code', 'claude', '.claude/skills'],
+  ['Cursor', 'cursor', '.cursor/skills'],
+  ['OpenCode', '.opencode/skills', '.opencode/skills'],
+]
 const skills = [
   ['aisaas-dev', 'Scaffold a project, check contracts and plan a release.'],
   [
@@ -56,16 +62,34 @@ const skills = [
         }
       />
     ))}
-    <h2>Agent skills</h2>
-    <p>
-      Preview the bundled workflows, then install them for Codex. Change the
-      agent selector to match your coding environment.
-    </p>
-    <Code
-      code={
-        'aisaas skill install --agent codex --dry-run --json\naisaas skill install --agent codex --json'
-      }
-    />
+    <section id="skills" data-switch>
+      <h2>Agent skills</h2>
+      <p>
+        Choose your coding environment. Run the preview first and check the
+        destination before installing the bundled skills.
+      </p>
+      <div class="choices" role="group" aria-label="Coding environment">
+        {agents.map(([name], i) => (
+          <button data-choice aria-pressed={i === 0}>
+            {name}
+          </button>
+        ))}
+      </div>
+      {agents.map(([, target, folder], i) => (
+        <div data-panel hidden={i !== 0}>
+          <Code
+            label={folder}
+            code={`aisaas skill install --agent ${target} --dry-run --json\naisaas skill install --agent ${target} --json`}
+          />
+        </div>
+      ))}
+      <p>
+        To install one workflow, add <code>--only aisaas-dev</code>. OpenCode
+        uses its{' '}
+        <a href="https://opencode.ai/docs/skills/">project skills directory</a>{' '}
+        as a custom CLI target.
+      </p>
+    </section>
     <dl>
       {skills.map(([name, role]) => (
         <div>

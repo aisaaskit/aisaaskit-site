@@ -1,6 +1,7 @@
 ---
 import Docs from '../../layouts/Docs.astro'
 import Code from '../../components/Code.astro'
+import { copilot } from '../../../../public/js/builder.js'
 import { sandbox } from '../../data/examples'
 ---
 
@@ -14,6 +15,21 @@ import { sandbox } from '../../data/examples'
     The scaffold wires <code>registerAgentRoutes(app)</code> and creates a
     request-scoped agent with a router, session store and tools. Use a verified
     actor identity for private data.
+  </p>
+  <h2 id="copilot">Mount the copilot page</h2>
+  <p>
+    Save this as <code>web/src/pages/copilot.astro</code>. The CLI creates the
+    chat component and API routes. Your page determines where the interface
+    appears.
+  </p>
+  <Code label="web/src/pages/copilot.astro" code={copilot} />
+  <Code code="aisaas qa walkthrough --serve --browser --routes /copilot --json" />
+  <p>
+    To refresh an existing chat UI, review local changes and run{' '}
+    <code>aisaas app add agent --update-ui --json</code>. This updates{' '}
+    <code>AgentChat.astro</code> and <code>agent-chat.js</code>, leaving your
+    server implementation intact. Check that your own router forwards{' '}
+    <code>/api/agent/*</code> to the handlers.
   </p>
   <h2>Protocol v2 streaming</h2>
   <p>
@@ -54,6 +70,43 @@ import { sandbox } from '../../data/examples'
       </div>
     ))}
   </dl>
+  <h2 id="replay">Resume, cancel and replay</h2>
+  <p>
+    Use the same actor identity and the default <code>/api/agent</code> prefix
+    for each request. The v0.2.23 client can reconnect after an interrupted
+    stream, switch sessions and retry a turn.
+  </p>
+  <dl>
+    <div>
+      <dt>GET /runs/:runId/events</dt>
+      <dd>
+        Send the last received frame ID as <code>Last-Event-ID</code>. Replay
+        resumes after that sequence within the retained event history.
+      </dd>
+    </div>
+    <div>
+      <dt>POST /runs/:runId/cancel</dt>
+      <dd>
+        Request cancellation of an active run. A cancelled run ends with{' '}
+        <code>cancelled: true</code>. Check the final state before retrying.
+      </dd>
+    </div>
+    <div>
+      <dt>GET /sessions/:id</dt>
+      <dd>
+        Match each tool call ID to <code>toolRecords</code> to restore its
+        status, duration and exit code where available.
+      </dd>
+    </div>
+    <div>
+      <dt>POST /chat</dt>
+      <dd>
+        Supply <code>sessionId</code> and <code>regenerateFrom: "last"</code> to
+        retry. To edit, use the user message ID and a replacement prompt. Later
+        turns are discarded when branching from that message.
+      </dd>
+    </div>
+  </dl>
   <h2>Approval decisions</h2>
   <p>
     POST decisions keyed by tool call ID to <code>/api/agent/approve</code>.
@@ -78,11 +131,14 @@ import { sandbox } from '../../data/examples'
   <h2>WorkspaceFS</h2>
   <p>
     Choose memory, R2 or SQL storage from{' '}
-    <code>@aisaaskit/kit/workspace-fs</code>. Binary uploads retain their bytes.
-    The prompt receives metadata. Write user files to{' '}
-    <code>/workspace/outputs/</code>, list them with{' '}
-    <code>GET /api/agent/files?dir=outputs</code> and follow the actor-scoped
-    download URL. List conversations at <code>GET /api/agent/sessions</code>.
+    <code>@aisaaskit/kit/workspace-fs</code>. The scaffold prefers R2, then D1,
+    then in-memory storage. The SQL implementation (<code>SqlWorkspaceFS</code>)
+    encodes binary content in its existing text column. Use{' '}
+    <code>readBytes</code> for a lossless round trip. The prompt receives
+    metadata. Write user files to <code>/workspace/outputs/</code>, list them
+    with <code>GET /api/agent/files?dir=outputs</code> and follow the
+    actor-scoped download URL. List conversations at{' '}
+    <code>GET /api/agent/sessions</code>.
   </p>
   <h2 id="runner">Isolated shell execution</h2>
   <p>

@@ -1,7 +1,7 @@
 import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 import assert from 'node:assert/strict'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import { install } from '../public/js/builder.js'
 
 const url = new URL(process.env.AISAAS_JOURNEY_URL)
@@ -34,12 +34,13 @@ try {
   if (full) await mkdir(folder, { recursive: true })
   for (const width of [1280, 390]) {
     const context = await browser.newContext({
-      viewport: { width, height: 900 },
+      viewport: { width, height: width === 390 ? 844 : 900 },
       permissions: ['clipboard-read', 'clipboard-write'],
       extraHTTPHeaders: { 'X-AISaaS-QA': '1' },
     })
     const p = await context.newPage()
     p.setDefaultTimeout(7000)
+    p.setDefaultNavigationTimeout(20000)
     p.on('pageerror', (e) => issues.push(e.message))
     p.on('console', (e) => {
       if (e.type() === 'error') issues.push(e.text())
@@ -48,7 +49,9 @@ try {
       if (r.status() >= 400) issues.push([r.status(), r.url()])
     })
     p.on('requestfailed', (r) => issues.push([r.url(), r.failure()]))
-    for (const path of full ? pages : ['/', '/docs', '/playground']) {
+    for (const path of full
+      ? pages
+      : ['/', '/docs', '/packages', '/playground']) {
       const res = await p.goto(new URL(path + '?utm_source=qa', url).href)
       assert.equal(res.status(), 200, path)
       assert.equal(
@@ -139,12 +142,7 @@ try {
             )
           }),
         )
-        if (width === 390) {
-          await p.click('.menu')
-          assert(await p.locator('#nav').isVisible())
-          await p.keyboard.press('Escape')
-          assert(!(await p.locator('#nav').isVisible()))
-        }
+
         await p.click('.install button')
         assert.equal(
           await p.evaluate(() => navigator.clipboard.readText()),
@@ -167,6 +165,51 @@ try {
             )
           }
         }
+        assert.match(
+          await p.locator('.audience [data-panel]:visible code').textContent(),
+          /Read https:\/\/aisaaskit.app\/SKILL.md/,
+        )
+        await p.getByRole('button', { name: 'For Humans' }).click()
+        await context.setOffline(true)
+        const start = async () => {
+          await p.click('#run')
+          await p.waitForSelector('#approve')
+          assert.deepEqual(await p.locator('#events li').allTextContents(), [
+            'tool_input_available',
+            'tool_approval_requested',
+          ])
+          assert.equal((await p.textContent('#risk')).trim(), 'Medium risk')
+          assert(!(await p.locator('#download').isVisible()))
+        }
+        await start()
+        await p.click('#deny')
+        assert.match(await p.textContent('#events'), /declined/)
+        assert(!(await p.locator('#download').isVisible()))
+        for (const note of ['Ready for review', "<b>Owner's note</b>"]) {
+          await start()
+          if (note !== 'Ready for review') {
+            await p.click('#edit')
+            await p.fill('#note', note)
+            assert.equal(await p.locator('#command b').count(), 0)
+          }
+          await p.click('#approve')
+          await p.waitForSelector('#download')
+          assert.match(
+            await p.textContent('#events'),
+            /tool_output_delta.*stdout[\s\S]*file_created/,
+          )
+          assert.equal(await p.textContent('#events samp'), note + '\n')
+          const [download] = await Promise.all([
+            p.waitForEvent('download'),
+            p.click('#download'),
+          ])
+          assert.equal(download.suggestedFilename(), 'report.txt')
+          assert.equal(
+            await readFile(await download.path(), 'utf8'),
+            note + '\n',
+          )
+        }
+        await context.setOffline(false)
         await p.click('summary')
         assert(
           await p
@@ -175,17 +218,108 @@ try {
             .evaluate((d) => d.open),
         )
       }
-      if (path === '/docs' && width === 390) {
-        await p.click('.contents')
-        assert(await p.locator('#docs-nav').isVisible())
-        await p.click('.contents')
-        assert(!(await p.locator('#docs-nav').isVisible()))
+      if (width === 390 && (path === '/' || path === '/docs')) {
+        const toggle = p.locator(path === '/' ? '.menu' : '.contents')
+        const panel = p.locator(path === '/' ? '#nav' : '#docs-nav')
+        const scrim = p.locator('.scrim')
+        for (const action of ['backdrop', 'escape']) {
+          await toggle.click()
+          assert((await panel.isVisible()) && (await scrim.isVisible()))
+          assert.equal(await toggle.getAttribute('aria-expanded'), 'true')
+          assert(
+            await panel.evaluate(
+              (el) =>
+                getComputedStyle(el).boxShadow !== 'none' &&
+                el.getBoundingClientRect().bottom < innerHeight,
+            ),
+          )
+          if (action === 'backdrop') await p.mouse.click(180, 810)
+          else await p.keyboard.press('Escape')
+          assert(!(await panel.isVisible()) && !(await scrim.isVisible()))
+          assert.equal(await toggle.getAttribute('aria-expanded'), 'false')
+        }
+      }
+      if (path === '/packages') {
+        for (const [name, target] of [
+          ['Codex', 'codex'],
+          ['Claude Code', 'claude'],
+          ['Cursor', 'cursor'],
+          ['OpenCode', '.opencode/skills'],
+        ]) {
+          const button = p.getByRole('button', { name, exact: true })
+          await button.click()
+          assert.equal(await button.getAttribute('aria-pressed'), 'true')
+          const snippet = p.locator('#skills .snippet:visible')
+          const expected = 'aisaas skill install --agent ' + target
+          assert.equal(
+            await snippet.locator('code').textContent(),
+            expected + ' --dry-run --json\n' + expected + ' --json',
+          )
+          await snippet.locator('button').click()
+          assert.equal(
+            await p.evaluate(() => navigator.clipboard.readText()),
+            await snippet.locator('code').textContent(),
+          )
+          if (width === 390) {
+            const pre = snippet.locator('pre')
+            await p.waitForFunction(() =>
+              document
+                .querySelector('#skills [data-panel]:not([hidden]) pre')
+                ?.classList.contains('scrollable'),
+            )
+            assert(
+              await pre.evaluate(
+                (el) =>
+                  el.scrollWidth > el.clientWidth &&
+                  getComputedStyle(el).maskImage !== 'none',
+              ),
+            )
+            await pre.evaluate((el) => (el.scrollLeft = el.scrollWidth))
+            await p.waitForFunction(
+              () =>
+                !document
+                  .querySelector('#skills [data-panel]:not([hidden]) pre')
+                  ?.classList.contains('scrollable'),
+            )
+          }
+        }
       }
       if (path === '/playground') {
         await context.setOffline(true)
+        await p.selectOption('[name=storage]', 'd1')
+        assert.match(
+          await p.textContent('#storage-code code'),
+          /createSqlWorkspaceFS/,
+        )
+        await p.check('[name=minimal]')
+        assert.equal(await p.inputValue('[name=storage]'), 'memory')
+        assert.match(await p.textContent('#commands code'), /--minimal/)
+        assert.match(
+          await p.textContent('#storage-code code'),
+          /getFallbackMemoryWorkspace/,
+        )
+        await p.uncheck('[name=minimal]')
+        assert.equal(await p.inputValue('[name=storage]'), 'd1')
+        await p.selectOption('[name=storage]', 'memory')
+        assert(await p.isChecked('[name=minimal]'))
+        await p.selectOption('[name=storage]', 'r2')
+        assert(!(await p.isChecked('[name=minimal]')))
+        assert.match(
+          await p.textContent('#storage-code code'),
+          /createR2WorkspaceFS/,
+        )
+        await p.fill('[name=project]', 'last-good')
+        const previous = await p.textContent('#commands code')
         await p.fill('[name=project]', 'demo;id')
-        assert(!(await p.locator('#commands').isVisible()))
+        assert(await p.locator('#commands').isVisible())
+        assert.equal(await p.textContent('#commands code'), previous)
+        assert(await p.locator('[role=alert]').isVisible())
+        assert(
+          await p.locator('[aria-label="Generated setup"].paused').isVisible(),
+        )
         await p.fill('[name=project]', 'paper-app')
+        assert.equal(await p.textContent('[role=alert]'), '')
+        assert.equal(await p.locator('.paused').count(), 0)
         await p.fill('[name=steps]', '7')
         await p.fill('[name=cost]', '0.42')
         await p.check('[name=sandbox]')

@@ -3,6 +3,7 @@
 > TypeScript runtime and delivery CLI for AI SaaS on Cloudflare Workers.
 
 ## Documentation
+- [Coding agent instructions](https://aisaaskit.app/SKILL.md): Start a minimal project and verify a sandbox release.
 - [Quickstart](https://aisaaskit.app/docs): Initialize a tool-first project.
 - [CLI reference](https://aisaaskit.app/docs/cli): Commands, JSON results and exit codes.
 - [Runtime](https://aisaaskit.app/docs/kit): SQL adapters, storage, AI routing, identity and billing.

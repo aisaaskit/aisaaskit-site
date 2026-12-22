@@ -2,7 +2,7 @@ export const install =
   'npm i -g @aisaaskit/cli && aisaas app init my-app --template tool-first'
 export const baseline = 'aisaas app graph export --out .aisaas/base.json --json'
 export const verify =
-  'aisaas app graph export --out .aisaas/head.json --json\naisaas app graph diff .aisaas/base.json .aisaas/head.json --json\naisaas app verify --json'
+  'aisaas app graph diff .aisaas/base.json --json\naisaas app verify --json'
 export const deploy =
   'aisaas env check --env sandbox --json\naisaas deploy plan --env sandbox --json\n# Review the plan, then enter its plan_id\nread -r PLAN_ID\naisaas deploy push --env sandbox --plan "$PLAN_ID" --json'
 export const qa =
@@ -14,6 +14,7 @@ export function build(
   steps = 10,
   budget = 0.25,
   release = false,
+  storage = 'r2',
 ) {
   if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(name) || name.length > 40)
     throw Error(
@@ -28,22 +29,29 @@ export function build(
     budget > 10
   )
     throw Error('Choose 1–50 steps and a cost limit from $0.01 to $10.')
+  if (!Object.hasOwn(workspaces, storage))
+    throw Error('Choose a workspace backend.')
   const add =
     'aisaas app add agent' + (sandbox ? ' --with-sandbox' : '') + ' --json'
   const commands = [
-    install.replace('my-app', name),
+    install.replace('my-app', name) +
+      (storage === 'memory' ? ' --minimal' : ''),
     'cd ' + name,
     'pnpm install',
     baseline,
     add,
-    '# Apply the server/agent.ts edit below, then run',
+    '# Apply both server edits and add the copilot page below',
     evaluate,
     verify,
+    'aisaas qa walkthrough --serve --browser --routes /copilot --json',
   ]
   if (release)
     commands.push(
-      '# After signing in and provisioning sandbox resources',
-      deploy,
+      '# Sign in, provision bindings and commit reviewed changes first',
+      'aisaas env check --env sandbox --json',
+      'aisaas deploy plan --env sandbox --json',
+      '# Stop and review. Use latest only if the reviewed plan is still newest.',
+      'aisaas deploy push --env sandbox --plan latest --json',
       qa,
     )
   const code = [
@@ -64,5 +72,58 @@ export function build(
     ...(sandbox ? ['  resolveSandbox: () => sandboxAdapter,'] : []),
     '})',
   ].join('\n')
-  return { commands: commands.join('\n'), code, add }
+  return {
+    commands: commands.join('\n'),
+    code,
+    add,
+    workspace: workspaces[storage],
+  }
+}
+
+export const copilot = `---
+import AgentChat from '../components/blocks/AgentChat.astro'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent workspace</title>
+    <link rel="canonical" href={new URL('/copilot', Astro.site)} />
+    <meta name="description" content="Review tool requests and download generated files." />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <main>
+      <h1>Agent workspace</h1>
+      <p>Describe your task and attach any files the agent needs.
+        Review the proposed action and arguments before approving a tool.
+        You can decline a request, stop a run or review the conversation
+        in the session list. Completed files appear in the output panel.</p>
+      <AgentChat />
+    </main>
+  </body>
+</html>`
+
+const workspaces = {
+  r2: `const r2Bucket = env.STORAGE ?? env.R2
+const workspaceFs = r2Bucket
+  ? createR2WorkspaceFS({
+      storage: createCloudflareR2Storage(r2Bucket),
+      ownerId: actorOwnerId,
+    })
+  : env.DB
+    ? createSqlWorkspaceFS({
+        db: createCloudflareD1Adapter(env.DB),
+        ownerId: actorOwnerId,
+      })
+    : getFallbackMemoryWorkspace(actorOwnerId)`,
+  d1: `const r2Bucket = null
+if (!env.DB) throw new Error('Missing D1 binding: DB')
+const workspaceFs = createSqlWorkspaceFS({
+  db: createCloudflareD1Adapter(env.DB),
+  ownerId: actorOwnerId,
+})`,
+  memory: `const r2Bucket = null
+const workspaceFs = getFallbackMemoryWorkspace(actorOwnerId)`,
 }

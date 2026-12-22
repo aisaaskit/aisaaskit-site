@@ -1,6 +1,6 @@
 lock_version: 1
-cli_version: 0.2.22
-sdk_version: 0.2.22
+cli_version: 0.2.23
+sdk_version: 0.2.23
 cli_api: 2.0.0
 template: tool-first
 project_id: aisaaskit
