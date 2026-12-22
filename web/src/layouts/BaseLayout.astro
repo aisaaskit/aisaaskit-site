@@ -18,6 +18,12 @@ const org = {
   name: 'AISaaS Kit',
   url: root,
   logo: root + '/mark.png',
+  email: 'support@aisaaskit.app',
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'technical support',
+    email: 'support@aisaaskit.app',
+  },
 }
 const article = path.startsWith('/docs')
 const head = renderPageHeadHtml(
@@ -98,6 +104,7 @@ const head = renderPageHeadHtml(
           <a href="https://dashboard.aisaaskit.app">Dashboard ↗</a>
           <a href="/SKILL.md">SKILL.md</a>
           <a href="/llms.txt">llms.txt</a>
+          <a href="mailto:support@aisaaskit.app">support@aisaaskit.app</a>
         </nav>
       </div>
     </footer>
