@@ -1,13 +1,15 @@
-export const install =
-  'npm i -g @aisaaskit/cli && aisaas app init my-app --template tool-first'
-export const baseline = 'aisaas app graph export --out .aisaas/base.json --json'
+export const install = 'npm i -g aisaaskit'
+export const createCmd = 'npm create aisaaskit@latest my-app'
+export const init = 'aisaaskit app init my-app --template tool-first'
+export const baseline =
+  'aisaaskit app graph export --out .aisaas/base.json --json'
 export const verify =
-  'aisaas app graph diff .aisaas/base.json --json\naisaas app verify --json'
+  'aisaaskit app graph diff .aisaas/base.json --json\naisaaskit app verify --json'
 export const deploy =
-  'aisaas env check --env sandbox --json\naisaas deploy plan --env sandbox --json\n# Review the plan, then enter its plan_id\nread -r PLAN_ID\naisaas deploy push --env sandbox --plan "$PLAN_ID" --json'
+  'aisaaskit env check --env sandbox --json\naisaaskit deploy plan --env sandbox --json\n# Review the plan, then enter its plan_id\nread -r PLAN_ID\naisaaskit deploy push --env sandbox --plan "$PLAN_ID" --json'
 export const qa =
-  'aisaas qa smoke --env sandbox --json\naisaas qa walkthrough --env sandbox --browser --all-pages --json'
-export const evaluate = 'aisaas agent eval run --json'
+  'aisaaskit qa smoke --env sandbox --json\naisaaskit qa walkthrough --env sandbox --browser --all-pages --json'
+export const evaluate = 'aisaaskit agent eval run --json'
 export function build(
   name = 'my-app',
   sandbox = false,
@@ -32,10 +34,10 @@ export function build(
   if (!Object.hasOwn(workspaces, storage))
     throw Error('Choose a workspace backend.')
   const add =
-    'aisaas app add agent' + (sandbox ? ' --with-sandbox' : '') + ' --json'
+    'aisaaskit app add agent' + (sandbox ? ' --with-sandbox' : '') + ' --json'
   const commands = [
-    install.replace('my-app', name) +
-      (storage === 'memory' ? ' --minimal' : ''),
+    install,
+    init.replace('my-app', name) + (storage === 'memory' ? ' --minimal' : ''),
     'cd ' + name,
     'pnpm install',
     baseline,
@@ -43,15 +45,15 @@ export function build(
     '# Apply both server edits and add the copilot page below',
     evaluate,
     verify,
-    'aisaas qa walkthrough --serve --browser --routes /copilot --json',
+    'aisaaskit qa walkthrough --serve --browser --routes /copilot --json',
   ]
   if (release)
     commands.push(
       '# Sign in, provision bindings and commit reviewed changes first',
-      'aisaas env check --env sandbox --json',
-      'aisaas deploy plan --env sandbox --json',
+      'aisaaskit env check --env sandbox --json',
+      'aisaaskit deploy plan --env sandbox --json',
       '# Stop and review. Use latest only if the reviewed plan is still newest.',
-      'aisaas deploy push --env sandbox --plan latest --json',
+      'aisaaskit deploy push --env sandbox --plan latest --json',
       qa,
     )
   const code = [

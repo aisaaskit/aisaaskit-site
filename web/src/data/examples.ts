@@ -1,36 +1,52 @@
 import {
   install,
+  createCmd,
+  init,
   evaluate,
   baseline,
   verify,
   deploy,
   qa,
 } from '../../../public/js/builder.js'
-export const quick = install + '\ncd my-app\npnpm install\npnpm dev'
-export const mount = baseline + '\naisaas app add agent --json\n' + verify
-export const sandbox = `aisaas app add agent --with-sandbox --json
+export const equip = `${install}
+aisaaskit skill install --global --agent claude
+aisaaskit mcp config --client claude
+aisaaskit login --env sandbox`
+export const discover = `aisaaskit discover brief "invoice extractor" --json
+${createCmd}
+cd my-app
+pnpm install
+pnpm dev`
+export const quick = install + '\n' + init + '\ncd my-app\npnpm install\npnpm dev'
+export const mount = baseline + '\naisaaskit app add agent --json\n' + verify
+export const sandbox = `aisaaskit app add agent --with-sandbox --json
 # On the Linux runner host, with bubblewrap installed
 npm i -g @aisaaskit/sandbox-runner
 SANDBOX_ISOLATION=bwrap SANDBOX_DISABLE_NETWORK=true aisaas-sandbox-runner`
 export const examples = [
   [
-    'Quickstart CLI',
-    quick,
-    'Run in a new directory with Node.js, npm and pnpm installed.',
+    'Equip Coding Agent',
+    equip,
+    'Install the CLI, equip all 9 official skills, print MCP config for your agent and sign in to the Control Plane.',
   ],
   [
-    'Mount AI Agent',
-    mount,
-    'Run at the project root. The CLI creates server/agent.ts and tests/agent.eval.ts.',
+    'Discover & Scaffold',
+    discover,
+    'Validate demand before building, scaffold with create-aisaaskit and start the local Worker.',
   ],
   [
-    'Sandbox & Approval',
-    sandbox,
-    'Choose this variant on a fresh app. Shell calls require approval. Keep the runner private and configure its API key.',
+    'Agent & Sandbox',
+    baseline + '\n' + sandbox + '\n' + verify,
+    'Adds server/agent.ts, AgentChat.astro and tests/agent.eval.ts. Shell calls require approval; keep the Linux bwrap runner private.',
   ],
   [
-    'Agent Eval & Deploy',
-    evaluate + '\n' + deploy + '\n' + qa,
-    'Run one step at a time after sandbox login and provisioning. Stop on a failed or inconclusive gate.',
+    'Eval, Deploy & Growth',
+    evaluate +
+      '\n' +
+      deploy +
+      '\n' +
+      qa +
+      '\naisaaskit growth diagnose --app my-app --days 7 --env production --json',
+    'Run one step at a time after sandbox login. Stop on any failed or inconclusive gate.',
   ],
 ]

@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aisaaskit.app/</loc></url>
   <url><loc>https://aisaaskit.app/docs</loc></url>
+  <url><loc>https://aisaaskit.app/docs/workflows</loc></url>
   <url><loc>https://aisaaskit.app/docs/cli</loc></url>
   <url><loc>https://aisaaskit.app/docs/kit</loc></url>
   <url><loc>https://aisaaskit.app/docs/agent</loc></url>

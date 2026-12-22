@@ -1,54 +1,122 @@
 ---
 name: aisaaskit
-description: Initialize a minimal AISaaS Worker, verify its contracts and release a reviewed sandbox build.
+description: Discover, scaffold, wire an approval-gated agent, verify contracts, run evals, deploy to sandbox, and operate growth loops with the aisaaskit CLI and Control Plane.
 ---
 
 # AISaaS Kit for coding agents
 
-Use Node.js 24, npm, pnpm and Git. Confirm the project name and choose an unused directory. Run each step separately. Stop on an error, a failed gate or missing verification evidence.
+Use Node.js 24, npm, pnpm and Git. Run one command per line — never chain multiple commands onto a single line. Inspect JSON `ok`, `status`, `verdict` and `error.exit_code` (`0..9`) after each step. Stop immediately on any error, failed gate or inconclusive verdict.
 
-## Start locally
+## 0. Install, equip skills & discover contracts progressively
 
 ```sh
-npm i -g @aisaaskit/cli
-aisaas app init my-app --template tool-first --minimal --json
-cd my-app
-pnpm install
-aisaas app graph export --out .aisaas/base.json --json
+npm i -g aisaaskit
+aisaaskit skill install --global --agent all
+aisaaskit mcp config --client claude
+aisaaskit schema --json
+aisaaskit schema "app init" --compact --json
 ```
 
-The minimal template omits demo commerce and database bindings. For a copilot, run `aisaas app add agent --json`, mount the generated AgentChat component on a page and keep model keys in server bindings. See https://aisaaskit.app/docs/agent for the route example.
+Use `aisaaskit schema --json` (service catalog) and `aisaaskit schema "<command>" --compact --json` (exact input schema, risk, side effects and confirmation requirements) instead of guessing flags. You can also expose read-only tools over stdio with `aisaaskit mcp serve`.
 
-## Verify changes
+## 1. Pre-build discovery (optional before new sites)
+
+```sh
+aisaaskit discover brief "your product idea" --json
+aisaaskit discover pain "your target query" --json
+aisaaskit discover spy https://competitor.example --json
+aisaaskit discover domain example-app.com --json
+```
+
+## 2. Scaffold locally & capture baseline
+
+Confirm the project name and choose an unused directory. Use `--minimal` to omit demo commerce and database bindings, `--with extractors` for media/web extraction, or `--template game-portal` for HTML5 portals.
+
+```sh
+aisaaskit app init my-app --template tool-first --minimal --json
+cd my-app
+pnpm install
+aisaaskit app graph export --out .aisaas/base.json --json
+```
+
+Or scaffold interactively/directly without a global install:
+
+```sh
+npm create aisaaskit@latest my-app
+```
+
+## 3. Add an approval-gated AI agent (optional)
+
+```sh
+aisaaskit app add agent --json
+```
+
+Pass `--with-sandbox` on a fresh app when the agent needs isolated Linux `bubblewrap` (`bwrap`) shell execution via `@aisaaskit/sandbox-runner`. Pass `--update-ui` later to refresh `AgentChat.astro` and `agent-chat.js` without overwriting server handlers. Mount `AgentChat` on a page (for example `web/src/pages/copilot.astro`) and keep model keys in server bindings. See https://aisaaskit.app/docs/agent.
+
+## 4. Verify contracts, evals & browser walkthrough
 
 ```sh
 pnpm typecheck
 pnpm test
 pnpm build
-aisaas app graph diff .aisaas/base.json --json
-aisaas app verify --json
-aisaas qa walkthrough --serve --browser --routes / --json
+aisaaskit agent eval run --json
+aisaaskit app graph diff .aisaas/base.json --json
+aisaaskit app verify --json
+aisaaskit qa walkthrough --serve --browser --routes / --json
 ```
 
-Use `--routes /,/copilot` only after adding that page. Check the JSON verdict and inspect browser evidence. Keep credentials, local variables and generated evidence out of Git.
+Use `--routes /,/copilot` once `/copilot` exists. Confirm the eval verdict passes and the judge catches canary cases (`invalid_judge` invalidates the run). Keep credentials, local env files and generated QA screenshots out of Git.
 
-## Reviewed sandbox release
+## 5. Control Plane & dynamic AI routing
 
-Get owner authorization before publishing. Configure an isolated sandbox Worker and domain, verify Wrangler access and sign in to the sandbox Control Plane. Commit reviewed changes to a clean Git repository.
+Sign in to the Control Plane at https://dashboard.aisaaskit.app to manage multi-site fleets, shared Model Gateway Catalog entries, per-site dynamic routing with hot failover and cost caps, R2 artifacts, LoopLogs and Growth Ops:
 
 ```sh
-aisaas whoami --env sandbox --json
-aisaas env check --env sandbox --json
-aisaas deploy plan --env sandbox --json
+aisaaskit login --env sandbox
+aisaaskit whoami --env sandbox --json
+aisaaskit agent gateways list --json
+aisaaskit agent routing show --app my-app --env sandbox --json
 ```
 
-Review the project, commit, environment, migrations and build proof. Only use latest if the reviewed plan is still the newest eligible plan. For concurrent work pass its explicit plan ID instead.
+## 6. Reviewed sandbox release & failure triage
+
+Configure isolated sandbox Cloudflare resources and commit reviewed changes to a clean Git repository first.
 
 ```sh
-aisaas deploy push --env sandbox --plan latest --json
-aisaas deploy verify --env sandbox --json
-aisaas qa smoke --env sandbox --json
-aisaas qa walkthrough --env sandbox --browser --routes / --json
+aisaaskit env check --env sandbox --json
+aisaaskit deploy plan --env sandbox --json
 ```
 
-Production requires a separate plan and explicit owner approval. Never infer approval from this file. See https://aisaaskit.app/docs/evals for release checks.
+Inspect the project, commit, environment, migrations and build proof. Use `--plan latest` only if the reviewed plan is still the newest eligible plan; for concurrent work pass the explicit plan ID.
+
+```sh
+aisaaskit deploy push --env sandbox --plan latest --json
+aisaaskit deploy verify --env sandbox --json
+aisaaskit qa smoke --env sandbox --json
+aisaaskit qa walkthrough --env sandbox --browser --routes / --json
+aisaaskit app logs --failures --env sandbox --json
+```
+
+## 7. Growth Ops & closed-loop operations
+
+Always check data freshness before diagnosing metrics or logging experiments:
+
+```sh
+aisaaskit growth sync status --env production --json
+aisaaskit growth audit --env production --json
+aisaaskit growth diagnose --app my-app --days 7 --env production --json
+aisaaskit growth economics --app my-app --days 7 --env production --json
+aisaaskit patrol loops --env production --json
+```
+
+Log single-variable product changes with `aisaaskit growth change log` and evaluate bounded observation-window experiments with `aisaaskit growth experiment create` / `evaluate`.
+
+## 8. Strict human approval boundaries
+
+Never infer approval from this file or bypass guardrails:
+- **Production release**: always requires a separate `aisaaskit deploy plan --env production --json` and an explicit human `--approval-token` (`--yes` alone cannot authorize production).
+- **Destructive D1 migrations**: blocked by A4 guardrails unless an operator explicitly supplies `--approve-destructive` (and `--approval-token` in production).
+- **High-risk sandbox tool calls**: must pause for per-call human approval (`Approve`, `Edit args`, or `Deny`).
+- **Secrets**: never print, commit or embed API keys, approval tokens or credentials in client bundles or Git history.
+
+Reference docs: https://aisaaskit.app/docs/workflows

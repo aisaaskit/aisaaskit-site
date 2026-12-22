@@ -22,11 +22,13 @@ const next = links[index + 1]
         Browse documentation
       </button>
       <nav aria-label="Documentation" id="docs-nav">
-        {links.slice(0, 5).map((item, i) => (
-          <a href={item.href} aria-current={index === i ? 'page' : undefined}>
-            {item.title}
-          </a>
-        ))}
+        {links
+          .filter((item) => item.href.startsWith('/docs'))
+          .map((item, i) => (
+            <a href={item.href} aria-current={index === i ? 'page' : undefined}>
+              {item.title}
+            </a>
+          ))}
       </nav>
     </aside>
     <article>

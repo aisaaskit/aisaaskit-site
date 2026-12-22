@@ -1,22 +1,54 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import app from '../server/index'
-import { build, install, copilot } from '../public/js/builder.js'
-import { faq, links, packages, version } from '../web/src/data/landing'
+import {
+  build,
+  install,
+  createCmd,
+  init,
+  baseline,
+  verify,
+  deploy,
+  qa,
+  evaluate,
+  copilot,
+} from '../public/js/builder.js'
+import { faq, links, packages, skills, version } from '../web/src/data/landing'
+import { examples } from '../web/src/data/examples'
 import { buildFaqPageJsonLd } from '@aisaaskit/kit/seo'
 import { EXIT_CODES } from '@aisaaskit/core/contracts'
 
 describe('CLI builder', () => {
-  it('preserves the quickstart verbatim', () => {
+  it('preserves the quickstart verbatim and avoids shell && chaining', () => {
+    expect(install).toBe('npm i -g aisaaskit')
+    expect(createCmd).toBe('npm create aisaaskit@latest my-app')
     expect(build().commands.split('\n')[0]).toBe(install)
+    expect(build().commands.split('\n')[1]).toBe(init)
     expect(build().commands).not.toContain('deploy push')
     expect(build().code).not.toContain('sandboxAdapter')
+    for (const cmd of [
+      install,
+      createCmd,
+      init,
+      baseline,
+      verify,
+      deploy,
+      qa,
+      evaluate,
+      build('report-app', true, 6, 0.12, true, 'memory').commands,
+      ...examples.map(([, cmd]) => cmd),
+    ]) {
+      expect(cmd).not.toContain('&&')
+      expect(cmd).not.toContain('npm i -g @aisaaskit/cli')
+      expect(cmd).not.toMatch(/(^|\n)aisaas /)
+    }
   })
   it('matches the mounted capabilities and release settings', () => {
     const { commands, code } = build('report-app', true, 6, 0.12, true)
+    expect(commands).toContain('aisaaskit app init report-app')
     expect(commands).toContain('cd report-app')
-    expect(commands).toContain('app add agent --with-sandbox')
-    expect(commands).toContain('--plan latest')
+    expect(commands).toContain('aisaaskit app add agent --with-sandbox')
+    expect(commands).toContain('aisaaskit deploy push --env sandbox --plan latest')
     expect(commands).not.toContain('production')
     expect(code).toContain('resolveSandbox: () => sandboxAdapter')
     expect(code).toContain('maxSteps: 6')
@@ -72,16 +104,30 @@ describe('published contracts', () => {
       )
       expect(installed.version).toBe(version)
     }
-    expect(packages.map((p) => p.metric)).toHaveLength(5)
+    const names = packages.map((p) => p.metric)
+    expect(names).toHaveLength(7)
+    expect(names).toContain('aisaaskit')
+    expect(names).toContain('create-aisaaskit')
+    expect(names).toContain('@aisaaskit/cli')
+    expect(skills).toHaveLength(9)
     expect(Object.values(EXIT_CODES)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
   })
-  it('lists every canonical page once', () => {
+  it('lists every canonical page once including /docs/workflows', () => {
     const xml = readFileSync('public/sitemap.xml', 'utf8')
-    expect([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])).toEqual(
+    const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])
+    expect(locs).toHaveLength(9)
+    expect(locs).toContain('https://aisaaskit.app/docs/workflows')
+    expect(locs).toEqual(
       ['/', ...links.map((l) => l.href)].map(
         (p) => 'https://aisaaskit.app' + p,
       ),
     )
+    const skillDoc = readFileSync('public/SKILL.md', 'utf8')
+    expect(skillDoc).toContain('npm i -g aisaaskit')
+    expect(skillDoc).toContain('npm create aisaaskit@latest my-app')
+    expect(skillDoc).toContain('https://dashboard.aisaaskit.app')
+    expect(skillDoc).not.toContain('npm i -g @aisaaskit/cli')
+    expect(skillDoc).not.toMatch(/```sh[\s\S]*?&&[\s\S]*?```/)
   })
   it('keeps FAQ markup in sync', () => {
     expect(buildFaqPageJsonLd(faq).mainEntity).toEqual(

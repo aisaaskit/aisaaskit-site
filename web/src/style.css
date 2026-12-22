@@ -171,9 +171,13 @@ footer nav a {
 .mast nav a[aria-current]:not(.button) {
   color: var(--blue);
 }
-.npm {
+.dash-link {
   margin-left: auto;
+  white-space: nowrap;
+}
+.npm {
   font-family: var(--mono);
+  white-space: nowrap;
 }
 .menu,
 .contents {
@@ -694,6 +698,9 @@ dl > div {
 .matrix a:nth-child(n + 3) {
   border-top: 1px solid var(--line);
 }
+.matrix a:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
 .matrix a:hover,
 .related-grid a:hover,
 .flow a:not(.core):hover,
@@ -1189,6 +1196,7 @@ li code {
   .mast nav a {
     padding: 10px;
   }
+  .dash-link,
   .npm {
     margin: 0;
   }
@@ -1489,7 +1497,8 @@ p a {
 }
 .audience .choices {
   display: flex;
-  gap: 22px;
+  flex-wrap: wrap;
+  gap: 18px;
   margin: 0 0 10px;
   border: 0;
 }
@@ -1499,6 +1508,36 @@ p a {
 }
 .audience .install {
   width: 100%;
+  min-width: 0;
+}
+.audience .install code {
+  flex: 1;
+  min-width: 0;
+}
+.audience .agent-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.audience .install pre {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  font-size: clamp(11px, 0.9vw, 12px);
+  line-height: 1.55;
+  white-space: pre;
+}
+.audience .install pre code {
+  font-size: inherit;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-wrap: nowrap;
+}
+.audience .agent-note {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 2px 0 0;
 }
 .hero {
   padding-block: clamp(32px, 3.6vw, 58px);

@@ -11,35 +11,61 @@ import CliDemo from '../components/CliDemo.astro'
 import Code from '../components/Code.astro'
 import { faq, packages, links } from '../data/landing'
 import { examples } from '../data/examples'
-import { install } from '../../../public/js/builder.js'
+import { install, createCmd } from '../../../public/js/builder.js'
+const agentSetup = `${install}
+aisaaskit skill install --global --agent claude
+aisaaskit mcp config --client claude`
+const agentPrompt =
+  'Read https://aisaaskit.app/SKILL.md and use aisaaskit to build a Cloudflare Workers AI SaaS app with an approval-gated agent copilot, verify contracts, run evals, and walk through sandbox.'
 const features = [
   [
     '01',
-    'Full-lifecycle CLI',
-    'Scaffold a project, add capabilities and check AppGraph contracts. Review a deployment plan, push the build and run smoke tests and browser walkthroughs.',
-    '/docs/cli',
-    '@aisaaskit/cli',
+    'Discover before building',
+    'Validate demand before app init with discover brief, Google Autocomplete expansion, SERP composition probes, HN/GitHub/Reddit pain mining, competitor spy and RDAP domain checks.',
+    '/docs/cli#discover',
+    'aisaaskit discover · aisaas-site-discovery',
   ],
   [
     '02',
-    'Edge-first runtime',
-    'Run on Workers with SQL adapters, tenant-scoped R2 or S3 storage, authentication and billing. Route AI calls across gateways with fallbacks and cost limits.',
+    'Scaffold & edge runtime',
+    'Scaffold tool-first (full or --minimal) and game-portal Workers. Compose SQL adapters (Cloudflare D1, Node SQLite, PostgreSQL, MySQL or a DO SQLite bridge), tenant-isolated R2/S3 storage, auth, Paddle/Stripe billing, entitlements, SEO/GEO guards and @aisaaskit/extractors.',
     '/docs/kit',
-    '@aisaaskit/kit',
+    'create-aisaaskit · @aisaaskit/kit · extractors',
   ],
   [
     '03',
-    'Agent Protocol v2',
-    'Stream tool calls, edit arguments and approve or deny execution. Handle binary files with WorkspaceFS and isolate shell commands with Linux bubblewrap.',
+    'Agent Protocol v2 & sandbox',
+    'Stream resumable SSE (id:<runId>:<seq>, Last-Event-ID, cancel), Human-in-the-Loop approvals (approve, always allow, edit args, deny), binary-safe WorkspaceFS (R2 + SQL), auto-compaction with artifact_read offloading, CSP-safe AgentChat.astro and self-hosted Linux bubblewrap isolation.',
     '/docs/agent',
-    '@aisaaskit/sandbox-runner',
+    '@aisaaskit/kit/agent · sandbox-runner',
   ],
   [
     '04',
-    'Evaluation & evolution',
-    'Test behavior with deterministic checks and LLM judges. Archive evidence in R2 and use Control Plane LoopLogs to trace regressions across four feedback loops.',
+    'Contracts & browser QA',
+    'Diff AppGraph contracts (0/1/2-arg snapshots), enforce static SEO/GEO and QA isolation checks, run qa smoke with transient retry and walk desktop + mobile routes in headless Chromium with R2 screenshot evidence.',
+    '/docs/cli',
+    'app graph · app verify · qa',
+  ],
+  [
+    '05',
+    'Agent evals & canary gates',
+    'Run deterministic assertions and LLM judges in isolated processes, verify judges catch deliberately broken canary cases, harvest redacted failed sessions into golden suites and compare scorecards against baselines.',
     '/docs/evals',
-    '@aisaaskit/kit/agent-eval',
+    'aisaaskit agent eval',
+  ],
+  [
+    '06',
+    'Control Plane & dynamic routing',
+    'Sign in to dashboard.aisaaskit.app for multi-site overview, shared Model Gateway Catalog (agent gateways), per-site dynamic routing (agent routing) with hot failover and cost caps, R2 artifact storage, LoopLogs and dual-line SDK version policy.',
+    'https://dashboard.aisaaskit.app',
+    'dashboard.aisaaskit.app · agent routing',
+  ],
+  [
+    '07',
+    'Growth Ops, MCP, Skills & L1–L4 evolution',
+    'Run multi-site growth audit, 8-dimension growth diagnose, 4-layer economics, distribution tracking and observation-window experiments. Equip coding agents with 9 official Skills, aisaaskit mcp serve, @aisaaskit/plugin-game and @aisaaskit/plugin-ml for 3–5B vertical model flywheels and L1–L4 evolution.',
+    '/docs/workflows',
+    'growth · mcp · 9 skills · plugins',
   ],
 ]
 ---
@@ -61,45 +87,69 @@ const features = [
           at the <em>edge.</em>
         </h1>
         <p>
-          A TypeScript kit and CLI for developers and coding agents. Build,
-          evaluate and deploy AI apps on Cloudflare Workers.
+          A coding-agent-first TypeScript kit, CLI and Control Plane for
+          Cloudflare Workers. Discover, scaffold, evaluate, deploy and grow AI
+          SaaS apps.
         </p>
         <div class="actions">
           <a class="button blue" href="/docs">
             Quickstart <span>→</span>
           </a>
-          <a class="button" href="/playground">
-            <span class="prompt">&gt;_</span> Playground
+          <a class="button" href="/docs/workflows">
+            Agent workflows
           </a>
           <a href="#cli-demo" class="watch-cli">
             <span aria-hidden="true">▶</span> Watch CLI demo
           </a>
         </div>
         <div data-switch class="audience">
-          <div class="choices" role="group" aria-label="Quickstart audience">
+          <div class="choices" role="group" aria-label="Quickstart mode">
             <button data-choice aria-pressed="true">
-              For Humans
-            </button>
-            <button data-choice aria-pressed="false">
               For Coding Agents
             </button>
+            <button data-choice aria-pressed="false">
+              Install CLI
+            </button>
+            <button data-choice aria-pressed="false">
+              Create App
+            </button>
           </div>
-          <div class="install" data-panel>
+          <div class="agent-panel" data-panel>
+            <div class="install">
+              <span aria-hidden="true">01</span>
+              <pre tabindex="0"><code>{agentSetup}</code></pre>
+              <button data-copy aria-label="Copy coding agent setup commands">
+                Copy
+              </button>
+            </div>
+            <div class="install">
+              <span aria-hidden="true">02</span>
+              <code>{agentPrompt}</code>
+              <button data-copy aria-label="Copy coding agent starter prompt">
+                Copy
+              </button>
+            </div>
+            <p class="agent-note">
+              Swap <code>claude</code> for <code>codex</code>,{' '}
+              <code>cursor</code> or <code>all</code> ·{' '}
+              <a href="/docs/workflows">6 prompt recipes →</a>
+            </p>
+          </div>
+          <div class="install" data-panel hidden>
             <span aria-hidden="true">$</span>
             <code>{install
                 .split(' ')
                 .map((word, i) => [i ? ' ' : '', <span>{word}</span>])}</code>
-            <button data-copy aria-label="Copy quickstart command">
+            <button data-copy aria-label="Copy install command">
               Copy
             </button>
           </div>
           <div class="install" data-panel hidden>
-            <code>
-              Read https://aisaaskit.app/SKILL.md and initialize a new AISaaS
-              app with the minimal tool-first template. Verify it locally and
-              stop before deployment.
-            </code>
-            <button data-copy aria-label="Copy coding agent instructions">
+            <span aria-hidden="true">$</span>
+            <code>{createCmd
+                .split(' ')
+                .map((word, i) => [i ? ' ' : '', <span>{word}</span>])}</code>
+            <button data-copy aria-label="Copy scaffold command">
               Copy
             </button>
           </div>
@@ -128,10 +178,10 @@ const features = [
     <TurnDemo />
     <CliDemo />
     <section class="section">
-      <div class="eyebrow">Capabilities</div>
+      <div class="eyebrow">Capabilities · 7 lifecycle stages</div>
       <div class="section-head">
-        <h2>From scaffold to release</h2>
-        <a href="/docs">Read the docs →</a>
+        <h2>From discovery to self-evolution</h2>
+        <a href="/docs/workflows">Agent workflows →</a>
       </div>
       <div class="matrix">
         {features.map(([num, name, copy, url, pkg]) => (
@@ -177,14 +227,14 @@ const features = [
             Edge Worker
           </a>
           <span>usage → logs</span>
-          <a href="/docs/evals">Control Plane Dashboard</a>
+          <a href="https://dashboard.aisaaskit.app">Control Plane Dashboard ↗</a>
         </div>
         <div class="branches">
           <a href="/docs/kit#storage">
-            D1 / R2<small>Sessions &amp; files</small>
+            D1 / R2 / SQL<small>Sessions &amp; WorkspaceFS</small>
           </a>
-          <a href="/docs/kit#routing">
-            OpenRouter / AI Gateway<small>Model inference</small>
+          <a href="/docs/evals#control-plane">
+            Model Gateway Catalog<small>Dynamic routing &amp; failover</small>
           </a>
           <a href="/docs/agent#runner">
             bwrap sandbox<small>Isolated execution</small>
@@ -215,7 +265,7 @@ const features = [
     <div class="section">
       <RelatedLinks
         heading="Explore the kit"
-        links={[links[0], links[3], links[6]]}
+        links={[links[0], links[1], links[7]]}
       />
     </div>
   </div>

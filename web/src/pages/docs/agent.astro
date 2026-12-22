@@ -9,7 +9,7 @@ import { sandbox } from '../../data/examples'
   heading="Agents & sandbox"
   description="Add a stateful agent to a tool-first app. Stream model and tool events, pause sensitive actions for review and return generated files to their owner."
 >
-  <Code code="aisaas app add agent --json" />
+  <Code code="aisaaskit app add agent --json" />
   <p>
     Choose the <a href="#runner">sandbox variant</a> instead for shell access.
     The scaffold wires <code>registerAgentRoutes(app)</code> and creates a
@@ -23,10 +23,10 @@ import { sandbox } from '../../data/examples'
     appears.
   </p>
   <Code label="web/src/pages/copilot.astro" code={copilot} />
-  <Code code="aisaas qa walkthrough --serve --browser --routes /copilot --json" />
+  <Code code="aisaaskit qa walkthrough --serve --browser --routes /copilot --json" />
   <p>
     To refresh an existing chat UI, review local changes and run{' '}
-    <code>aisaas app add agent --update-ui --json</code>. This updates{' '}
+    <code>aisaaskit app add agent --update-ui --json</code>. This updates{' '}
     <code>AgentChat.astro</code> and <code>agent-chat.js</code>, leaving your
     server implementation intact. Check that your own router forwards{' '}
     <code>/api/agent/*</code> to the handlers.
@@ -139,6 +139,12 @@ import { sandbox } from '../../data/examples'
     with <code>GET /api/agent/files?dir=outputs</code> and follow the
     actor-scoped download URL. List conversations at{' '}
     <code>GET /api/agent/sessions</code>.
+  </p>
+  <p>
+    Long sessions automatically compact older context when token thresholds are
+    reached and offload oversized tool outputs into workspace artifacts so the
+    model can inspect slices on demand via the built-in{' '}
+    <code>artifact_read</code> tool.
   </p>
   <h2 id="runner">Isolated shell execution</h2>
   <p>

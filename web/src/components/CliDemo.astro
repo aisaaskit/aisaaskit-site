@@ -5,7 +5,7 @@ import { deploy, evaluate, qa } from '../../../public/js/builder.js'
 const stages = [
   {
     name: 'Init',
-    cmd: 'aisaas app init my-app --template tool-first\ncd my-app\npnpm install',
+    cmd: 'aisaaskit app init my-app --template tool-first\ncd my-app\npnpm install',
     title: 'Create a Worker app',
     result: 'my-app/ ready',
     label: 'my-app/',
@@ -13,7 +13,7 @@ const stages = [
   },
   {
     name: 'Agent',
-    cmd: 'aisaas app add agent --json\naisaas app verify --json',
+    cmd: 'aisaaskit app add agent --json\naisaaskit app verify --json',
     title: 'Add the agent and verify the app',
     result: 'Agent routes wired',
     label: 'Generated files',

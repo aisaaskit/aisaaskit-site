@@ -2,7 +2,7 @@ import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 import assert from 'node:assert/strict'
 import { mkdir, readFile } from 'node:fs/promises'
-import { install } from '../public/js/builder.js'
+import { install, createCmd } from '../public/js/builder.js'
 
 const url = new URL(process.env.AISAAS_JOURNEY_URL)
 assert(
@@ -21,6 +21,7 @@ const full = process.env.SITE_AUDIT === '1'
 const pages = [
   '/',
   '/docs',
+  '/docs/workflows',
   '/docs/cli',
   '/docs/kit',
   '/docs/agent',
@@ -51,7 +52,7 @@ try {
     p.on('requestfailed', (r) => issues.push([r.url(), r.failure()]))
     for (const path of full
       ? pages
-      : ['/', '/docs', '/packages', '/playground']) {
+      : ['/', '/docs', '/docs/workflows', '/packages', '/playground']) {
       const res = await p.goto(new URL(path + '?utm_source=qa', url).href)
       assert.equal(res.status(), 200, path)
       assert.equal(
@@ -143,21 +144,39 @@ try {
           }),
         )
 
-        await p.click('.install button')
-        assert.equal(
-          await p.evaluate(() => navigator.clipboard.readText()),
-          install,
+        const heroPanels = await p
+          .locator('.audience .install code')
+          .allTextContents()
+        assert(heroPanels.includes(install))
+        assert(heroPanels.includes(createCmd))
+        assert(
+          heroPanels.some((t) =>
+            /Read https:\/\/aisaaskit.app\/SKILL.md/.test(t),
+          ),
         )
+        for (const text of heroPanels) {
+          assert(!text.includes('&&'), 'Hero command contains &&: ' + text)
+        }
         for (const group of await p.locator('[data-switch]').all()) {
           for (const b of await group.locator('[data-choice]').all()) {
             await b.click()
             const panel = group.locator('[data-panel]:visible')
             assert.equal(await panel.count(), 1)
-            await panel.locator('button').click()
-            assert.equal(
-              await p.evaluate(() => navigator.clipboard.readText()),
-              await panel.locator('code').textContent(),
-            )
+            const copyButtons = await panel.locator('[data-copy]').all()
+            assert(copyButtons.length >= 1)
+            for (const btn of copyButtons) {
+              await btn.click()
+              const expectedCode = await btn.evaluate(
+                (el) =>
+                  el.closest('.snippet,.terminal,.install').querySelector('code')
+                    .textContent,
+              )
+              assert(!expectedCode.includes('&&'))
+              assert.equal(
+                await p.evaluate(() => navigator.clipboard.readText()),
+                expectedCode,
+              )
+            }
             assert(
               await p.evaluate(
                 () => document.documentElement.scrollWidth <= innerWidth,
@@ -165,11 +184,14 @@ try {
             )
           }
         }
+        await p.getByRole('button', { name: 'For Coding Agents' }).click()
         assert.match(
-          await p.locator('.audience [data-panel]:visible code').textContent(),
+          await p
+            .locator('.audience [data-panel]:visible .install code')
+            .nth(1)
+            .textContent(),
           /Read https:\/\/aisaaskit.app\/SKILL.md/,
         )
-        await p.getByRole('button', { name: 'For Humans' }).click()
         await context.setOffline(true)
         // A simulated build must work offline, including mid-typing copies.
         await p.click('.watch-cli')
@@ -200,15 +222,17 @@ try {
         assert.equal(await player.textContent(), 'Play')
         const height = (await demo.boundingBox()).height
         const steps = [
-          'app init',
-          'app add agent',
-          'deploy push',
-          'qa walkthrough',
-          'agent eval run',
+          'aisaaskit app init',
+          'aisaaskit app add agent',
+          'aisaaskit deploy push',
+          'aisaaskit qa walkthrough',
+          'aisaaskit agent eval run',
         ]
         for (const [i, cmd] of steps.entries()) {
           await demo.locator('.options button').nth(i).click()
-          assert((await current.locator('code').textContent()).includes(cmd))
+          const text = await current.locator('code').textContent()
+          assert(text.includes(cmd))
+          assert(!text.includes('&&'))
           assert.equal((await demo.boundingBox()).height, height)
           assert.equal(await position(), i + 1)
         }
@@ -285,7 +309,18 @@ try {
           assert.equal(await toggle.getAttribute('aria-expanded'), 'false')
         }
       }
+      if (path === '/docs/workflows') {
+        assert.equal(await p.locator('article section h3').count(), 6)
+        assert.equal(await p.locator('#skills-matrix + p + dl dt').count(), 9)
+        for (const text of await p.locator('.snippet code').allTextContents()) {
+          assert(!text.includes('&&'), 'Workflow snippet contains &&: ' + text)
+        }
+      }
       if (path === '/packages') {
+        for (const text of await p.locator('.snippet code').allTextContents()) {
+          assert(!text.includes('&&'))
+          assert(!text.includes('npm i -g @aisaaskit/cli'))
+        }
         for (const [name, target] of [
           ['Codex', 'codex'],
           ['Claude Code', 'claude'],
@@ -296,7 +331,7 @@ try {
           await button.click()
           assert.equal(await button.getAttribute('aria-pressed'), 'true')
           const snippet = p.locator('#skills .snippet:visible')
-          const expected = 'aisaas skill install --agent ' + target
+          const expected = 'aisaaskit skill install --agent ' + target
           assert.equal(
             await snippet.locator('code').textContent(),
             expected + ' --dry-run --json\n' + expected + ' --json',

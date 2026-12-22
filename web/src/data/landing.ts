@@ -15,33 +15,52 @@ export interface RelatedLinkItem {
 export const version = '0.2.23'
 export const packages = [
   [
-    'cli',
+    'aisaaskit',
     version,
-    'Scaffold apps, inspect contracts, run QA and plan releases.',
+    'Global CLI entry point for scaffolding, contracts, QA and releases.',
   ],
   [
-    'kit',
+    'create-aisaaskit',
+    version,
+    'Project scaffolder invoked via npm create aisaaskit@latest.',
+  ],
+  [
+    '@aisaaskit/cli',
+    version,
+    'Underlying scoped CLI package behind the aisaaskit command.',
+  ],
+  [
+    '@aisaaskit/kit',
     version,
     'Compose AI routing, agent sessions, storage, identity and billing.',
   ],
-  ['core', version, 'Share schema types, CLI contracts and exit codes.'],
   [
-    'sandbox-runner',
+    '@aisaaskit/core',
+    version,
+    'Share schema types, CLI contracts and exit codes.',
+  ],
+  [
+    '@aisaaskit/sandbox-runner',
     version,
     'Host the HTTP execution and file service on a Linux machine.',
   ],
   [
-    'extractors',
+    '@aisaaskit/extractors',
     '0.1.0',
     'Extract video, transcripts, comments and web pages for analysis.',
   ],
-].map(([name, version, purpose]) => ({
-  metric: '@aisaaskit/' + name,
+].map(([metric, version, purpose]) => ({
+  metric,
   version,
   purpose,
 }))
 export const links = [
-  ['/docs', 'Quickstart', 'Create a project and run it locally.'],
+  ['/docs', 'Quickstart', 'Equip a coding agent or run the CLI locally.'],
+  [
+    '/docs/workflows',
+    'Agent workflows',
+    'Six prompt recipes, approval guardrails and all 9 skills.',
+  ],
   ['/docs/cli', 'CLI reference', 'Inspect commands and handle failures.'],
   ['/docs/kit', 'Kit runtime', 'Choose storage, auth and AI adapters.'],
   ['/docs/agent', 'Agents & sandbox', 'Stream runs and approve tool calls.'],
@@ -49,6 +68,53 @@ export const links = [
   ['/packages', 'Packages', 'Browse npm modules and coding skills.'],
   ['/playground', 'Playground', 'Configure an agent in your browser.'],
 ].map(([href, title, description]) => ({ href, title, description }))
+export const skills = [
+  [
+    'aisaas-site-discovery',
+    'L1',
+    'Validate demand, keywords, SERP competitors, pain points and domains before app init.',
+  ],
+  [
+    'aisaas-dev',
+    'L1',
+    'Initialize, adopt, wire capabilities, enforce SDK version policy, check AppGraph contracts and plan releases.',
+  ],
+  [
+    'aisaas-app-walkthrough',
+    'L1',
+    'Run AppGraph-targeted (--affected-by latest) QA-isolated browser journeys and triage tickets.',
+  ],
+  [
+    'aisaas-sdk-audit',
+    'L2',
+    'Audit CLI schemas, exit codes 0..9, dual-line SDK policy, plugin isolation and starter templates.',
+  ],
+  [
+    'seo-geo-component-guard',
+    'L2',
+    'Audit SSR first paint, canonical/hreflang tags, FAQ JSON-LD parity and GSC/IndexNow signals.',
+  ],
+  [
+    'aisaas-game-release',
+    'L2',
+    'Verify HTML5 portal and mini-game asset budgets, gameplay walkthroughs and ad hygiene (@aisaaskit/plugin-game).',
+  ],
+  [
+    'aisaas-ml-loop',
+    'L2',
+    'Curate PII-redacted datasets, train and quantize 3–5B vertical models and run 4-tier canary routing (@aisaaskit/plugin-ml).',
+  ],
+  [
+    'aisaas-growth-ops',
+    'L3',
+    'Run multi-site growth audits, 8-dimension site diagnosis, 4-layer economics, distribution and experiments.',
+  ],
+  [
+    'aisaas-meta-evolution',
+    'L4',
+    'Diagnose LoopLog regressions, replay single-variable workflow edits and require human promotion.',
+  ],
+] as const
 export const faq = [
   {
     question: 'Do I need an API key to get started?',

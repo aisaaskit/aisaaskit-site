@@ -25,7 +25,18 @@ const reasons = [
   </p>
   <Code
     code={
-      'aisaas --help\naisaas schema --json\naisaas schema app --json\naisaas schema "app init" --compact --json'
+      'aisaaskit --help\naisaaskit schema --json\naisaaskit schema app --json\naisaaskit schema "app init" --compact --json'
+    }
+  />
+  <h2 id="discover">Pre-build market discovery</h2>
+  <p>
+    Before running <code>app init</code>, validate demand at zero cost with
+    autocomplete expansion, SERP composition probes, Hacker News/GitHub/Reddit
+    pain mining, competitor inspection and RDAP domain availability checks.
+  </p>
+  <Code
+    code={
+      'aisaaskit discover brief "invoice extractor" --json\naisaaskit discover pain "pdf invoice api" --json\naisaaskit discover spy https://example.com --json\naisaaskit discover domain invoicepilot.app --json'
     }
   />
   <h2 id="release">What changed in v0.2.23</h2>
@@ -36,7 +47,7 @@ const reasons = [
   </p>
   <Code
     code={
-      'aisaas app init my-docs --template tool-first --minimal --json\ncd my-docs\naisaas skill install --agent codex --only aisaas-dev --json'
+      'aisaaskit app init my-docs --template tool-first --minimal --json\ncd my-docs\naisaaskit skill install --agent codex --only aisaas-dev --json'
     }
   />
   <h3>Compare contracts</h3>
@@ -48,7 +59,7 @@ const reasons = [
   </p>
   <Code
     code={
-      'aisaas app graph diff --json\naisaas app graph export --out .aisaas/base.json --json\n# Make your changes before comparing\naisaas app graph diff .aisaas/base.json --json'
+      'aisaaskit app graph diff --json\naisaaskit app graph export --out .aisaas/base.json --json\n# Make your changes before comparing\naisaaskit app graph diff .aisaas/base.json --json'
     }
   />
   <h3>Investigate failures</h3>
@@ -59,7 +70,7 @@ const reasons = [
   </p>
   <Code
     code={
-      'aisaas app logs --failures --env sandbox --json\naisaas qa walkthrough --env sandbox --browser --routes / --json'
+      'aisaaskit app logs --failures --env sandbox --json\naisaaskit qa walkthrough --env sandbox --browser --routes / --json'
     }
   />
   <p>
@@ -76,23 +87,23 @@ const reasons = [
   {[
     [
       'Discovery and project setup',
-      'aisaas discover --help\naisaas app --help\naisaas app inspect --json\naisaas doctor --json',
+      'aisaaskit discover --help\naisaaskit app --help\naisaaskit app inspect --json\naisaaskit doctor --json',
     ],
     [
       'Environment and data',
-      'aisaas whoami --env sandbox --json\naisaas env check --env sandbox --json\naisaas db status --env sandbox --json',
+      'aisaaskit whoami --env sandbox --json\naisaaskit env check --env sandbox --json\naisaaskit db status --env sandbox --json',
     ],
     [
       'Delivery and QA',
-      'aisaas deploy --help\naisaas qa seo --json\naisaas qa walkthrough --serve --browser --all-pages --json',
+      'aisaaskit deploy --help\naisaaskit qa seo --json\naisaaskit qa walkthrough --serve --browser --all-pages --json',
     ],
     [
       'Agents and automation',
-      'aisaas agent --help\naisaas skill list --json\naisaas mcp serve --dry-run --json\naisaas patrol --help',
+      'aisaaskit agent --help\naisaaskit agent gateways list --json\naisaaskit agent routing show --app my-app --env sandbox --json\naisaaskit skill list --json\naisaaskit mcp config --client claude\naisaaskit mcp serve --dry-run --json\naisaaskit patrol --help',
     ],
     [
       'Operations and feedback',
-      'aisaas growth --help\naisaas ticket --help\naisaas promote --help',
+      'aisaaskit growth audit --env production --json\naisaaskit growth diagnose --app my-app --days 7 --env production --json\naisaaskit ticket --help\naisaaskit promote --help',
     ],
   ].map(([label, code]) => (
     <Code label={label} code={code} />

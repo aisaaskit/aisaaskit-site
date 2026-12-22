@@ -1,52 +1,99 @@
 ---
 import Docs from '../../layouts/Docs.astro'
 import Code from '../../components/Code.astro'
-import { quick, mount } from '../../data/examples'
+import { createCmd, install, baseline, verify } from '../../../../public/js/builder.js'
+
+const starterPrompt =
+  'Read https://aisaaskit.app/SKILL.md and use aisaaskit to build a Cloudflare Workers AI SaaS app with an approval-gated agent copilot, verify contracts, run evals, and walk through sandbox.'
 ---
 
-<Docs description="Create a Cloudflare Workers app, mount an agent and run a local evaluation before connecting a live model.">
-  <h2>1. Start the development server</h2>
+<Docs description="Equip Claude Code, Codex, Cursor or Antigravity with AISaaS Kit in three steps, or run the CLI manually for local development.">
+  <h2>Recommended path: with a coding agent</h2>
   <p>
-    Use Node.js 24 with npm, pnpm and Git. From a writable parent directory,
-    install the CLI and create a new project. The first build prepares the
-    template’s local database. For a lighter project, use the{' '}
-    <a href="/docs/cli#release">minimal template</a>. Coding agents can start
-    from <a href="/SKILL.md">SKILL.md</a>.
+    AISaaS Kit is designed for coding agents first. Every CLI command returns
+    structured JSON with exit codes <code>0..9</code>, progressive schema
+    discovery and explicit approval boundaries.
   </p>
-  <Code code={quick} />
+
+  <h3>1. Install the unified CLI</h3>
+  <p>Use Node.js 24 with npm, pnpm and Git.</p>
+  <Code label="Terminal" code={install} />
+
+  <h3>2. Equip your agent with Skills and MCP</h3>
   <p>
-    Visit <code>http://127.0.0.1:4321</code> in a browser. Stop the server with
-    Ctrl+C before changing the scaffold. All remaining commands run inside{' '}
-    <code>my-app</code>.
+    Install the 9 official workflow skills globally and generate the read-only
+    MCP config for your coding agent. Swap <code>claude</code> for{' '}
+    <code>codex</code>, <code>cursor</code>, <code>antigravity</code>,{' '}
+    <code>windsurf</code> or <code>all</code> (for skills), and{' '}
+    <code>codex</code>, <code>cursor</code> or <code>generic</code> (for MCP).
   </p>
-  <h2>2. Mount the agent</h2>
-  <p>
-    Save the starting AppGraph, install the agent capability and compare the new
-    contracts. Use the <a href="/playground">playground</a> instead if you want
-    a shell runner or custom limits.
-  </p>
-  <Code code={mount} />
-  <p>
-    Inspect <code>server/agent.ts</code> for the runtime and{' '}
-    <code>tests/agent.eval.ts</code> for the scripted suite. The CLI registers
-    the agent routes in <code>server/index.ts</code>.
-  </p>
-  <h2>3. Verify locally</h2>
   <Code
-    code={'pnpm typecheck\npnpm test\npnpm build\naisaas agent eval run --json'}
+    label="Skills + MCP"
+    code={`aisaaskit skill install --global --agent claude
+aisaaskit mcp config --client claude`}
+  />
+
+  <h3>3. Connect the Control Plane</h3>
+  <p>
+    Sign in to{' '}
+    <a href="https://dashboard.aisaaskit.app">dashboard.aisaaskit.app</a> to
+    enable deployment plans, shared Model Gateway Catalog routing, R2 QA
+    screenshot evidence, LoopLogs and Growth Ops.
+  </p>
+  <Code
+    label="Control Plane login"
+    code={`aisaaskit login --env sandbox
+aisaaskit whoami --env sandbox --json`}
+  />
+
+  <h3>4. Give your coding agent a real prompt</h3>
+  <p>
+    Paste this starter prompt into your coding agent. It reads{' '}
+    <a href="/SKILL.md">SKILL.md</a>, discovers exact flags via{' '}
+    <code>aisaaskit schema --json</code>, scaffolds the Worker, wires the
+    approval-gated copilot, runs evals and browser QA on sandbox, and stops
+    before production.
+  </p>
+  <Code label="Starter prompt" code={starterPrompt} />
+  <p>
+    Want specialized prompts for market discovery, dynamic AI routing, targeted
+    QA repair or growth audits? See{' '}
+    <a href="/docs/workflows">Agent workflows (6 prompt recipes) →</a>.
+  </p>
+
+  <h2>Manual CLI &amp; local development</h2>
+  <p>
+    Prefer to scaffold and inspect a project by hand? Use{' '}
+    <code>create-aisaaskit</code> to create a <code>tool-first</code> (or{' '}
+    <code>--minimal</code> / <code>game-portal</code>) app and run it locally.
+  </p>
+  <Code
+    label="Local scaffold"
+    code={`${createCmd}
+cd my-app
+pnpm install
+pnpm dev`}
   />
   <p>
-    The generated suite can run without model credentials. Check that the
-    verdict passes and the judge catches the canary. For live chat, supply{' '}
-    <code>AI_GATEWAY_URL</code>, <code>AI_MODEL</code> and{' '}
-    <code>AI_API_KEY</code> as server bindings. Keep keys out of source control
-    and browser code.
+    Visit <code>http://127.0.0.1:4321</code> in a browser. Stop the server with
+    Ctrl+C, then save the starting AppGraph, mount the agent capability and
+    verify locally without needing model keys.
   </p>
-  <h2>4. Prepare a release</h2>
+  <Code
+    label="Mount agent & verify"
+    code={`${baseline}
+aisaaskit app add agent --json
+pnpm typecheck
+pnpm test
+pnpm build
+aisaaskit agent eval run --json
+${verify}`}
+  />
   <p>
-    Initialize Git if needed, review the files and commit the app. Configure the
-    assigned domain and isolated resources before creating the first{' '}
-    <a href="/docs/evals">sandbox plan</a>. A production push requires explicit
-    approval.
+    For live inference, supply <code>AI_GATEWAY_URL</code>,{' '}
+    <code>AI_MODEL</code> and <code>AI_API_KEY</code> as server bindings (or
+    manage dynamic routing from{' '}
+    <a href="https://dashboard.aisaaskit.app">dashboard.aisaaskit.app</a>). Keep
+    keys out of source control and browser code.
   </p>
 </Docs>

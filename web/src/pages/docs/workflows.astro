@@ -1,0 +1,171 @@
+---
+import Docs from '../../layouts/Docs.astro'
+import Code from '../../components/Code.astro'
+import ComparisonTable from '../../components/ComparisonTable.astro'
+import { skills } from '../../data/landing'
+
+const recipes = [
+  {
+    id: 'discover',
+    title: '1. Discover & launch a new SaaS from scratch',
+    skills: 'aisaas-site-discovery → aisaas-dev',
+    prompt:
+      'Use aisaaskit discover brief to validate "invoice extractor" and compare demand, SERP competitors, pain points and domain availability. Once I approve a direction, scaffold a tool-first Worker with aisaaskit app init, export an AppGraph baseline and run aisaaskit app verify --json.',
+    commands: `aisaaskit discover brief "invoice extractor" --json
+aisaaskit discover domain invoicepilot.app --json
+aisaaskit app init invoicepilot --template tool-first --json
+cd invoicepilot
+pnpm install
+aisaaskit app graph export --out .aisaas/base.json --json
+aisaaskit app verify --json`,
+  },
+  {
+    id: 'copilot',
+    title: '2. Add an approval-gated AI Copilot with isolated sandbox',
+    skills: 'aisaas-dev',
+    prompt:
+      'Add an approval-gated agent copilot with sandbox support to this project using aisaaskit app add agent --with-sandbox --json. Mount AgentChat on /copilot, keep shell execution behind per-call approval, run the scripted eval suite and verify the AppGraph diff.',
+    commands: `aisaaskit app add agent --with-sandbox --json
+aisaaskit agent eval run --json
+aisaaskit app graph diff .aisaas/base.json --json
+aisaaskit app verify --json`,
+  },
+  {
+    id: 'qa',
+    title: '3. Run targeted visual QA & self-repair',
+    skills: 'aisaas-app-walkthrough',
+    prompt:
+      'Walk through / and /copilot in a headless browser against sandbox with QA isolation enabled, check desktop (1280px) and mobile (390px) overflow, inspect grouped failures from sandbox logs and fix any broken routes before re-verifying.',
+    commands: `aisaaskit qa walkthrough --env sandbox --browser --routes /,/copilot --json
+aisaaskit app logs --failures --env sandbox --json
+aisaaskit qa smoke --env sandbox --json`,
+  },
+  {
+    id: 'routing',
+    title: '4. Configure multi-gateway dynamic AI routing in Control Plane',
+    skills: 'dashboard.aisaaskit.app · agent gateways & routing',
+    prompt:
+      'Inspect the shared Model Gateway Catalog and current sandbox routing for my-app via aisaaskit. Propose a routing JSON with a primary model, ordered fallback gateway and strict maxCostUsd cap, then apply it to sandbox and verify with aisaaskit agent routing show.',
+    commands: `aisaaskit agent gateways list --json
+aisaaskit agent routing show --app my-app --env sandbox --json
+aisaaskit agent routing set --app my-app --env sandbox --file routing.json --json`,
+  },
+  {
+    id: 'growth',
+    title: '5. Run multi-site growth audit & controlled experiments',
+    skills: 'aisaas-growth-ops',
+    prompt:
+      'Check Control Plane analytics freshness first, run a cross-site growth audit and an 8-dimension diagnosis for my-app over the last 7 days with blind-spot disclosure, then log a single-variable growth change and create a bounded observation-window experiment.',
+    commands: `aisaaskit growth sync status --env production --json
+aisaaskit growth audit --env production --json
+aisaaskit growth diagnose --app my-app --days 7 --env production --json
+aisaaskit growth economics --app my-app --days 7 --env production --json
+aisaaskit growth change log --help
+aisaaskit growth experiment create --help`,
+  },
+  {
+    id: 'release',
+    title: '6. Reviewed production release',
+    skills: 'aisaas-dev',
+    prompt:
+      'Verify sandbox is green, generate a production deployment plan with aisaaskit deploy plan --env production --json, summarize the commit, migrations and build proof, and STOP to wait for my explicit production approval token before pushing.',
+    commands: `aisaaskit env check --env production --json
+aisaaskit deploy plan --env production --json
+# Stop and inspect the plan. Push only with an explicit human approval token:
+aisaaskit deploy push --env production --plan "$PLAN_ID" --approval-token "$APPROVAL_TOKEN" --json
+aisaaskit deploy verify --env production --json`,
+  },
+]
+
+const guardrails = [
+  {
+    metric: 'Discovery, scaffold & local checks',
+    version: 'Autonomous',
+    purpose:
+      'Run discover, app init, typecheck, unit tests, local agent eval and AppGraph diff without blocking.',
+  },
+  {
+    metric: 'Sandbox deploy & QA walkthrough',
+    version: 'Autonomous',
+    purpose:
+      'After sandbox access is configured, agents can plan, push to sandbox, run qa smoke/walkthrough and triage app logs --failures.',
+  },
+  {
+    metric: 'High-risk sandbox tool calls',
+    version: 'Human review',
+    purpose:
+      'Protocol v2 pauses with tool_approval_requested; the user approves once, edits arguments or denies.',
+  },
+  {
+    metric: 'Destructive D1 migrations',
+    version: 'Human token',
+    purpose:
+      'Blocked by A4 guardrails until an operator passes --approve-destructive (and --approval-token in production).',
+  },
+  {
+    metric: 'Production deploy push',
+    version: 'Human token',
+    purpose:
+      'Blocked without explicit --approval-token after reviewing commit, migrations and build proof (--yes alone cannot authorize).',
+  },
+  {
+    metric: 'L4 workflow & skill promotion',
+    version: 'Human sign-off',
+    purpose:
+      'Agents propose single-variable edits and run blind replay gates; a human approves promotion or rollback.',
+  },
+]
+---
+
+<Docs
+  heading="Agent workflows"
+  description="Six ready-to-copy prompt recipes, human-vs-agent approval guardrails and all nine official skills for building and operating AI SaaS with a coding agent."
+>
+  <p>
+    Equip your agent once with{' '}
+    <code>aisaaskit skill install --global --agent claude</code> and{' '}
+    <code>aisaaskit mcp config --client claude</code> (or use <code>codex</code>
+    , <code>cursor</code>, <code>antigravity</code> or <code>all</code>), sign
+    in to{' '}
+    <a href="https://dashboard.aisaaskit.app">dashboard.aisaaskit.app</a>, then
+    paste any recipe below.
+  </p>
+
+  <h2>Six prompt recipes</h2>
+  {recipes.map((recipe) => (
+    <section id={recipe.id}>
+      <h3>{recipe.title}</h3>
+      <p>
+        Uses <code>{recipe.skills}</code>. Run one command at a time and stop on
+        any failed or inconclusive gate.
+      </p>
+      <Code label="Prompt" code={recipe.prompt} />
+      <Code label="CLI commands" code={recipe.commands} />
+    </section>
+  ))}
+
+  <ComparisonTable
+    id="guardrails"
+    heading="Human vs. agent guardrails"
+    caption="Autonomous execution boundaries enforced by CLI exit codes, Protocol v2 approvals and Control Plane tokens."
+    columns={['Operation', 'Boundary', 'Enforcement']}
+    rows={guardrails}
+  />
+
+  <h2 id="skills-matrix">Official skills matrix (9 skills)</h2>
+  <p>
+    Install all nine skills globally with{' '}
+    <code>aisaaskit skill install --global --agent all</code>, or target a
+    single workflow with <code>--only aisaas-dev</code>.
+  </p>
+  <dl>
+    {skills.map(([name, level, summary]) => (
+      <div>
+        <dt>
+          {name} ({level})
+        </dt>
+        <dd>{summary}</dd>
+      </div>
+    ))}
+  </dl>
+</Docs>

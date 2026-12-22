@@ -80,12 +80,18 @@ export function reportKey(owner: string) {
     plan limits with <code>defineEntitlements</code> from{' '}
     <code>/entitlements</code>.
   </p>
-  <h2>SEO and answer engines</h2>
+  <h2>SEO, extractors and templates</h2>
   <p>
     Build canonical and social tags with <code>buildPageHeadMeta</code> and{' '}
     <code>renderPageHeadHtml</code> from <code>@aisaaskit/kit/seo</code>. The
     template renders AnswerCard, ComparisonTable and RelatedLinks into HTML.
     Pass the visible FAQ items to <code>buildFaqPageJsonLd</code> so search
     engines see the same answers as readers.
+  </p>
+  <p>
+    Use <code>aisaaskit app init --with extractors</code> (or{' '}
+    <code>@aisaaskit/extractors</code>) to ingest video, transcripts, comments
+    and web pages for analysis, or pass <code>--template game-portal</code> for
+    HTML5 portals alongside <code>@aisaaskit/plugin-game</code>.
   </p>
 </Docs>
