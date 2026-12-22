@@ -233,11 +233,11 @@ try {
         assert.equal(await p.locator('.loop-grid > .loop-node').count(), 7)
         const steps = [
           'aisaaskit discover brief',
-          'aisaaskit app init',
-          'aisaaskit app add agent',
+          'aisaaskit project init',
+          'aisaaskit project add agent',
           'aisaaskit deploy push',
           'aisaaskit qa walkthrough',
-          'aisaaskit agent eval run',
+          'aisaaskit ai eval run',
           'aisaaskit growth diagnose',
         ]
         for (const [i, cmd] of steps.entries()) {

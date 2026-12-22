@@ -3,7 +3,7 @@ import Docs from '../../layouts/Docs.astro'
 import Code from '../../components/Code.astro'
 ---
 
-<Docs description="Portable Web-Standard TypeScript modules with swappable SQL, storage, AI routing, first-party tracking, Managed Modules and Astro UI blocks.">
+<Docs description="Portable Web-Standard TypeScript modules with swappable SQL, storage, AI routing, first-party tracking, Managed Modules, React 19 + Tailwind v4 + shadcn primitives and Worker edge SEO/GEO injection.">
   <Code code="npm i @aisaaskit/kit @aisaaskit/core" />
   <p>
     <code>@aisaaskit/kit</code> is built on portable Web-Standard{' '}
@@ -69,9 +69,9 @@ export function reportKey(owner: string) {
   />
   <p>
     For agent files, <code>createSqlWorkspaceFS</code> uses owner-scoped SQL
-    records. In v0.2.23, <code>readBytes</code> restores binary content without
-    a column migration. Choose the <a href="/playground">D1 SQL preset</a> to
-    require a database binding.
+    records and <code>readBytes</code> restores binary content without a column
+    migration. Choose the <a href="/playground">D1 SQL preset</a> to require a
+    database binding.
   </p>
 
   <h2 id="routing">AI Router</h2>
@@ -118,41 +118,47 @@ export function mountTracking(app: Hono) {
     <code>@aisaaskit/kit/tracking</code>), <code>tracking-browser</code> (
     <code>@aisaaskit/kit/browser</code>) and <code>billing-ui</code> (
     <code>@aisaaskit/kit/billing-ui</code>). Keeping them managed lets{' '}
-    <code>aisaaskit app upgrade --apply --json</code> deliver security, webhook
-    and protocol fixes automatically. <code>aisaaskit app verify --json</code>{' '}
-    audits managed status and flags shadowed primitives or ejected drift.
+    <code>aisaaskit project upgrade --apply --json</code> deliver security,
+    webhook and protocol fixes automatically.{' '}
+    <code>aisaaskit project verify --json</code> audits managed status and flags
+    shadowed primitives or ejected drift.
   </p>
   <Code
     label="Upgrade managed SDK modules"
-    code={`aisaaskit app upgrade --dry-run --json
-aisaaskit app upgrade --apply --install --json
-aisaaskit app verify --json`}
+    code={`aisaaskit project upgrade --dry-run --json
+aisaaskit project upgrade --apply --install --json
+aisaaskit project verify --json`}
   />
 
-  <h2 id="blocks">Built-in Astro UI &amp; SEO/GEO blocks</h2>
+  <h2 id="blocks">Built-in React 19 UI &amp; Worker edge SEO/GEO</h2>
   <p>
-    The <code>tool-first</code> template ships zero-JS-first Astro components
-    split into application blocks and answer-engine SEO/GEO blocks:
+    In v0.3.0, all generated templates (<code>tool-first</code>,{' '}
+    <code>tool-first --minimal</code> and <code>game-portal</code>) use a
+    unified <strong>React 19 + TypeScript + Vite + Tailwind CSS v4 + shadcn-style UI primitives + Hono</strong>{' '}
+    stack with zero vanilla DOM shims:
   </p>
   <dl>
     <div>
-      <dt>Agent &amp; billing blocks</dt>
+      <dt>Agent, auth &amp; billing primitives</dt>
       <dd>
-        <code>AgentChat.astro</code> (refreshed in-place via{' '}
-        <code>aisaaskit app add agent --update-ui --json</code> without touching{' '}
-        <code>server/agent.ts</code>), <code>PricingTable.astro</code>,{' '}
-        <code>QuotaBar.astro</code>, <code>UpgradeDialog.astro</code>,{' '}
-        <code>JobProgress.astro</code> and <code>FeedbackCard.astro</code>.
+        Native React <code>&lt;AgentChat /&gt;</code> (
+        <code>web/src/components/AgentChat.tsx</code> +{' '}
+        <code>CopilotPage.tsx</code>, refreshed in-place via{' '}
+        <code>aisaaskit project add agent --update-ui --json</code> without
+        touching <code>server/agent.ts</code>), zero-flash{' '}
+        <code>&lt;AuthProvider&gt;</code> backed by the <code>mp_ui</code>{' '}
+        cookie and <code>localStorage</code>, plus Tailwind v4 + shadcn-style
+        pricing, quota, upgrade dialog, job progress and feedback primitives.
       </dd>
     </div>
     <div>
-      <dt>SEO/GEO &amp; layout blocks</dt>
+      <dt>Worker edge SEO/GEO injection</dt>
       <dd>
-        <code>AnswerCard.astro</code>, <code>ComparisonTable.astro</code>,{' '}
-        <code>FaqAccordion.astro</code> (synced to{' '}
-        <code>buildFaqPageJsonLd</code>), <code>RelatedLinks.astro</code>,{' '}
-        <code>ResponsivePicture.astro</code> and <code>ResultSpacer.astro</code>{' '}
-        (prevents CLS).
+        Hono edge middleware injects canonical tags, Open Graph metadata and
+        JSON-LD (including <code>FAQPage</code> via{' '}
+        <code>buildFaqPageJsonLd</code>, <code>buildPageHeadMeta</code> and{' '}
+        <code>renderPageHeadHtml</code>) into the HTML shell before the first
+        byte reaches crawlers and answer engines.
       </dd>
     </div>
   </dl>
@@ -170,7 +176,7 @@ aisaaskit app verify --json`}
   <p>
     Build canonical and social tags with <code>buildPageHeadMeta</code> and{' '}
     <code>renderPageHeadHtml</code> from <code>@aisaaskit/kit/seo</code>. Pass{' '}
-    <code>--with extractors</code> to <code>app init</code> (or install{' '}
+    <code>--with extractors</code> to <code>project init</code> (or install{' '}
     <code>@aisaaskit/extractors</code>) to ingest video, transcripts, comments
     and web pages, or pass <code>--template game-portal</code> for HTML5 portals
     alongside <code>@aisaaskit/plugin-game</code>.

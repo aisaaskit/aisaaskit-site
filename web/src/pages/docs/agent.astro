@@ -9,26 +9,29 @@ import { sandbox } from '../../data/examples'
   heading="Agents & sandbox"
   description="Add a stateful agent to a tool-first app. Stream model and tool events, pause sensitive actions for review and return generated files to their owner."
 >
-  <Code code="aisaaskit app add agent --json" />
+  <Code code="aisaaskit project add agent --json" />
   <p>
     Choose the <a href="#runner">sandbox variant</a> instead for shell access.
-    The scaffold wires <code>registerAgentRoutes(app)</code> and creates a
-    request-scoped agent with a router, session store and tools. Use a verified
-    actor identity for private data.
+    The scaffold wires <code>registerAgentRoutes(app)</code>, issues a
+    server-managed <code>HttpOnly</code> <code>aisaas_agent_sid</code> cookie
+    for <code>/api/agent/*</code> and creates a request-scoped agent with a
+    router, session store and tools. Use a verified actor identity for private
+    data.
   </p>
-  <h2 id="copilot">Mount the copilot page</h2>
+  <h2 id="copilot">Mount the React copilot page</h2>
   <p>
-    Save this as <code>web/src/pages/copilot.astro</code>. The CLI creates the
-    chat component and API routes. Your page determines where the interface
-    appears.
+    Save this as <code>web/src/pages/CopilotPage.tsx</code> and register the{' '}
+    <code>/copilot</code> route. The CLI creates the native React{' '}
+    <code>web/src/components/AgentChat.tsx</code> component and API routes
+    (zero vanilla DOM shims). Your page determines where the interface appears.
   </p>
-  <Code label="web/src/pages/copilot.astro" code={copilot} />
+  <Code label="web/src/pages/CopilotPage.tsx" code={copilot} />
   <Code code="aisaaskit qa walkthrough --serve --browser --routes /copilot --json" />
   <p>
     To refresh an existing chat UI, review local changes and run{' '}
-    <code>aisaaskit app add agent --update-ui --json</code>. This updates{' '}
-    <code>AgentChat.astro</code> and <code>agent-chat.js</code>, leaving your
-    server implementation intact. Check that your own router forwards{' '}
+    <code>aisaaskit project add agent --update-ui --json</code>. This updates{' '}
+    <code>web/src/components/AgentChat.tsx</code>, leaving your server
+    implementation intact. Check that your router forwards{' '}
     <code>/api/agent/*</code> to the handlers.
   </p>
   <h2>Protocol v2 streaming</h2>
@@ -72,8 +75,10 @@ import { sandbox } from '../../data/examples'
   </dl>
   <h2 id="replay">Resume, cancel and replay</h2>
   <p>
-    Use the same actor identity and the default <code>/api/agent</code> prefix
-    for each request. The v0.2.23 client can reconnect after an interrupted
+    Use the same actor identity (or the server-issued <code>HttpOnly</code>{' '}
+    <code>aisaas_agent_sid</code> cookie) and the default{' '}
+    <code>/api/agent</code> prefix for each request. The v0.3.0 native React{' '}
+    <code>&lt;AgentChat /&gt;</code> client can reconnect after an interrupted
     stream, switch sessions and retry a turn.
   </p>
   <dl>

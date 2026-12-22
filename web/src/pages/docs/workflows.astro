@@ -10,25 +10,25 @@ const recipes = [
     title: '1. Discover & launch a new SaaS from scratch',
     skills: 'aisaas-site-discovery → aisaas-dev',
     prompt:
-      'Use aisaaskit discover brief to validate "invoice extractor" and compare demand, SERP competitors, pain points and domain availability. Once I approve a direction, scaffold a tool-first app with aisaaskit app init, export an AppGraph baseline and run aisaaskit app verify --json.',
+      'Use aisaaskit discover brief to validate "invoice extractor" and compare demand, SERP competitors, pain points and domain availability. Once I approve a direction, scaffold a React 19 + Vite + Tailwind + Hono tool-first app with aisaaskit project init, export an AppGraph baseline and run aisaaskit project verify --json.',
     commands: `aisaaskit discover brief "invoice extractor" --json
 aisaaskit discover domain invoicepilot.app --json
-aisaaskit app init invoicepilot --template tool-first --json
+aisaaskit project init invoicepilot --template tool-first --json
 cd invoicepilot
 pnpm install
-aisaaskit app graph export --out .aisaas/base.json --json
-aisaaskit app verify --json`,
+aisaaskit project graph export --out .aisaas/base.json --json
+aisaaskit project verify --json`,
   },
   {
     id: 'copilot',
     title: '2. Add an approval-gated AI Copilot with isolated sandbox',
     skills: 'aisaas-dev',
     prompt:
-      'Add an approval-gated agent copilot with sandbox support to this project using aisaaskit app add agent --with-sandbox --json. Mount AgentChat on /copilot, keep shell execution behind per-call approval, run the scripted eval suite and verify the AppGraph diff.',
-    commands: `aisaaskit app add agent --with-sandbox --json
-aisaaskit agent eval run --json
-aisaaskit app graph diff .aisaas/base.json --json
-aisaaskit app verify --json`,
+      'Add an approval-gated agent copilot with sandbox support to this project using aisaaskit project add agent --with-sandbox --json. Mount <AgentChat /> in CopilotPage.tsx on /copilot, keep shell execution behind per-call approval, run the scripted eval suite and verify the AppGraph diff.',
+    commands: `aisaaskit project add agent --with-sandbox --json
+aisaaskit ai eval run --json
+aisaaskit project graph diff .aisaas/base.json --json
+aisaaskit project verify --json`,
   },
   {
     id: 'qa',
@@ -37,18 +37,18 @@ aisaaskit app verify --json`,
     prompt:
       'Walk through / and /copilot in a headless browser against sandbox with QA isolation enabled, check desktop (1280px) and mobile (390px) overflow, inspect grouped failures from sandbox logs and fix any broken routes before re-verifying.',
     commands: `aisaaskit qa walkthrough --env sandbox --browser --routes /,/copilot --json
-aisaaskit app logs --failures --env sandbox --json
+aisaaskit project logs --failures --env sandbox --json
 aisaaskit qa smoke --env sandbox --json`,
   },
   {
     id: 'routing',
-    title: '4. Configure multi-gateway dynamic AI routing in Control Plane',
-    skills: 'console.aisaaskit.app · agent gateways & routing',
+    title: '4. Configure multi-gateway dynamic AI routing in AISaaS Console',
+    skills: 'console.aisaaskit.app · ai gateways & routing',
     prompt:
-      'Inspect the shared Model Gateway Catalog and current sandbox routing for my-app via aisaaskit. Propose a routing JSON with a primary model, ordered fallback gateway and strict maxCostUsd cap, then apply it to sandbox and verify with aisaaskit agent routing show.',
-    commands: `aisaaskit agent gateways list --json
-aisaaskit agent routing show --app my-app --env sandbox --json
-aisaaskit agent routing set --app my-app --env sandbox --file routing.json --json`,
+      'Inspect the shared Model Gateway Catalog and current sandbox routing for my-app via aisaaskit. Propose a routing JSON with a primary model, ordered fallback gateway and strict maxCostUsd cap, then apply it to sandbox and verify with aisaaskit ai routing show.',
+    commands: `aisaaskit ai gateways list --json
+aisaaskit ai routing show --project my-app --env sandbox --json
+aisaaskit ai routing set --project my-app --env sandbox --file routing.json --json`,
   },
   {
     id: 'growth',
@@ -58,21 +58,21 @@ aisaaskit agent routing set --app my-app --env sandbox --file routing.json --jso
       'Check Control Plane analytics freshness first, run a cross-site growth audit and an 8-dimension diagnosis for my-app over the last 7 days with blind-spot disclosure, then log a single-variable growth change and create a bounded observation-window experiment.',
     commands: `aisaaskit growth sync status --env production --json
 aisaaskit growth audit --env production --json
-aisaaskit growth diagnose --app my-app --days 7 --env production --json
-aisaaskit growth economics --app my-app --days 7 --env production --json
+aisaaskit growth diagnose --project my-app --days 7 --env production --json
+aisaaskit growth economics --project my-app --days 7 --env production --json
 aisaaskit growth change log --help
 aisaaskit growth experiment create --help`,
   },
   {
     id: 'distribution',
     title: '6. Track promotion launches, SEO guards & IndexNow',
-    skills: 'aisaas-growth-ops · promote · seo-geo-component-guard',
+    skills: 'aisaas-growth-ops · growth promote · seo-geo-component-guard',
     prompt:
-      'Audit all 12 static SEO/GEO guards with aisaaskit qa seo --json, register our launch directory and newsletter submissions via aisaaskit growth distribution add, check directory gaps with aisaaskit promote gap and preview IndexNow URL submission.',
+      'Audit all 12 static SEO/GEO guards with aisaaskit qa seo --json, register our launch directory and newsletter submissions via aisaaskit growth distribution add, check directory gaps with aisaaskit growth promote gap and preview IndexNow URL submission.',
     commands: `aisaaskit qa seo --json
-aisaaskit growth distribution add --app my-app --env production --channel directory --target-name "AI Tools Directory" --submitted-url https://my-app.example --status submitted --json
-aisaaskit promote gap --help
-aisaaskit growth indexnow --app my-app --env production --urls https://my-app.example/ --dry-run --json`,
+aisaaskit growth distribution add --project my-app --env production --channel directory --target-name "AI Tools Directory" --submitted-url https://my-app.example --status submitted --json
+aisaaskit growth promote gap --help
+aisaaskit growth indexnow --project my-app --env production --urls https://my-app.example/ --dry-run --json`,
   },
   {
     id: 'release',
@@ -93,13 +93,13 @@ const guardrails = [
     metric: 'Discovery, scaffold & local checks',
     version: 'Autonomous',
     purpose:
-      'Run discover, app init, typecheck, unit tests, local agent eval and AppGraph diff without blocking.',
+      'Run discover, project init, typecheck, unit tests, local ai eval and AppGraph diff without blocking.',
   },
   {
     metric: 'Sandbox deploy & QA walkthrough',
     version: 'Autonomous',
     purpose:
-      'After sandbox access is configured, agents can plan, push to sandbox, run qa smoke/walkthrough and triage app logs --failures.',
+      'After sandbox access is configured, agents can plan, push to sandbox, run qa smoke/walkthrough and triage project logs --failures.',
   },
   {
     metric: 'High-risk sandbox tool calls',

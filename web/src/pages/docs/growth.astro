@@ -20,7 +20,7 @@ const loops = [
     metric: 'Growth & Distribution',
     version: 'L3',
     purpose:
-      'aisaas-growth-ops and promote: check analytics freshness, run 8-dimension diagnosis with blind-spot disclosure, log single-variable changes, evaluate experiments and track distribution ROI.',
+      'aisaas-growth-ops and growth promote: check analytics freshness, run 8-dimension diagnosis with blind-spot disclosure, log single-variable changes, evaluate experiments and track distribution ROI.',
   },
   {
     metric: 'Meta-Evolution',
@@ -47,10 +47,10 @@ const loops = [
     label="Audit & diagnose"
     code={`aisaaskit growth sync status --env production --json
 aisaaskit growth audit --env production --json
-aisaaskit growth diagnose --app my-app --days 7 --env production --json
-aisaaskit growth breakdown --app my-app --by source --days 7 --env production --json
-aisaaskit growth funnel --app my-app --days 7 --env production --json
-aisaaskit growth economics --app my-app --days 7 --env production --json`}
+aisaaskit growth diagnose --project my-app --days 7 --env production --json
+aisaaskit growth breakdown --project my-app --by source --days 7 --env production --json
+aisaaskit growth funnel --project my-app --days 7 --env production --json
+aisaaskit growth economics --project my-app --days 7 --env production --json`}
   />
   <p>
     <code>growth economics</code> unifies four layers — inference cost, edge
@@ -68,9 +68,9 @@ aisaaskit growth economics --app my-app --days 7 --env production --json`}
   </p>
   <Code
     label="Change log & experiments"
-    code={`aisaaskit growth change log --app my-app --env production --summary "Clarify hero quickstart" --hypothesis "Clearer agent setup lifts first value rate" --expected-metric first_value_rate --json
-aisaaskit growth experiment create --app my-app --env production --change-id chg-01 --name "Hero quickstart" --hypothesis "Higher tool starts" --primary-metric first_value_rate --window-days 14 --min-sample-size 200 --json
-aisaaskit growth experiment evaluate --app my-app --env production --json
+    code={`aisaaskit growth change log --project my-app --env production --summary "Clarify hero quickstart" --hypothesis "Clearer agent setup lifts first value rate" --expected-metric first_value_rate --json
+aisaaskit growth experiment create --project my-app --env production --change-id chg-01 --name "Hero quickstart" --hypothesis "Higher tool starts" --primary-metric first_value_rate --window-days 14 --min-sample-size 200 --json
+aisaaskit growth experiment evaluate --project my-app --env production --json
 aisaaskit growth experiment stop --help`}
   />
 
@@ -82,12 +82,12 @@ aisaaskit growth experiment stop --help`}
   </p>
   <Code
     label="Distribution & promotion"
-    code={`aisaaskit growth distribution add --app my-app --env production --channel directory --target-name "AI Tools Directory" --submitted-url https://my-app.example --status submitted --utm-campaign launch-v1 --json
-aisaaskit growth distribution list --app my-app --env production --json
-aisaaskit promote kit --help
-aisaaskit promote gap --help
-aisaaskit promote radar --help
-aisaaskit promote roi --help`}
+    code={`aisaaskit growth distribution add --project my-app --env production --channel directory --target-name "AI Tools Directory" --submitted-url https://my-app.example --status submitted --utm-campaign launch-v1 --json
+aisaaskit growth distribution list --project my-app --env production --json
+aisaaskit growth promote kit --help
+aisaaskit growth promote gap --help
+aisaaskit growth promote radar --help
+aisaaskit growth promote roi --help`}
   />
   <p>
     Close the organic and AI-search discovery loop after every content release:
@@ -100,8 +100,8 @@ aisaaskit promote roi --help`}
   <Code
     label="SEO/GEO & IndexNow"
     code={`aisaaskit qa seo --json
-aisaaskit growth seo --app my-app --env production --json
-aisaaskit growth indexnow --app my-app --env production --urls https://my-app.example/,https://my-app.example/docs --dry-run --json`}
+aisaaskit growth seo --project my-app --env production --json
+aisaaskit growth indexnow --project my-app --env production --urls https://my-app.example/,https://my-app.example/docs --dry-run --json`}
   />
 
   <h2 id="evolution">4. L1 → L4 closed-loop self-evolution</h2>

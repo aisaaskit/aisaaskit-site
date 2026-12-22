@@ -35,17 +35,21 @@ const starterPrompt =
 aisaaskit mcp config --client claude`}
   />
 
-  <h3>3. Connect the Control Plane</h3>
+  <h3>3. Connect AISaaS Console</h3>
   <p>
     Sign in to{' '}
-    <a href="https://console.aisaaskit.app">console.aisaaskit.app</a> to
-    enable deployment plans, shared Model Gateway Catalog routing, R2 QA
-    screenshot evidence, LoopLogs and Growth Ops.
+    <a href="https://console.aisaaskit.app">console.aisaaskit.app</a> via
+    dynamic OAuth (minting a revocable per-device <code>aisaas_usr_...</code>{' '}
+    token — no static master tokens) to access multi-tenant Workspaces,
+    20-permission RBAC, deployment plans, dedicated <code>/ai</code> Model
+    Gateways &amp; Routing, R2 QA screenshot evidence, LoopLogs and Growth Ops.
+    Revoke anytime with <code>aisaaskit logout</code>.
   </p>
   <Code
-    label="Control Plane login"
+    label="AISaaS Console OAuth login"
     code={`aisaaskit login --env sandbox
-aisaaskit whoami --env sandbox --json`}
+aisaaskit whoami --env sandbox --json
+aisaaskit workspace list --json`}
   />
 
   <h3>4. Give your coding agent a real prompt</h3>
@@ -66,7 +70,8 @@ aisaaskit whoami --env sandbox --json`}
   <h2>Manual CLI &amp; local development</h2>
   <p>
     Prefer to scaffold and inspect a project by hand? Use{' '}
-    <code>create-aisaaskit</code> to create a <code>tool-first</code> (or{' '}
+    <code>create-aisaaskit</code> to create a React 19 + TypeScript + Vite +
+    Tailwind CSS v4 + shadcn + Hono <code>tool-first</code> (or{' '}
     <code>--minimal</code> / <code>game-portal</code>) app and run it locally.
   </p>
   <Code
@@ -77,18 +82,18 @@ pnpm install
 pnpm dev`}
   />
   <p>
-    Visit <code>http://127.0.0.1:4321</code> in a browser. Stop the server with
-    Ctrl+C, then save the starting AppGraph, mount the agent capability and
-    verify locally without needing model keys.
+    Open the local dev URL printed by <code>pnpm dev</code> in a browser. Stop
+    the server with Ctrl+C, then save the starting AppGraph, mount the agent
+    capability and verify locally without needing model keys.
   </p>
   <Code
     label="Mount agent & verify"
     code={`${baseline}
-aisaaskit app add agent --json
+aisaaskit project add agent --json
 pnpm typecheck
 pnpm test
 pnpm build
-aisaaskit agent eval run --json
+aisaaskit ai eval run --json
 ${verify}`}
   />
   <p>

@@ -96,13 +96,15 @@ const initial = build()
         </p>
         <Code id="agent" label="03 / server/agent.ts" code={initial.code} />
         <p>
-          Create the page below before running the route check. Set the
-          production site URL in <code>astro.config.mjs</code> for canonical
-          links. The CLI adds the component and API handlers separately.
+          Create the React page below and register <code>/copilot</code> before
+          running the route check. Worker edge SEO/GEO meta injection runs in{' '}
+          <code>server/index.ts</code>. The CLI adds{' '}
+          <code>web/src/components/AgentChat.tsx</code> and API handlers
+          separately.
         </p>
         <Code
           id="copilot"
-          label="04 / web/src/pages/copilot.astro"
+          label="04 / web/src/pages/CopilotPage.tsx"
           code={copilot}
         />
         <p id="runner-note" hidden>
@@ -118,13 +120,13 @@ const initial = build()
         <details>
           <summary>Maintenance commands</summary>
           <p>
-            Use these separately. Review local UI edits before refreshing the
-            two generated chat files. The logs command needs a linked
-            application and sandbox access.
+            Use these separately. Review local UI edits before refreshing{' '}
+            <code>web/src/components/AgentChat.tsx</code>. The logs command
+            needs a linked project and sandbox access.
           </p>
           <Code
             code={
-              'aisaaskit skill install --agent codex --only aisaas-dev --dry-run --json\naisaaskit app graph diff --json\naisaaskit app add agent --update-ui --json\naisaaskit app logs --env sandbox --failures --json'
+              'aisaaskit skill install --agent codex --only aisaas-dev --dry-run --json\naisaaskit project graph diff --json\naisaaskit project add agent --update-ui --json\naisaaskit project logs --env sandbox --failures --json'
             }
           />
           <p>

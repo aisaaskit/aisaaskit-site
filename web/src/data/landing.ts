@@ -12,7 +12,7 @@ export interface RelatedLinkItem {
   title: string
   description: string
 }
-export const version = '0.2.23'
+export const version = '0.3.0'
 export const packages = [
   [
     'aisaaskit',
@@ -65,7 +65,7 @@ export const links = [
   [
     '/docs/kit',
     'Kit runtime',
-    'Portable SQL, storage, AI, tracking, managed modules and UI blocks.',
+    'Portable SQL, storage, AI, tracking, managed modules and React UI primitives.',
   ],
   ['/docs/agent', 'Agents & sandbox', 'Stream runs and approve tool calls.'],
   ['/docs/evals', 'Evals & delivery', 'Test behavior before a release.'],
@@ -81,7 +81,7 @@ export const skills = [
   [
     'aisaas-site-discovery',
     'L1',
-    'Validate demand, keywords, SERP competitors, pain points and domains before app init.',
+    'Validate demand, keywords, SERP competitors, pain points and domains before project init.',
   ],
   [
     'aisaas-dev',

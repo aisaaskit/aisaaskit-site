@@ -17,23 +17,27 @@ const stages = [
   },
   {
     name: 'Init',
-    cmd: 'aisaaskit app init my-app --template tool-first\ncd my-app\npnpm install',
+    cmd: 'aisaaskit project init my-app --template tool-first\ncd my-app\npnpm install',
     title: 'Create an AI SaaS app',
     result: 'my-app/ ready',
     label: 'my-app/',
     rows: [
-      'server/index.ts',
-      'web/src/pages/index.astro',
-      'aisaas.config.ts · adapters',
+      'server/index.ts (Hono + SEO)',
+      'web/src/App.tsx (React 19 + Vite)',
+      'aisaas.config.ts · Tailwind v4',
     ],
   },
   {
     name: 'Agent',
-    cmd: 'aisaaskit app add agent --json\naisaaskit app verify --json',
+    cmd: 'aisaaskit project add agent --json\naisaaskit project verify --json',
     title: 'Add the agent and verify contracts',
     result: 'Agent routes wired',
     label: 'Generated files',
-    rows: ['server/agent.ts', 'public/js/agent-chat.js', 'tests/agent.eval.ts'],
+    rows: [
+      'server/agent.ts (HttpOnly sid)',
+      'web/src/components/AgentChat.tsx',
+      'tests/agent.eval.ts',
+    ],
   },
   {
     name: 'Deploy',
@@ -73,7 +77,7 @@ const stages = [
   },
   {
     name: 'Growth',
-    cmd: 'aisaaskit growth diagnose --app my-app --days 7 --env production --json\naisaaskit growth distribution list --app my-app --env production --json\naisaaskit qa seo --json',
+    cmd: 'aisaaskit growth diagnose --project my-app --days 7 --env production --json\naisaaskit growth distribution list --project my-app --env production --json\naisaaskit qa seo --json',
     title: 'Diagnose funnels, distribution & SEO',
     result: '8D diagnosis & SEO audit ready',
     label: 'Growth & promotion',

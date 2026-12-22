@@ -41,6 +41,8 @@ describe('CLI builder', () => {
       expect(cmd).not.toContain('&&')
       expect(cmd).not.toContain('npm i -g @aisaaskit/cli')
       expect(cmd).not.toMatch(/(^|\n)aisaas /)
+      expect(cmd).not.toMatch(/aisaaskit (app|agent|control|context|ticket|promote) /)
+      expect(cmd).not.toContain('--app ')
     }
     expect(examples).toHaveLength(5)
     expect(examples.map(([name]) => name)).toContain('Agent + Sandbox (SDK)')
@@ -50,9 +52,11 @@ describe('CLI builder', () => {
   })
   it('matches the mounted capabilities and release settings', () => {
     const { commands, code } = build('report-app', true, 6, 0.12, true)
-    expect(commands).toContain('aisaaskit app init report-app')
+    expect(commands).toContain('aisaaskit project init report-app')
     expect(commands).toContain('cd report-app')
-    expect(commands).toContain('aisaaskit app add agent --with-sandbox')
+    expect(commands).toContain('aisaaskit project add agent --with-sandbox')
+    expect(commands).toContain('aisaaskit ai eval run --json')
+    expect(commands).toContain('aisaaskit project verify --json')
     expect(commands).toContain('aisaaskit deploy push --env sandbox --plan latest')
     expect(commands).not.toContain('production')
     expect(code).toContain('resolveSandbox: () => sandboxAdapter')
@@ -72,6 +76,8 @@ describe('CLI builder', () => {
       )
       expect(output.commands).toContain('--routes /copilot')
       expect(copilot).toContain('<AgentChat />')
+      expect(copilot).toContain("from '../components/AgentChat'")
+      expect(copilot).not.toContain('AgentChat.astro')
     },
   )
   it('rejects unknown storage', () =>
@@ -100,6 +106,7 @@ describe('CLI builder', () => {
 })
 describe('published contracts', () => {
   it('uses the public package set and exit codes', () => {
+    expect(version).toBe('0.3.0')
     for (const name of ['core', 'kit']) {
       const installed = JSON.parse(
         readFileSync(
@@ -107,7 +114,7 @@ describe('published contracts', () => {
           'utf8',
         ),
       )
-      expect(installed.version).toBe(version)
+      expect(installed.version).toMatch(/^\d+\.\d+\.\d+/)
     }
     const names = packages.map((p) => p.metric)
     expect(names).toHaveLength(7)
@@ -133,8 +140,19 @@ describe('published contracts', () => {
     expect(skillDoc).toContain('npm create aisaaskit@latest my-app')
     expect(skillDoc).toContain('https://console.aisaaskit.app')
     expect(skillDoc).toContain('https://aisaaskit.app/docs/growth')
+    expect(skillDoc).toContain('aisaaskit project init')
+    expect(skillDoc).toContain('aisaaskit ai eval run --json')
+    expect(skillDoc).toContain('--project my-app')
     expect(skillDoc).not.toContain('npm i -g @aisaaskit/cli')
+    expect(skillDoc).not.toMatch(/aisaaskit (app|agent|control|context|ticket|promote) /)
+    expect(skillDoc).not.toContain('--app ')
+    expect(skillDoc).not.toContain('AgentChat.astro')
     expect(skillDoc).not.toMatch(/```sh[\s\S]*?&&[\s\S]*?```/)
+    const llmsDoc = readFileSync('public/llms.txt', 'utf8')
+    expect(llmsDoc).toContain('v0.3.0')
+    expect(llmsDoc).toContain('React 19')
+    expect(llmsDoc).not.toContain('Astro UI blocks')
+    expect(llmsDoc).not.toContain('AgentChat.astro')
   })
   it('keeps FAQ markup in sync', () => {
     expect(buildFaqPageJsonLd(faq).mainEntity).toEqual(

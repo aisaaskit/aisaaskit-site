@@ -12,7 +12,8 @@ import {
 export const equip = `${install}
 aisaaskit skill install --global --agent claude
 aisaaskit mcp config --client claude
-aisaaskit login --env sandbox`
+aisaaskit login --env sandbox
+aisaaskit workspace list --json`
 
 export const discover = `aisaaskit discover brief "invoice extractor" --json
 ${createCmd}
@@ -96,14 +97,14 @@ export function makeRuntime(env: Env) {
 }`
 
 export const growthCli = `aisaaskit growth sync status --env production --json
-aisaaskit growth diagnose --app my-app --days 7 --env production --json
-aisaaskit growth distribution add --app my-app --env production --channel directory --target-name "Launch Directory" --submitted-url https://my-app.example --status submitted --json
-aisaaskit growth indexnow --app my-app --env production --urls https://my-app.example/ --dry-run --json
+aisaaskit growth diagnose --project my-app --days 7 --env production --json
+aisaaskit growth distribution add --project my-app --env production --channel directory --target-name "Launch Directory" --submitted-url https://my-app.example --status submitted --json
+aisaaskit growth indexnow --project my-app --env production --urls https://my-app.example/ --dry-run --json
 aisaaskit qa seo --json`
 
 export const quick = install + '\n' + init + '\ncd my-app\npnpm install\npnpm dev'
-export const mount = baseline + '\naisaaskit app add agent --json\n' + verify
-export const sandbox = `aisaaskit app add agent --with-sandbox --json
+export const mount = baseline + '\naisaaskit project add agent --json\n' + verify
+export const sandbox = `aisaaskit project add agent --with-sandbox --json
 # On the Linux runner host, with bubblewrap installed
 npm i -g @aisaaskit/sandbox-runner
 SANDBOX_ISOLATION=bwrap SANDBOX_DISABLE_NETWORK=true aisaas-sandbox-runner`
@@ -112,7 +113,7 @@ export const examples = [
   [
     'Equip Coding Agent',
     equip,
-    'Install the CLI, equip all 9 official skills, print MCP config for your agent and sign in to the Control Plane.',
+    'Install the CLI, equip all 9 official skills, print MCP config, authorize via OAuth and list your AISaaS Console workspaces.',
   ],
   [
     'Agent + Sandbox (SDK)',

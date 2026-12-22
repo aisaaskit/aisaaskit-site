@@ -7,7 +7,7 @@ import { evaluate, deploy, qa } from '../../../../public/js/builder.js'
 <Docs description="Check an agent against a repeatable suite, inspect the judge and verify the deployed application in a real browser.">
   <h2>Run a local suite</h2>
   <p>
-    After <code>app add agent</code>, inspect <code>tests/agent.eval.ts</code>.
+    After <code>project add agent</code>, inspect <code>tests/agent.eval.ts</code>.
     Scripted turns let the suite test tool use, approval pauses and file output
     without paying for inference. Add deterministic assertions such as{' '}
     <code>expectToolsCalled</code> and <code>expectBudgetUnder</code>. Use{' '}
@@ -16,7 +16,7 @@ import { evaluate, deploy, qa } from '../../../../public/js/builder.js'
   <Code
     code={
       evaluate +
-      '\n# Compare the IDs from two saved runs\nread -r BASELINE\nread -r CANDIDATE\naisaaskit agent eval compare "$BASELINE" "$CANDIDATE" --json'
+      '\n# Compare the IDs from two saved runs\nread -r BASELINE\nread -r CANDIDATE\naisaaskit ai eval compare "$BASELINE" "$CANDIDATE" --json'
     }
   />
   <h2>Check the canary</h2>
@@ -28,9 +28,10 @@ import { evaluate, deploy, qa } from '../../../../public/js/builder.js'
   </p>
   <p>
     With AISaaS Console access, use{' '}
-    <code>aisaaskit agent eval run --env sandbox --push --json</code> to submit
-    results. Full trace archival in R2 is best effort. Verify the evidence
-    separately.
+    <code>aisaaskit ai eval run --env sandbox --push --json</code> to submit
+    results, or <code>aisaaskit ai eval harvest --help</code> to promote
+    redacted failed sessions into golden suites. Full trace archival in R2 is
+    best effort. Verify the evidence separately.
   </p>
   <h2>Prepare the sandbox</h2>
   <p>
@@ -49,8 +50,8 @@ import { evaluate, deploy, qa } from '../../../../public/js/builder.js'
     migrations on a new database. Destructive migrations are blocked by A4
     guardrails unless an operator supplies <code>--approve-destructive</code>{' '}
     (and <code>--approval-token</code> in production). Run{' '}
-    <code>aisaaskit app verify --json</code> and compare the AppGraph as shown
-    in <a href="/docs">Quickstart</a>.
+    <code>aisaaskit project verify --json</code> and compare the AppGraph as
+    shown in <a href="/docs">Quickstart</a>.
   </p>
   <h2>Plan, push and inspect</h2>
   <p>
@@ -67,24 +68,28 @@ import { evaluate, deploy, qa } from '../../../../public/js/builder.js'
   </p>
   <h3 id="latest">Use the latest eligible plan</h3>
   <p>
-    In v0.2.23, <code>latest</code> selects the newest eligible plan for that
+    Pass <code>latest</code> to select the newest eligible plan for that
     environment. Use this alternate push only when it is still the plan you
     reviewed. For concurrent releases, pass the exact ID. Do not push twice.
   </p>
   <Code code="aisaaskit deploy push --env sandbox --plan latest --json" />
-  <h2 id="control-plane">Control Plane, dynamic routing &amp; Growth Ops</h2>
+  <h2 id="control-plane">AISaaS Console, Workspaces &amp; dynamic AI routing</h2>
   <p>
     Manage your multi-site fleet in{' '}
-    <a href="https://console.aisaaskit.app">console.aisaaskit.app</a>.
-    Configure shared providers in the Model Gateway Catalog and update per-site
-    primary/fallback routing and cost caps without redeploying your app. See{' '}
+    <a href="https://console.aisaaskit.app">console.aisaaskit.app</a> — a
+    zero-downtime Vite + React 19 SPA Control Plane with multi-tenant Workspaces
+    (auto personal default workspace as Owner, email invitations and
+    20-permission RBAC × Project/Env Scope), dedicated <code>/ai</code> Model
+    Gateways &amp; Routing, and dynamic per-device OAuth CLI sessions (
+    <code>aisaas_usr_...</code>). Update per-site primary/fallback routing and
+    cost caps without redeploying your app. See{' '}
     <a href="/docs/growth">Growth &amp; evolution →</a> for the full
     experiment, distribution and L4 blind-replay workflow.
   </p>
   <Code
-    label="Dynamic AI routing"
+    label="Workspaces, Console & Dynamic AI routing"
     code={
-      'aisaaskit agent gateways list --json\naisaaskit agent routing show --app my-app --env sandbox --json\naisaaskit agent routing set --app my-app --env sandbox --file routing.json --json'
+      'aisaaskit workspace list --json\naisaaskit console status --json\naisaaskit ai gateways list --json\naisaaskit ai routing show --project my-app --env sandbox --json\naisaaskit ai routing set --project my-app --env sandbox --file routing.json --json'
     }
   />
   <p>
@@ -97,7 +102,7 @@ import { evaluate, deploy, qa } from '../../../../public/js/builder.js'
   <Code
     label="Growth Ops & LoopLogs"
     code={
-      'aisaaskit growth sync status --env production --json\naisaaskit growth audit --env production --json\naisaaskit growth diagnose --app my-app --days 7 --env production --json\naisaaskit growth economics --app my-app --days 7 --env production --json\naisaaskit growth distribution list --app my-app --env production --json\naisaaskit patrol loops --env production --json'
+      'aisaaskit growth sync status --env production --json\naisaaskit growth audit --env production --json\naisaaskit growth diagnose --project my-app --days 7 --env production --json\naisaaskit growth economics --project my-app --days 7 --env production --json\naisaaskit growth distribution list --project my-app --env production --json\naisaaskit patrol loops --env production --json'
     }
   />
   <p>

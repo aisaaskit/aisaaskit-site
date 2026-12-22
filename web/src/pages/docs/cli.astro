@@ -25,12 +25,12 @@ const reasons = [
   </p>
   <Code
     code={
-      'aisaaskit --help\naisaaskit schema --json\naisaaskit schema app --json\naisaaskit schema "app init" --compact --json'
+      'aisaaskit --help\naisaaskit schema --json\naisaaskit schema project --json\naisaaskit schema "project init" --compact --json'
     }
   />
   <h2 id="discover">Pre-build market discovery</h2>
   <p>
-    Before running <code>app init</code>, validate demand at zero cost with
+    Before running <code>project init</code>, validate demand at zero cost with
     autocomplete expansion, SERP composition probes, Hacker News/GitHub/Reddit
     pain mining, competitor inspection and RDAP domain availability checks.
   </p>
@@ -39,17 +39,22 @@ const reasons = [
       'aisaaskit discover brief "invoice extractor" --json\naisaaskit discover pain "pdf invoice api" --json\naisaaskit discover spy https://example.com --json\naisaaskit discover domain invoicepilot.app --json'
     }
   />
-  <h2 id="release">What changed in v0.2.23</h2>
+  <h2 id="release">What changed in v0.3.0</h2>
   <p>
-    For a documentation site or a lean app without demo billing and database
-    bindings, start with <code>--minimal</code>. Use <code>--only</code> to
-    install one skill in the current project. Cloudflare Workers is the
-    first-class built-in deploy adapter today; the portable runtime contract is
-    designed to accommodate future adapters such as Vercel.
+    <code>v0.3.0</code> introduces the unified 12+3 CLI service taxonomy
+    (<code>project</code>, <code>console</code>, <code>workspace</code>,{' '}
+    <code>ai</code>, <code>ops</code> and <code>growth promote</code>),
+    standardizes <code>--project &lt;id&gt;</code> across every command, moves
+    CLI sign-in to dynamic OAuth minting revocable per-device{' '}
+    <code>aisaas_usr_...</code> tokens (revoked server-side via{' '}
+    <code>aisaaskit logout</code> / <code>/v1/auth/revoke-self</code>), and
+    unifies all generated templates (<code>tool-first</code>,{' '}
+    <code>--minimal</code>, <code>game-portal</code>) on React 19 + TypeScript +
+    Vite + Tailwind CSS v4 + shadcn-style UI primitives + Hono.
   </p>
   <Code
     code={
-      'aisaaskit app init my-docs --template tool-first --minimal --json\ncd my-docs\naisaaskit skill install --agent codex --only aisaas-dev --json'
+      'aisaaskit project init my-docs --template tool-first --minimal --json\ncd my-docs\naisaaskit skill install --agent codex --only aisaas-dev --json'
     }
   />
   <h3>Compare contracts</h3>
@@ -61,7 +66,7 @@ const reasons = [
   </p>
   <Code
     code={
-      'aisaaskit app graph diff --json\naisaaskit app graph export --out .aisaas/base.json --json\n# Make your changes before comparing\naisaaskit app graph diff .aisaas/base.json --json'
+      'aisaaskit project graph diff --json\naisaaskit project graph export --out .aisaas/base.json --json\n# Make your changes before comparing\naisaaskit project graph diff .aisaas/base.json --json'
     }
   />
   <h3>Investigate failures</h3>
@@ -72,7 +77,7 @@ const reasons = [
   </p>
   <Code
     code={
-      'aisaaskit app logs --failures --env sandbox --json\naisaaskit qa walkthrough --env sandbox --browser --routes / --json'
+      'aisaaskit project logs --failures --env sandbox --json\naisaaskit qa walkthrough --env sandbox --browser --routes / --json'
     }
   />
   <p>
@@ -80,32 +85,32 @@ const reasons = [
     and cancellation, or{' '}
     <a href="/docs/evals#latest">review a deployment plan</a>.
   </p>
-  <h2>Service reference</h2>
+  <h2>Service reference (12+3 taxonomy)</h2>
   <p>
     Use <code>--help</code> before running writes. Execute project commands
-    inside the repository or pass the linked app ID. Sign in separately for each
-    remote environment.
+    inside the repository or pass <code>--project &lt;id&gt;</code>. Sign in via
+    dynamic OAuth separately for each remote environment.
   </p>
   {[
     [
-      'Discovery and project setup',
-      'aisaaskit discover --help\naisaaskit app --help\naisaaskit app inspect --json\naisaaskit doctor --json',
+      'Discovery and project lifecycle (project)',
+      'aisaaskit discover --help\naisaaskit project --help\naisaaskit project init my-app --template tool-first --json\naisaaskit project inspect --json\naisaaskit project verify --json\naisaaskit doctor --json',
     ],
     [
-      'Environment and data',
-      'aisaaskit whoami --env sandbox --json\naisaaskit env check --env sandbox --json\naisaaskit db status --env sandbox --json',
+      'AISaaS Console, Workspaces & auth (console, workspace, login/logout)',
+      'aisaaskit login --env sandbox\naisaaskit whoami --env sandbox --json\naisaaskit workspace list --json\naisaaskit workspace invite --help\naisaaskit console status --json\naisaaskit console profile list --json\naisaaskit console policy show --json\naisaaskit logout --env sandbox',
     ],
     [
-      'Delivery and QA',
-      'aisaaskit deploy --help\naisaaskit qa seo --json\naisaaskit qa walkthrough --serve --browser --all-pages --json',
+      'Environment, database, delivery & QA (env, db, deploy, qa)',
+      'aisaaskit env check --env sandbox --json\naisaaskit db status --env sandbox --json\naisaaskit deploy --help\naisaaskit qa seo --json\naisaaskit qa walkthrough --serve --browser --all-pages --json',
     ],
     [
-      'Agents and automation',
-      'aisaaskit agent --help\naisaaskit agent gateways list --json\naisaaskit agent routing show --app my-app --env sandbox --json\naisaaskit skill list --json\naisaaskit mcp config --client claude\naisaaskit mcp serve --dry-run --json\naisaaskit patrol --help',
+      'AI gateways, routing, evals & automation (ai, skill, mcp, patrol)',
+      'aisaaskit ai --help\naisaaskit ai gateways list --json\naisaaskit ai routing show --project my-app --env sandbox --json\naisaaskit ai eval run --json\naisaaskit skill list --json\naisaaskit mcp config --client claude\naisaaskit mcp serve --dry-run --json\naisaaskit patrol --help',
     ],
     [
-      'Operations and feedback',
-      'aisaaskit growth audit --env production --json\naisaaskit growth diagnose --app my-app --days 7 --env production --json\naisaaskit ticket --help\naisaaskit promote --help',
+      'Growth, promotion & operations (growth, ops)',
+      'aisaaskit growth audit --env production --json\naisaaskit growth diagnose --project my-app --days 7 --env production --json\naisaaskit growth promote kit --help\naisaaskit ops ticket --help\naisaaskit ops memory --help',
     ],
   ].map(([label, code]) => (
     <Code label={label} code={code} />
