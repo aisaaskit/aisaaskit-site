@@ -1,0 +1,118 @@
+---
+import ResultSpacer from './ResultSpacer.astro'
+import { deploy, evaluate, qa } from '../../../public/js/builder.js'
+
+const stages = [
+  {
+    name: 'Init',
+    cmd: 'aisaas app init my-app --template tool-first\ncd my-app\npnpm install',
+    title: 'Create a Worker app',
+    result: 'my-app/ ready',
+    label: 'my-app/',
+    rows: ['server/index.ts', 'web/src/pages/index.astro', 'wrangler.jsonc'],
+  },
+  {
+    name: 'Agent',
+    cmd: 'aisaas app add agent --json\naisaas app verify --json',
+    title: 'Add the agent and verify the app',
+    result: 'Agent routes wired',
+    label: 'Generated files',
+    rows: ['server/agent.ts', 'public/js/agent-chat.js', 'tests/agent.eval.ts'],
+  },
+  {
+    name: 'Deploy',
+    cmd: deploy,
+    title: 'Review the plan and ship to sandbox',
+    result: 'Sandbox Worker deployed',
+    label: 'Release steps',
+    rows: [
+      'Check sandbox bindings',
+      'Review commit & migrations',
+      'Publish the Worker',
+    ],
+  },
+  {
+    name: 'QA',
+    cmd: qa,
+    title: 'Walk the deployed pages',
+    result: 'Walkthrough passed',
+    label: 'Browser checks',
+    rows: [
+      'HTTP responses',
+      'Desktop & mobile layouts',
+      'Console & CSP errors',
+    ],
+  },
+  {
+    name: 'Eval',
+    cmd: evaluate,
+    title: 'Test the agent locally',
+    result: 'Eval passed · Canary caught',
+    label: 'Regression suite',
+    rows: [
+      'Workspace write & read',
+      'Pause for approval',
+      'Catch a missing file write',
+    ],
+  },
+]
+---
+
+<section
+  class="pipeline"
+  id="cli-demo"
+  aria-label="Interactive delivery pipeline"
+>
+  <div class="rail">
+    <h2>Delivery pipeline</h2>
+    <div class="options" role="group" aria-label="Select CLI step">
+      {stages.map(({ name }, i) => (
+        <button aria-pressed={i === 0}>
+          <small>0{i + 1}</small> {name}
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="player">
+    <div class="transport">
+      <span>
+        CLI demo <span class="separator">/</span> my-app
+      </span>
+      <button type="button" id="play-cli" hidden>
+        Play
+      </button>
+    </div>
+    <progress
+      aria-label="CLI demo progress"
+      max={stages.length}
+      value="0"
+    ></progress>
+    <ResultSpacer label="Pipeline command" minHeight="244px">
+      {stages.map(({ cmd, title, label, rows, result }, i) => (
+        <div class="terminal" aria-hidden={i !== 0}>
+          <div class="shell">
+            <div class="shell-head">
+              <h3>{title}</h3>
+              <button data-copy>Copy</button>
+            </div>
+            <pre tabindex="0"><code>{cmd}</code><span aria-hidden="true"></span></pre>
+            <samp>{result}</samp>
+          </div>
+          <div class="effects">
+            <div>{label}</div>
+            <ul>
+              {rows.map((row) => (
+                <li>{row}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </ResultSpacer>
+  </div>
+  <p class="demo-note">
+    Simulated walkthrough. Run commands one at a time. Before deploying,
+    <a href="/docs/evals">configure sandbox access and commit your changes</a>.
+  </p>
+</section>
+<script is:inline type="module" src="/js/cli-demo.js"></script>

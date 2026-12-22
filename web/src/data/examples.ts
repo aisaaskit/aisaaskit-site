@@ -12,25 +12,6 @@ export const sandbox = `aisaas app add agent --with-sandbox --json
 # On the Linux runner host, with bubblewrap installed
 npm i -g @aisaaskit/sandbox-runner
 SANDBOX_ISOLATION=bwrap SANDBOX_DISABLE_NETWORK=true aisaas-sandbox-runner`
-export const stages = [
-  [
-    'Init',
-    'aisaas app init my-app --template tool-first',
-    'Create a Worker project with the tool-first template.',
-  ],
-  [
-    'Agent',
-    'aisaas app add agent --json',
-    'From the project directory, wire the agent routes and an eval suite.',
-  ],
-  ['Deploy', deploy, 'Review the sandbox plan before pushing the exact build.'],
-  ['QA', qa, 'Check HTTP responses and walk the public pages in Chromium.'],
-  [
-    'Eval',
-    evaluate,
-    'Run the generated suite locally and review the canary verdict.',
-  ],
-]
 export const examples = [
   [
     'Quickstart CLI',

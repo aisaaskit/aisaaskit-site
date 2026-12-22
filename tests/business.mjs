@@ -171,6 +171,52 @@ try {
         )
         await p.getByRole('button', { name: 'For Humans' }).click()
         await context.setOffline(true)
+        // A simulated build must work offline, including mid-typing copies.
+        await p.click('.watch-cli')
+        const player = p.locator('#play-cli')
+        const demo = p.locator('#cli-demo')
+        const current = demo.locator('.terminal[aria-hidden="false"]')
+        const position = () =>
+          demo.locator('progress').evaluate((el) => el.value)
+        await p.waitForFunction(
+          () => document.querySelector('#cli-demo progress').value > 0.03,
+        )
+        await player.click()
+        const paused = await position()
+        assert(paused > 0 && paused < 1)
+        assert.equal(await player.textContent(), 'Play')
+        await p.waitForTimeout(120)
+        assert.equal(await position(), paused)
+        await player.click()
+        await p.waitForFunction(
+          (n) => document.querySelector('#cli-demo progress').value > n,
+          paused,
+        )
+        await current.locator('button').click()
+        assert.equal(
+          await p.evaluate(() => navigator.clipboard.readText()),
+          await current.locator('code').textContent(),
+        )
+        assert.equal(await player.textContent(), 'Play')
+        const height = (await demo.boundingBox()).height
+        const steps = [
+          'app init',
+          'app add agent',
+          'deploy push',
+          'qa walkthrough',
+          'agent eval run',
+        ]
+        for (const [i, cmd] of steps.entries()) {
+          await demo.locator('.options button').nth(i).click()
+          assert((await current.locator('code').textContent()).includes(cmd))
+          assert.equal((await demo.boundingBox()).height, height)
+          assert.equal(await position(), i + 1)
+        }
+        assert.equal(await player.textContent(), 'Replay')
+        await player.click()
+        await p.waitForSelector('#cli-demo .typing[aria-hidden="false"]')
+        assert((await position()) < 1)
+        await player.click()
         const start = async () => {
           await p.click('#run')
           await p.waitForSelector('#approve')

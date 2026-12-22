@@ -7,10 +7,10 @@ import AnswerCard from '../components/AnswerCard.astro'
 import ComparisonTable from '../components/ComparisonTable.astro'
 import RelatedLinks from '../components/RelatedLinks.astro'
 import FaqAccordion from '../components/FaqAccordion.astro'
-import ResultSpacer from '../components/ResultSpacer.astro'
+import CliDemo from '../components/CliDemo.astro'
 import Code from '../components/Code.astro'
 import { faq, packages, links } from '../data/landing'
-import { examples, stages } from '../data/examples'
+import { examples } from '../data/examples'
 import { install } from '../../../public/js/builder.js'
 const features = [
   [
@@ -71,6 +71,9 @@ const features = [
           <a class="button" href="/playground">
             <span class="prompt">&gt;_</span> Playground
           </a>
+          <a href="#cli-demo" class="watch-cli">
+            <span aria-hidden="true">▶</span> Watch CLI demo
+          </a>
         </div>
         <div data-switch class="audience">
           <div class="choices" role="group" aria-label="Quickstart audience">
@@ -123,33 +126,7 @@ const features = [
       </div>
     </section>
     <TurnDemo />
-    <section
-      class="pipeline"
-      data-switch
-      aria-label="Interactive delivery pipeline"
-    >
-      <div class="rail">
-        <h2>Delivery pipeline</h2>
-        <div class="options">
-          {stages.map(([name], i) => (
-            <button data-choice aria-pressed={i === 0}>
-              <small>0{i + 1}</small> {name}
-            </button>
-          ))}
-        </div>
-      </div>
-      <ResultSpacer label="Pipeline command" minHeight="110px">
-        {stages.map(([, cmd, note], i) => (
-          <div class="terminal" data-panel hidden={i !== 0}>
-            <div>
-              <pre tabindex="0"><code>{cmd}</code></pre>
-              <p>{note}</p>
-            </div>
-            <button data-copy>Copy</button>
-          </div>
-        ))}
-      </ResultSpacer>
-    </section>
+    <CliDemo />
     <section class="section">
       <div class="eyebrow">Capabilities</div>
       <div class="section-head">
