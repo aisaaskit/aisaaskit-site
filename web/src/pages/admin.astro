@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+<BaseLayout title="Local diagnostics" canonicalUrl="https://aisaaskit.app/admin" description="Local QA event counts" noindex={true}>
+  <h1>Local QA activity</h1>
+  <p>Counts include only internal test traffic. Simulated orders never represent real revenue.</p>
+  <p id="status">Checking local Worker…</p>
+  <table><thead><tr><th>Event</th><th>Count</th></tr></thead><tbody id="events"></tbody></table>
+  <a href="/">Back to tool</a>
+</BaseLayout>
+<script is:inline>
+fetch('/api/qa/counts').then(async r=>{
+ if(!r.ok)throw Error()
+ const rows=await r.json()
+ document.getElementById('status').textContent=rows.length?'Local D1':'No test events yet.'
+ for(const row of rows){
+  const tr=document.getElementById('events').insertRow()
+  tr.insertCell().textContent=row.name
+  tr.insertCell().textContent=row.count
+ }
+}).catch(()=>document.getElementById('status').textContent='Available only on a local Worker.')
+</script>

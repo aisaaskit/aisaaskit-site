@@ -1,0 +1,73 @@
+---
+export interface Props {
+  id?: string
+  tone?: 'info' | 'success' | 'warning' | 'danger'
+  title?: string
+  message?: string
+  visible?: boolean
+  class?: string
+}
+
+const {
+  id = 'app-toast',
+  tone = 'info',
+  title,
+  message,
+  visible = false,
+  class: className = '',
+} = Astro.props
+---
+
+<div
+  id={id}
+  role="status"
+  aria-live="polite"
+  aria-atomic="true"
+  class={`ui-toast ui-toast--${tone} ${className}`.trim()}
+  hidden={!visible || undefined}
+>
+  {title && <strong class="ui-toast__title">{title}</strong>}
+  {message && <p class="ui-toast__msg">{message}</p>}
+  <slot />
+</div>
+
+<style>
+  .ui-toast {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-md, 0.5rem);
+    border: 1px solid var(--border-strong, #cbd5e1);
+    background: var(--surface, #f9fafb);
+    color: var(--fg, #111827);
+    font-size: 0.9rem;
+    box-shadow: var(--shadow-sm, 0 1px 2px rgba(15, 23, 42, 0.06));
+  }
+  .ui-toast[hidden] {
+    display: none;
+  }
+  .ui-toast--info {
+    border-left: 4px solid var(--accent, #1d4ed8);
+    background: var(--accent-soft, #eff6ff);
+  }
+  .ui-toast--success {
+    border-left: 4px solid var(--success, #15803d);
+    background: var(--success-soft, #f0fdf4);
+  }
+  .ui-toast--warning {
+    border-left: 4px solid var(--warning, #b45309);
+    background: var(--warning-soft, #fffbeb);
+  }
+  .ui-toast--danger {
+    border-left: 4px solid var(--danger, #dc2626);
+    background: var(--danger-soft, #fef2f2);
+  }
+  .ui-toast__title {
+    font-size: 0.92rem;
+  }
+  .ui-toast__msg {
+    margin: 0;
+    color: var(--muted, #4b5563);
+  }
+</style>

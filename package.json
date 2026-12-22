@@ -1,0 +1,26 @@
+{
+  "name": "aisaaskit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "astro build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aisaaskit/core": "^0.2.22",
+    "@aisaaskit/kit": "^0.2.22",
+    "astro": "^5.5.0",
+    "hono": "^4.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.12.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1",
+    "wrangler": "^4.0.0",
+    "playwright": "1.63.0"
+  }
+}

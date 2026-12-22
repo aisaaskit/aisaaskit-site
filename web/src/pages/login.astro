@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+const appName = 'aisaaskit'
+const canonicalUrl = 'https://aisaaskit.app/login'
+---
+
+<BaseLayout
+  title={`Sign In — ${appName}`}
+  description={`Sign in to ${appName} with your Google account to manage your profile, billing, and Pro exports.`}
+  canonicalUrl={canonicalUrl}
+  noindex={true}
+>
+  <section class="login-grid">
+    <div class="login-brand-panel">
+      <span class="login-eyebrow">Account Access</span>
+      <h1>Sign in to {appName}</h1>
+      <p class="login-lead">
+        Authenticate securely with your Google account (OAuth 2.0 + PKCE). No passwords to remember or reset.
+      </p>
+      <ul class="login-benefits">
+        <li>Sync your display name and company details in Account Center</li>
+        <li>Access Pro CSV exports and order receipts across devices</li>
+        <li>Manage upgrades and plan status in one place</li>
+      </ul>
+      <p class="login-public-note">
+        Just running a quick check? <a href="/">Use the free public tool</a> with zero login required.
+      </p>
+    </div>
+
+    <div class="login-card">
+      <h2>Continue with Google</h2>
+      <p class="login-card-sub">
+        Use your Google or Gmail account to sign in or create your workspace automatically.
+      </p>
+
+      <div id="already-signed-in" class="login-banner login-banner-success" hidden>
+        <p>You are already signed in.</p>
+        <a id="continue-account-link" href="/account">Go to Account Center →</a>
+      </div>
+
+      <div id="oauth-setup-banner" class="login-banner login-banner-warn" hidden>
+        <strong>Google OAuth not configured yet</strong>
+        <p>
+          Configure <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code> in Worker secrets to enable Google sign-in on this environment.
+        </p>
+      </div>
+
+      <a id="google-signin-btn" class="google-btn" href="/api/auth/google?next=%2Faccount">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path
+            fill="#4285F4"
+            d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+          />
+          <path
+            fill="#34A853"
+            d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"
+          />
+          <path
+            fill="#FBBC05"
+            d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"
+          />
+          <path
+            fill="#EA4335"
+            d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
+          />
+        </svg>
+        <span>Continue with Google</span>
+      </a>
+
+      <p id="login-status" class="login-status" role="status" aria-live="polite"></p>
+
+      <p class="login-footnote">
+        Protected by PKCE S256 and HTTP-only session cookies. We request only <code>openid</code>, <code>email</code>, and <code>profile</code>.
+      </p>
+    </div>
+  </section>
+
+  <script type="module" src="/js/login-page.js"></script>
+</BaseLayout>
+
+<style>
+  .login-grid {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .login-eyebrow {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.75rem;
+  }
+  .login-lead {
+    color: var(--muted);
+    font-size: 1.02rem;
+    margin: 0 0 1.25rem;
+  }
+  .login-benefits {
+    margin: 0 0 1.5rem;
+    padding-left: 1.2rem;
+    color: var(--fg);
+  }
+  .login-benefits li {
+    margin-bottom: 0.5rem;
+  }
+  .login-public-note {
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .login-card {
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-card);
+  }
+  .login-card h2 {
+    margin-top: 0;
+  }
+  .login-card-sub {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin: 0 0 1.25rem;
+  }
+  .login-banner {
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.88rem;
+  }
+  .login-banner p {
+    margin: 0.25rem 0 0;
+  }
+  .login-banner-warn {
+    background: var(--warning-soft);
+    border: 1px solid #fcd34d;
+    color: var(--warning);
+  }
+  .login-banner-success {
+    background: var(--success-soft);
+    border: 1px solid #bbf7d0;
+    color: var(--success);
+  }
+  .google-btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.8rem 1.1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: #ffffff;
+    color: var(--fg);
+    font-weight: 600;
+    font-size: 0.96rem;
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .google-btn:hover {
+    background: var(--surface);
+    border-color: var(--accent);
+  }
+  .google-btn[aria-disabled='true'] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .login-status {
+    min-height: 1.25rem;
+    margin: 0.85rem 0 0;
+    font-size: 0.88rem;
+    color: var(--danger);
+  }
+  .login-footnote {
+    margin: 1.1rem 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  @media (max-width: 760px) {
+    .login-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .login-card {
+      padding: 1.35rem;
+    }
+  }
+</style>

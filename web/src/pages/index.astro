@@ -1,0 +1,64 @@
+---
+import Workspace from '../components/Workspace.astro'
+import config from '../../../aisaas.config'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import AnswerCard from '../components/AnswerCard.astro'
+import ComparisonTable from '../components/ComparisonTable.astro'
+import FaqAccordion from '../components/FaqAccordion.astro'
+import RelatedLinks from '../components/RelatedLinks.astro'
+import ToolWorkbench from '../components/ToolWorkbench.astro'
+import {
+  ANSWER_CARD,
+  COMPARISON_COLUMNS,
+  COMPARISON_ROWS,
+  FAQ_ITEMS,
+  LANDING_META,
+  RELATED_LINKS,
+} from '../data/landing.js'
+
+const appName = 'aisaaskit'
+const canonicalUrl = `https://aisaaskit.app${LANDING_META.canonicalPath}`
+---
+
+<BaseLayout
+  title={LANDING_META.title}
+  description={LANDING_META.description}
+  canonicalUrl={canonicalUrl}
+>
+  <article>
+    <header>
+      <nav><b>{appName}</b><a href="#faq">Scoring guide</a></nav>
+      <h1>Check your draft before publishing</h1>
+      <p>
+        Check a draft for heading structure, references and length. Get a score and practical edits before you publish.
+      </p>
+    </header>
+
+    <ToolWorkbench />
+    {(config.capabilities as readonly string[]).includes("auth") && <Workspace />}
+    <AnswerCard
+      heading={ANSWER_CARD.heading}
+      summary={ANSWER_CARD.summary}
+      highlights={ANSWER_CARD.highlights}
+    />
+
+    <ComparisonTable
+      heading="Free Public Tool vs Pro Plan"
+      caption="Compare free analysis with paid exports."
+      columns={COMPARISON_COLUMNS}
+      rows={COMPARISON_ROWS}
+    />
+
+    <FaqAccordion heading="Frequently Asked Questions" items={FAQ_ITEMS} />
+
+    <RelatedLinks heading="Explore More" links={RELATED_LINKS} />
+  </article>
+</BaseLayout>
+
+<style>
+  nav{display:flex;justify-content:space-between;align-items:center;padding-bottom:1.1rem;border-bottom:1px solid #dbe4f0}
+  nav b{color:#174ccd;font-size:1.45rem;letter-spacing:-.04em}
+  nav a{font-size:.9rem;text-decoration:none}
+  h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.047em;margin-top:2rem}
+  header p{color:#475569;font-size:1.05rem}
+</style>

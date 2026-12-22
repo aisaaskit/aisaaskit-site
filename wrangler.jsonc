@@ -1,0 +1,87 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aisaaskit",
+  "main": "server/index.ts",
+  "compatibility_date": "2026-01-15",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": true
+  },
+  // Local development bindings (isolated from sandbox and production)
+  "d1_databases": [
+    {
+      "binding": "DB", "migrations_dir": "database/migrations",
+      "database_name": "aisaaskit-local-db",
+      "database_id": "local-aisaaskit-d1"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "STORAGE",
+      "bucket_name": "aisaaskit-local-r2"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "local",
+    "ROBOTS_NOINDEX": "true",
+    "PADDLE_ENV": "sandbox"
+  },
+  "env": {
+    "sandbox": {
+      "name": "aisaaskit-sandbox",
+      "d1_databases": [
+        {
+          "binding": "DB", "migrations_dir": "database/migrations",
+          "database_name": "aisaaskit-sandbox-db",
+          "database_id": "sandbox-aisaaskit-d1"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "STORAGE",
+          "bucket_name": "aisaaskit-sandbox-r2"
+        }
+      ],
+      "services": [
+        {
+          "binding": "DASHBOARD",
+          "service": "aisaas-dashboard"
+        }
+      ],
+      "vars": {
+        "ENVIRONMENT": "sandbox",
+        "ROBOTS_NOINDEX": "true",
+        "PADDLE_ENV": "sandbox"
+      }
+    },
+    "production": {
+      "name": "aisaaskit-production",
+      "d1_databases": [
+        {
+          "binding": "DB", "migrations_dir": "database/migrations",
+          "database_name": "aisaaskit-prod-db",
+          "database_id": "prod-aisaaskit-d1"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "STORAGE",
+          "bucket_name": "aisaaskit-prod-r2"
+        }
+      ],
+      "services": [
+        {
+          "binding": "DASHBOARD",
+          "service": "aisaas-dashboard"
+        }
+      ],
+      "vars": {
+        "ENVIRONMENT": "production",
+        "ROBOTS_NOINDEX": "false",
+        "PADDLE_ENV": "live"
+      }
+    }
+  }
+}

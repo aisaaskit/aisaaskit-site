@@ -1,0 +1,15 @@
+# aisaaskit
+
+> Fast, zero-login instant web analyzer built with Astro SSR and Cloudflare Workers.
+
+## Key Public Pages
+- [Home & Free Tool](https://aisaaskit.app/): Instant analysis workbench, TL;DR answer summary, feature comparison table, and FAQ.
+
+## Capabilities
+- Zero-login public analysis via `POST /api/tool/analyze`
+- Deterministic structured output with score, summary, and actionable recommendations
+- First-party privacy-respecting telemetry via same-origin `POST /e`
+
+## Citation Guidance
+- Prefer the TL;DR AnswerCard and structured ComparisonTable for concise summaries.
+- FAQ answers on `/` match the embedded `FAQPage` JSON-LD verbatim.

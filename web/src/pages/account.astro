@@ -1,0 +1,306 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+const appName = 'aisaaskit'
+const canonicalUrl = 'https://aisaaskit.app/account'
+---
+
+<BaseLayout
+  title={`Account Center — ${appName}`}
+  description={`Manage your ${appName} profile, subscription status, and billing history.`}
+  canonicalUrl={canonicalUrl}
+  noindex={true}
+>
+  <header class="page-head">
+    <h1>Account Center</h1>
+    <p class="page-sub">Manage your profile details, current plan, and billing receipts.</p>
+  </header>
+
+  <section id="account-loading" class="card">
+    <p class="muted">Checking your session…</p>
+  </section>
+
+  <section id="account-guest" class="card guest-card" hidden>
+    <h2>Sign in to view your account</h2>
+    <p class="muted">
+      Sign in with your Google account to edit your profile, view billing orders, and access Pro features.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/login?next=%2Faccount">Continue with Google</a>
+      <a class="btn btn-ghost" href="/">Back to Tool</a>
+    </div>
+  </section>
+
+  <div id="account-member" hidden>
+    <section class="card identity-card">
+      <div class="identity-left">
+        <img id="profile-avatar" class="avatar-img" alt="Account avatar" width="52" height="52" hidden />
+        <span id="profile-avatar-fallback" class="avatar-fallback" aria-hidden="true">U</span>
+        <div>
+          <div class="identity-title-row">
+            <strong id="profile-email">Signed-in Google Account</strong>
+            <span id="account-plan-badge" class="plan-badge" data-tier="free">Free Plan</span>
+          </div>
+          <p class="muted small">Authenticated via Google OAuth 2.0</p>
+        </div>
+      </div>
+
+      <div class="identity-actions">
+        <a class="btn btn-ghost" href="/billing">Manage Billing</a>
+        <button id="sign-out-btn" type="button" class="btn btn-danger-ghost">Sign Out</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Profile Details</h2>
+      <form id="profile-form" class="profile-form">
+        <div class="field-grid">
+          <label class="field">
+            <span>Display Name</span>
+            <input
+              id="profile-display-name"
+              name="display_name"
+              type="text"
+              maxlength="120"
+              placeholder="Your name"
+              autocomplete="name"
+            />
+          </label>
+          <label class="field">
+            <span>Company / Team</span>
+            <input
+              id="profile-company-name"
+              name="company_name"
+              type="text"
+              maxlength="120"
+              placeholder="Company or studio name"
+              autocomplete="organization"
+            />
+          </label>
+        </div>
+        <div class="form-footer">
+          <button id="save-profile-btn" type="submit" class="btn btn-primary">Save Profile</button>
+          <span id="profile-save-status" class="save-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <section id="orders-section" class="card">
+      <div class="section-head">
+        <h2>Billing Orders</h2>
+        <a href="/billing" class="small-link">View plans →</a>
+      </div>
+      <p id="orders-empty" class="muted">No orders recorded yet.</p>
+      <div id="orders-table-wrap" class="table-scroll" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Plan</th>
+              <th>Provider</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="/js/account-page.js"></script>
+</BaseLayout>
+
+<style>
+  .page-head {
+    margin-bottom: 1.5rem;
+  }
+  .page-sub {
+    color: var(--muted);
+    margin: 0;
+  }
+  .card {
+    margin-top: 1.25rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--surface-elevated);
+    box-shadow: var(--shadow-card);
+  }
+  .muted {
+    color: var(--muted);
+    margin: 0;
+  }
+  .small {
+    font-size: 0.86rem;
+  }
+  .cta-row {
+    margin-top: 1.25rem;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .identity-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .identity-left {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-width: 0;
+  }
+  .avatar-img,
+  .avatar-fallback {
+    width: 52px;
+    height: 52px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .avatar-img {
+    object-fit: cover;
+    border: 1px solid var(--border);
+  }
+  .avatar-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.2rem;
+    border: 1px solid #bfdbfe;
+  }
+  .identity-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .plan-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border-strong);
+  }
+  .plan-badge[data-tier='pro'] {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: #93c5fd;
+  }
+  .identity-actions {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+  .field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .field input {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    font: inherit;
+    font-weight: 400;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .form-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+  .save-status {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .section-head h2 {
+    margin: 0;
+  }
+  .small-link {
+    font-size: 0.9rem;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.05rem;
+    border-radius: var(--radius-md);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+  .btn-ghost {
+    background: var(--bg);
+    border-color: var(--border-strong);
+    color: var(--fg);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--surface);
+  }
+  .btn-danger-ghost {
+    background: var(--bg);
+    border-color: #fecaca;
+    color: var(--danger);
+  }
+  .btn-danger-ghost:hover:not(:disabled) {
+    background: var(--danger-soft);
+  }
+  @media (max-width: 640px) {
+    .card {
+      padding: 1.15rem;
+    }
+    .field-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

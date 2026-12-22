@@ -1,0 +1,26 @@
+project_id: aisaaskit
+name: aisaaskit
+template: tool-first
+capabilities: [analytics, seo]
+primary_goal: "Deliver an instant, login-free first-paint tool experience with clear SEO/GEO citations and first-party funnel tracking."
+autonomy:
+  level: A2
+  pull_interval_seconds: 120
+  daily_budget_usd: 15
+  auto_release_allowlist:
+    enabled: false
+    paths: []
+    require_independent_verify: true
+    allow_schema_migrations: false
+funnels:
+  - id: core_tool
+    name: "Core Tool Activation Funnel"
+    events: [page_engaged, tool_started, tool_generated, signed_in, upgrade_intent, demo_paid, csv_exported]
+guardrails:
+  - zero_login_wall_public_entry
+  - faq_jsonld_exact_parity
+  - zero_cross_env_resource_mixing
+  - qa_traffic_isolation
+rollback:
+  strategy: code_only
+  require_health_check: true

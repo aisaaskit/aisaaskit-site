@@ -1,0 +1,15 @@
+id: core-tool-journey
+title: "Public user runs free instant analysis without logging in"
+graph_node_ids: [page:/, action:analyzeTool, tracking_event:tool_started, tracking_event:tool_generated]
+steps:
+  - action: visit
+    path: /
+    expect:
+      status: 200
+      h1_count: 1
+      ssr_words_min: 60
+  - action: submit
+    endpoint: /api/tool/analyze
+    expect:
+      status: 200
+      events_emitted: [tool_started, tool_generated]

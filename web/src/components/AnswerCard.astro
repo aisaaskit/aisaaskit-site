@@ -1,0 +1,35 @@
+---
+export interface Props {
+  heading: string
+  summary: string
+  highlights?: readonly string[]
+}
+
+const { heading, summary, highlights = [] } = Astro.props
+---
+
+<section aria-labelledby="answer-card-heading" class="answer-card" data-geo-block="answer-card">
+  <h2 id="answer-card-heading">{heading}</h2>
+  <p>{summary}</p>
+  {highlights.length > 0 && (
+    <ul>
+      {highlights.map((point) => (
+        <li>{point}</li>
+      ))}
+    </ul>
+  )}
+</section>
+
+<style>
+  .answer-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #1d4ed8;
+    border-radius: 0.5rem;
+    padding: 1.25rem 1.5rem;
+  }
+  .answer-card ul {
+    margin: 0.75rem 0 0;
+    padding-left: 1.25rem;
+  }
+</style>

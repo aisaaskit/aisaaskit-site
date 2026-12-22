@@ -1,0 +1,28 @@
+---
+import { buildFaqPageJsonLd } from '@aisaaskit/kit/seo'
+import type { FaqItem } from '../data/landing.js'
+
+export interface Props {
+  id?: string
+  heading?: string
+  items: readonly FaqItem[]
+}
+
+const { id = 'faq', heading = 'Frequently Asked Questions', items } = Astro.props
+
+// Single source of truth: FAQPage JSON-LD is generated from the EXACT SAME `items` array
+const faqJsonLd = buildFaqPageJsonLd(items)
+---
+
+<section id={id} aria-labelledby={`${id}-heading`} data-geo-block="faq-accordion">
+  <h2 id={`${id}-heading`}>{heading}</h2>
+  <div class="faq-list">
+    {items.map((item) => (
+      <details>
+        <summary>{item.question}</summary>
+        <p>{item.answer}</p>
+      </details>
+    ))}
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+</section>
