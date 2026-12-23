@@ -16,7 +16,14 @@ const reasons = [
 ]
 ---
 
-<Docs description="Discover commands from the installed CLI, inspect their effects and handle JSON results in a shell or coding agent.">
+<Docs
+  description="Discover commands from the installed CLI, inspect their effects and handle JSON results in a shell or coding agent."
+  illustration={{
+    src: '/img/ecosystem-packages.webp',
+    alt: 'Isometric illustration of the unified aisaaskit CLI block connected to core contracts and modular runtime blocks',
+    caption: 'Progressive schema discovery across the 12+3 CLI service taxonomy with strict exit codes 0..9.',
+  }}
+>
   <h2>Discover a command</h2>
   <p>
     Start at the service list. Narrow the query to a domain and then a command.
@@ -39,9 +46,10 @@ const reasons = [
       'aisaaskit discover brief "invoice extractor" --json\naisaaskit discover pain "pdf invoice api" --json\naisaaskit discover spy https://example.com --json\naisaaskit discover domain invoicepilot.app --json'
     }
   />
-  <h2 id="release">What changed in v0.3.0</h2>
+  <h2 id="release">What changed in v0.3.7 (v0.3 line)</h2>
   <p>
-    <code>v0.3.0</code> introduces the unified 12+3 CLI service taxonomy
+    The <code>v0.3</code> release line (latest <code>v0.3.7</code>) introduces
+    the unified 12+3 CLI service taxonomy
     (<code>project</code>, <code>console</code>, <code>workspace</code>,{' '}
     <code>ai</code>, <code>ops</code> and <code>growth promote</code>),
     standardizes <code>--project &lt;id&gt;</code> across every command, moves

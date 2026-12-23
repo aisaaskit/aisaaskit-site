@@ -4,7 +4,14 @@ import Code from '../../components/Code.astro'
 import { evaluate, deploy, qa } from '../../../../public/js/builder.js'
 ---
 
-<Docs description="Check an agent against a repeatable suite, inspect the judge and verify the deployed application in a real browser.">
+<Docs
+  description="Check an agent against a repeatable suite, inspect the judge and verify the deployed application in a real browser."
+  illustration={{
+    src: '/img/evals-canary.webp',
+    alt: 'Isometric illustration of an optical judge scanner inspecting data cubes and deflecting a fractured canary cube',
+    caption: 'Canary-gated LLM judges and headless Chromium walkthroughs verify releases before promotion.',
+  }}
+>
   <h2>Run a local suite</h2>
   <p>
     After <code>project add agent</code>, inspect <code>tests/agent.eval.ts</code>.

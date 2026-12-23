@@ -106,7 +106,7 @@ describe('CLI builder', () => {
 })
 describe('published contracts', () => {
   it('uses the public package set and exit codes', () => {
-    expect(version).toBe('0.3.0')
+    expect(version).toBe('0.3.7')
     for (const name of ['core', 'kit']) {
       const installed = JSON.parse(
         readFileSync(
@@ -149,7 +149,7 @@ describe('published contracts', () => {
     expect(skillDoc).not.toContain('AgentChat.astro')
     expect(skillDoc).not.toMatch(/```sh[\s\S]*?&&[\s\S]*?```/)
     const llmsDoc = readFileSync('public/llms.txt', 'utf8')
-    expect(llmsDoc).toContain('v0.3.0')
+    expect(llmsDoc).toContain('v0.3.7')
     expect(llmsDoc).toContain('React 19')
     expect(llmsDoc).not.toContain('Astro UI blocks')
     expect(llmsDoc).not.toContain('AgentChat.astro')
@@ -175,15 +175,48 @@ describe('published contracts', () => {
             }),
         },
       }
-      const page = await app.request('/', {}, env)
+      const page = await app.request('https://aisaaskit.app/', {}, env)
       expect(page.headers.get('X-Robots-Tag')).toBe(
         ENVIRONMENT === 'production' ? null : 'noindex, nofollow',
+      )
+      expect(page.headers.get('Strict-Transport-Security')).toBe(
+        ENVIRONMENT === 'production'
+          ? 'max-age=31536000; includeSubDomains; preload'
+          : null,
       )
       expect(page.headers.get('Cache-Control')).toContain('no-transform')
       expect(page.headers.get('Content-Security-Policy')).toContain(
         "script-src 'self';",
       )
-      const robots = await app.request('/robots.txt', {}, env)
+      if (ENVIRONMENT === 'production') {
+        const httpRes = await app.request('http://aisaaskit.app/docs', {}, env)
+        expect(httpRes.status).toBe(301)
+        expect(httpRes.headers.get('Location')).toBe(
+          'https://aisaaskit.app/docs',
+        )
+      }
+      const notFoundEnv = {
+        ENVIRONMENT,
+        ASSETS: {
+          fetch: async (req: Request) => {
+            if (new URL(req.url).pathname === '/404.html') {
+              return new Response('<h1>Route unplugged</h1>', {
+                status: 200,
+                headers: { 'Content-Type': 'text/html' },
+              })
+            }
+            return new Response('', { status: 404 })
+          },
+        },
+      }
+      const nf = await app.request(
+        'https://aisaaskit.app/missing-page',
+        {},
+        notFoundEnv,
+      )
+      expect(nf.status).toBe(404)
+      expect(await nf.text()).toContain('Route unplugged')
+      const robots = await app.request('https://aisaaskit.app/robots.txt', {}, env)
       expect(await robots.text()).toBe(
         ENVIRONMENT === 'production'
           ? 'public'

@@ -7,8 +7,9 @@ interface Props {
   canonicalUrl?: string
   title: string
   description: string
+  noindex?: boolean
 }
-const { title, description } = Astro.props
+const { title, description, noindex = false } = Astro.props
 const root = 'https://aisaaskit.app'
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
 const canonicalUrl = Astro.props.canonicalUrl ?? root + path
@@ -27,7 +28,12 @@ const org = {
 }
 const article = path.startsWith('/docs')
 const head = renderPageHeadHtml(
-  buildPageHeadMeta({ title, description, canonicalUrl, env: 'production' }),
+  buildPageHeadMeta({
+    title,
+    description,
+    canonicalUrl,
+    env: noindex ? 'sandbox' : 'production',
+  }),
   {
     ogImage: root + '/og.png',
     ogType: article ? 'article' : 'website',

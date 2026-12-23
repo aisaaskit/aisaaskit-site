@@ -12,7 +12,7 @@ export interface RelatedLinkItem {
   title: string
   description: string
 }
-export const version = '0.3.0'
+export const version = '0.3.7'
 export const packages = [
   [
     'aisaaskit',

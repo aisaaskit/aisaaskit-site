@@ -112,7 +112,7 @@ const features = [
 <Base
   canonicalUrl="https://aisaaskit.app/"
   title="AISaaS Kit — Build AI SaaS at the edge"
-  description="Coding-agent-first TypeScript SDK, CLI and Control Plane to discover, build, evaluate, deploy, distribute and evolve AI SaaS apps. Cloudflare Workers adapter built in; portable Web-Standard runtime."
+  description="Coding-agent-first TypeScript SDK, CLI and Control Plane to discover, build, evaluate, deploy and evolve AI SaaS apps on a portable Web-Standard stack."
 >
   <div class="wrap">
     <section class="hero">
@@ -247,6 +247,92 @@ const features = [
         <h2>From discovery to self-evolution</h2>
         <a href="/docs/growth">Growth &amp; L4 loops →</a>
       </div>
+      <div class="visual-grid">
+        <a class="visual-card" href="/docs/agent">
+          <div class="art-frame">
+            <ResponsivePicture
+              src="/img/agent-sandbox.webp"
+              webpSrc="/img/agent-sandbox.webp"
+              width={1280}
+              height={720}
+              alt="Isometric illustration of an AI processor routed through a mechanical approval shield gate into an air-gapped Linux sandbox container"
+            />
+          </div>
+          <div class="visual-card-body">
+            <div class="kicker">
+              Protocol v2 · Sandbox <span>↗</span>
+            </div>
+            <h3>Approval-gated agent &amp; bwrap isolation</h3>
+            <p>
+              Pause sensitive tool calls for human review and execute untrusted
+              shell tasks inside an isolated Linux bubblewrap container.
+            </p>
+          </div>
+        </a>
+        <a class="visual-card" href="/docs/kit">
+          <div class="art-frame">
+            <ResponsivePicture
+              src="/img/portable-runtime.webp"
+              webpSrc="/img/portable-runtime.webp"
+              width={1280}
+              height={720}
+              alt="Isometric illustration of a Web-Standard motherboard with hot-swappable SQL, storage, AI router and identity cartridges"
+            />
+          </div>
+          <div class="visual-card-body">
+            <div class="kicker">
+              @aisaaskit/kit · Portable <span>↗</span>
+            </div>
+            <h3>Swappable SQL, storage &amp; AI routing</h3>
+            <p>
+              Plug Cloudflare D1, Node SQLite, PostgreSQL, MySQL, R2/S3 and
+              multi-gateway AI routing into one Web-Standard contract.
+            </p>
+          </div>
+        </a>
+        <a class="visual-card" href="/docs/evals">
+          <div class="art-frame">
+            <ResponsivePicture
+              src="/img/evals-canary.webp"
+              webpSrc="/img/evals-canary.webp"
+              width={1280}
+              height={720}
+              alt="Isometric illustration of an optical judge scanner inspecting data cubes and deflecting a fractured canary cube"
+            />
+          </div>
+          <div class="visual-card-body">
+            <div class="kicker">
+              Canary Evals · QA <span>↗</span>
+            </div>
+            <h3>Self-verifying judges &amp; browser QA</h3>
+            <p>
+              Ensure LLM judges reject deliberate canary defects and verify
+              desktop plus mobile journeys in headless Chromium before release.
+            </p>
+          </div>
+        </a>
+        <a class="visual-card" href="/docs/workflows">
+          <div class="art-frame">
+            <ResponsivePicture
+              src="/img/agent-workflows.webp"
+              webpSrc="/img/agent-workflows.webp"
+              width={1280}
+              height={720}
+              alt="Isometric illustration of modular skill cards slotting into a central CLI console connected to a scanned release capsule"
+            />
+          </div>
+          <div class="visual-card-body">
+            <div class="kicker">
+              9 Official Skills · MCP <span>↗</span>
+            </div>
+            <h3>Coding-agent playbooks &amp; guardrails</h3>
+            <p>
+              Equip Claude Code, Codex, Cursor or Antigravity with L1–L4
+              workflows, progressive schema discovery and explicit release gates.
+            </p>
+          </div>
+        </a>
+      </div>
       <div class="matrix">
         {features.map(([num, name, copy, url, pkg]) => (
           <a href={url}>
@@ -285,6 +371,19 @@ const features = [
         heading="End-to-end closed loop & portable runtime"
         summary="Every release feeds telemetry, screenshots and eval scorecards back into Control Plane LoopLogs. Cloudflare Workers is the built-in deploy adapter today; the Web-Standard runtime and adapters are portable so future targets like Vercel plug into the same contract."
       />
+      <div class="art-frame home-visual">
+        <ResponsivePicture
+          src="/img/closed-loop.webp"
+          webpSrc="/img/closed-loop.webp"
+          width={1280}
+          height={720}
+          alt="Isometric illustration of a seven-node closed-loop hardware bus orbiting a central cobalt-blue control processor"
+        />
+        <p class="art-caption">
+          7-stage closed loop · Discover → Build → Deploy &amp; QA → Self-Repair
+          → Growth → Distribute → L4 Evolve
+        </p>
+      </div>
       <div class="topology">
         <div class="loop-grid" role="list" aria-label="Seven-stage closed loop">
           {loopStages.map(([num, label, detail, href]) => (
@@ -324,6 +423,19 @@ const features = [
 
     <div class="section">
       <div class="eyebrow">Ecosystem</div>
+      <div class="art-frame home-visual">
+        <ResponsivePicture
+          src="/img/ecosystem-packages.webp"
+          webpSrc="/img/ecosystem-packages.webp"
+          width={1280}
+          height={720}
+          alt="Isometric illustration of seven modular AISaaS Kit packages connected on a precision circuit grid"
+        />
+        <p class="art-caption">
+          Modular npm ecosystem · CLI, scaffolder, portable Kit runtime, core
+          contracts, sandbox runner and extractors
+        </p>
+      </div>
       <ComparisonTable
         heading="Packages"
         caption="Published npm modules"

@@ -1,4 +1,4 @@
-# AISaaS Kit (v0.3.0)
+# AISaaS Kit (v0.3.7)
 
 > Coding-agent-first TypeScript SDK (`@aisaaskit/kit`), 12+3 delivery CLI (`aisaaskit`) and multi-tenant Control Plane (`console.aisaaskit.app`) for AI SaaS. Generated apps use React 19 + TypeScript + Vite + Tailwind CSS v4 + shadcn-style UI primitives + Hono with Worker edge SEO/GEO meta & JSON-LD injection. Cloudflare Workers is the built-in deployment adapter today; the Web-Standard runtime and SQL/storage/KV adapters are portable for Node and future deploy targets such as Vercel.
 
@@ -12,13 +12,13 @@
 - Coding agent entry file: https://aisaaskit.app/SKILL.md
 
 ## Documentation
-- [Coding agent instructions](https://aisaaskit.app/SKILL.md): Progressive schema discovery, v0.3.0 12+3 CLI taxonomy, full closed-loop workflow and strict human approval boundaries.
+- [Coding agent instructions](https://aisaaskit.app/SKILL.md): Progressive schema discovery, v0.3.7 12+3 CLI taxonomy, full closed-loop workflow and strict human approval boundaries.
 - [Quickstart](https://aisaaskit.app/docs): Coding-agent-first setup, OAuth login and local React 19 + Vite + Hono CLI scaffold.
 - [Agent workflows](https://aisaaskit.app/docs/workflows): Seven ready-to-copy prompt recipes, human-vs-agent guardrails and all 9 official skills.
-- [CLI reference](https://aisaaskit.app/docs/cli): Pre-build discovery, v0.3.0 12+3 service taxonomy (`project`, `console`, `workspace`, `ai`, `ops`, `growth`), `--project` flag, MCP, JSON results and exit codes 0..9.
+- [CLI reference](https://aisaaskit.app/docs/cli): Pre-build discovery, v0.3.7 12+3 service taxonomy (`project`, `console`, `workspace`, `ai`, `ops`, `growth`), `--project` flag, MCP, JSON results and exit codes 0..9.
 - [Runtime](https://aisaaskit.app/docs/kit): Portable SQL/KV/R2/S3 adapters, AI routing, first-party `/e` tracking with QA isolation, Managed Modules, React 19 + Tailwind CSS v4 + shadcn UI primitives, zero-flash `<AuthProvider>`, edge SEO/GEO injection and extractors.
 - [Agents](https://aisaaskit.app/docs/agent): Protocol v2 streaming, approvals, native React `<AgentChat />` (`AgentChat.tsx`), `HttpOnly` `aisaas_agent_sid` cookie, WorkspaceFS, auto-compaction and bubblewrap isolation.
 - [Evaluation & Control Plane](https://aisaaskit.app/docs/evals): Canary evals (`ai eval`), multi-tenant Workspaces, 20-permission RBAC, dynamic gateway routing (`/ai`), walkthroughs and LoopLogs.
 - [Growth, distribution & L4 evolution](https://aisaaskit.app/docs/growth): Multi-site audit, 8D diagnosis, 4-layer economics, observation-window experiments, `growth promote` & IndexNow attribution, `ops` triage and L1–L4 self-evolution.
 - [Packages](https://aisaaskit.app/packages): Published npm modules (`aisaaskit`, `create-aisaaskit`, `@aisaaskit/*`) and all 9 agent skills.
-- [Playground](https://aisaaskit.app/playground): Generate v0.3.0 CLI commands and React/TypeScript edits locally in the browser.
+- [Playground](https://aisaaskit.app/playground): Generate v0.3.7 CLI commands and React/TypeScript edits locally in the browser.

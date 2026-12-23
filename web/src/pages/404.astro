@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/BaseLayout.astro'
+import ResponsivePicture from '../components/ResponsivePicture.astro'
+---
+
+<Base
+  title="Page not found — AISaaS Kit"
+  description="The requested route does not exist on aisaaskit.app. Return to the homepage, documentation or CLI playground."
+  noindex
+>
+  <section class="wrap inner not-found">
+    <div class="eyebrow">Error / 404</div>
+    <h1>Route unplugged</h1>
+    <p class="intro">
+      The page you requested is not connected on aisaaskit.app. Jump back to
+      the homepage, browse the documentation or open the CLI command builder.
+    </p>
+    <div class="art-frame not-found-visual">
+      <ResponsivePicture
+        src="/img/not-found.webp"
+        webpSrc="/img/not-found.webp"
+        width={960}
+        height={720}
+        priority
+        alt="Isometric illustration of two microchip modules with an unplugged ribbon connector between them"
+      />
+    </div>
+    <div class="actions">
+      <a class="button blue" href="/">
+        Back to home <span>→</span>
+      </a>
+      <a class="button" href="/docs">
+        Read Quickstart
+      </a>
+      <a class="button" href="/playground">
+        Open Playground
+      </a>
+    </div>
+  </section>
+</Base>

@@ -8,6 +8,11 @@ import { sandbox } from '../../data/examples'
 <Docs
   heading="Agents & sandbox"
   description="Add a stateful agent to a tool-first app. Stream model and tool events, pause sensitive actions for review and return generated files to their owner."
+  illustration={{
+    src: '/img/agent-sandbox.webp',
+    alt: 'Isometric illustration of an AI processor linked through a shield approval checkpoint into an air-gapped Linux sandbox cube',
+    caption: 'Protocol v2 streaming: model execution pauses at the approval gate before touching isolated bwrap sandboxes.',
+  }}
 >
   <Code code="aisaaskit project add agent --json" />
   <p>
@@ -77,7 +82,7 @@ import { sandbox } from '../../data/examples'
   <p>
     Use the same actor identity (or the server-issued <code>HttpOnly</code>{' '}
     <code>aisaas_agent_sid</code> cookie) and the default{' '}
-    <code>/api/agent</code> prefix for each request. The v0.3.0 native React{' '}
+    <code>/api/agent</code> prefix for each request. The v0.3.7 native React{' '}
     <code>&lt;AgentChat /&gt;</code> client can reconnect after an interrupted
     stream, switch sessions and retry a turn.
   </p>

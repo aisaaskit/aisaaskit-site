@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/BaseLayout.astro'
 import ComparisonTable from '../components/ComparisonTable.astro'
+import ResponsivePicture from '../components/ResponsivePicture.astro'
 import Code from '../components/Code.astro'
 import { packages, skills } from '../data/landing'
 const agents = [
@@ -24,6 +25,19 @@ const agents = [
       adapter built in; swappable SQL/S3/Redis adapters for Node and future
       targets) and install the optional sandbox runner on its own Linux host.
     </p>
+    <div class="art-frame home-visual">
+      <ResponsivePicture
+        src="/img/ecosystem-packages.webp"
+        webpSrc="/img/ecosystem-packages.webp"
+        width={1280}
+        height={720}
+        alt="Isometric illustration of seven modular AISaaS Kit npm packages wired together on a precision circuit grid"
+      />
+      <p class="art-caption">
+        Seven published npm modules &amp; nine official L1–L4 coding-agent
+        skills
+      </p>
+    </div>
     <ComparisonTable
       heading="npm packages"
       caption="Versions documented here"

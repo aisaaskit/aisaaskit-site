@@ -3,7 +3,14 @@ import Docs from '../../layouts/Docs.astro'
 import Code from '../../components/Code.astro'
 ---
 
-<Docs description="Portable Web-Standard TypeScript modules with swappable SQL, storage, AI routing, first-party tracking, Managed Modules, React 19 + Tailwind v4 + shadcn primitives and Worker edge SEO/GEO injection.">
+<Docs
+  description="Portable Web-Standard TypeScript runtime with swappable SQL, R2/S3 storage, AI routing, first-party tracking, React 19 UI primitives and edge SEO/GEO."
+  illustration={{
+    src: '/img/portable-runtime.webp',
+    alt: 'Isometric illustration of a Web-Standard motherboard with swappable SQL, object storage, AI router and security modules',
+    caption: 'Hot-swappable SQL, storage, AI router and identity adapters behind one portable Web-Standard runtime.',
+  }}
+>
   <Code code="npm i @aisaaskit/kit @aisaaskit/core" />
   <p>
     <code>@aisaaskit/kit</code> is built on portable Web-Standard{' '}
@@ -132,7 +139,8 @@ aisaaskit project verify --json`}
 
   <h2 id="blocks">Built-in React 19 UI &amp; Worker edge SEO/GEO</h2>
   <p>
-    In v0.3.0, all generated templates (<code>tool-first</code>,{' '}
+    In v0.3.7 (the v0.3 release line), all generated templates (
+    <code>tool-first</code>,{' '}
     <code>tool-first --minimal</code> and <code>game-portal</code>) use a
     unified <strong>React 19 + TypeScript + Vite + Tailwind CSS v4 + shadcn-style UI primitives + Hono</strong>{' '}
     stack with zero vanilla DOM shims:
