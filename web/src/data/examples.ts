@@ -105,7 +105,7 @@ aisaaskit qa seo --json`
 export const quick = install + '\n' + init + '\ncd my-app\npnpm install\npnpm dev'
 export const mount = baseline + '\naisaaskit project add agent --json\n' + verify
 export const sandbox = `aisaaskit project add agent --with-sandbox --json
-# On the Linux runner host, with bubblewrap installed
+# Local dev / CI / single-tenant runner (Linux with bubblewrap):
 npm i -g @aisaaskit/sandbox-runner
 SANDBOX_ISOLATION=bwrap SANDBOX_DISABLE_NETWORK=true aisaas-sandbox-runner`
 

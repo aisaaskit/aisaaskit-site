@@ -158,20 +158,43 @@ import { sandbox } from '../../data/examples'
   </p>
   <h2 id="runner">Isolated shell execution</h2>
   <p>
-    On a fresh app, run the first command instead of the default install. Run
-    the remaining commands on a Linux host with bubblewrap installed. Set a
-    private <code>SANDBOX_API_KEY</code> on both ends and expose the loopback
-    listener only through a protected service.
-  </p>
-  <Code code={sandbox} />
-  <p>
-    Set the Worker’s <code>SANDBOX_URL</code> to that service. Check{' '}
-    <code>GET /healthz</code> for bwrap isolation before allowing untrusted
-    work. Process mode does not enforce network isolation. The generated sandbox
-    tools require execution approval.
+    For public multi-tenant production, back <code>@aisaaskit/kit/sandbox</code>{' '}
+    with hardware microVM isolation: Cloudflare Containers via{' '}
+    <code>createCloudflareNativeSandboxAdapter</code> (<code>@cloudflare/sandbox</code>)
+    or managed Firecracker microVMs via <code>createE2BSandboxAdapter</code>{' '}
+    (<code>e2b</code>).
   </p>
   <Code
-    label="runner.ts"
+    label="production-sandbox.ts"
+    code={`import {
+  createCloudflareNativeSandboxAdapter,
+  createE2BSandboxAdapter,
+  createSandboxTools,
+} from '@aisaaskit/kit/sandbox'
+
+// Option 1 (recommended on Cloudflare): native @cloudflare/sandbox DO container
+export function cfSandboxTools(sandboxId: string, container: any, files: any) {
+  const adapter = createCloudflareNativeSandboxAdapter({ sandboxId, container, files })
+  return createSandboxTools(adapter, { requireExecApproval: true })
+}
+
+// Option 2 (managed Firecracker microVMs): E2B lazy adapter
+export function e2bSandboxTools(sandboxId: string, create: () => Promise<any>, apiKey: string) {
+  const adapter = createE2BSandboxAdapter({ sandboxId, sandbox: create, knownSecrets: [apiKey] })
+  return createSandboxTools(adapter, { requireExecApproval: true })
+}`}
+  />
+  <p>
+    For local development, CI, or single-tenant self-hosting, run{' '}
+    <code>@aisaaskit/sandbox-runner</code> on a Linux host with bubblewrap
+    installed and set <code>SANDBOX_URL</code> + <code>SANDBOX_API_KEY</code>.
+    Because <code>sandbox-runner</code> shares the host kernel, do not expose it
+    directly to untrusted public multi-tenant traffic without an outer microVM,
+    gVisor, or Kata boundary.
+  </p>
+  <Code code={sandbox} />
+  <Code
+    label="local-runner.ts"
     code={`import { createHttpSandboxAdapter, createSandboxTools }
   from '@aisaaskit/kit/sandbox'
 
