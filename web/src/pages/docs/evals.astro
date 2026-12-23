@@ -1,6 +1,7 @@
 ---
 import Docs from '../../layouts/Docs.astro'
 import Code from '../../components/Code.astro'
+import ResponsivePicture from '../../components/ResponsivePicture.astro'
 import { evaluate, deploy, qa } from '../../../../public/js/builder.js'
 ---
 
@@ -61,6 +62,19 @@ import { evaluate, deploy, qa } from '../../../../public/js/builder.js'
     shown in <a href="/docs">Quickstart</a>.
   </p>
   <h2>Plan, push and inspect</h2>
+  <div class="art-frame doc-visual">
+    <ResponsivePicture
+      src="/img/loop-l1-repair.webp"
+      webpSrc="/img/loop-l1-repair.webp"
+      width={1280}
+      height={720}
+      alt="Isometric illustration of an automated QA probe routing a faulty module into a sandbox repair hood and double-gate verification arch"
+    />
+    <p class="art-caption">
+      L1 QA &amp; self-repair loop · Walkthrough signal → isolated fix →
+      sandbox verification → release evidence.
+    </p>
+  </div>
   <p>
     Run one command at a time. Stop on any failed gate. At the read prompt,
     paste the reviewed plan ID. A new build needs a new plan.

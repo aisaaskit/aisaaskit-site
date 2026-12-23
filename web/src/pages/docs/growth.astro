@@ -2,6 +2,7 @@
 import Docs from '../../layouts/Docs.astro'
 import Code from '../../components/Code.astro'
 import ComparisonTable from '../../components/ComparisonTable.astro'
+import ResponsivePicture from '../../components/ResponsivePicture.astro'
 
 const loops = [
   {
@@ -65,6 +66,19 @@ aisaaskit growth economics --project my-app --days 7 --env production --json`}
   </p>
 
   <h2>2. Single-variable change log &amp; observation-window experiments</h2>
+  <div class="art-frame doc-visual">
+    <ResponsivePicture
+      src="/img/loop-l3-growth.webp"
+      webpSrc="/img/loop-l3-growth.webp"
+      width={1280}
+      height={720}
+      alt="Isometric illustration of a telemetry funnel feeding a dual-chamber observation-window comparator above a four-tier unit economics block"
+    />
+    <p class="art-caption">
+      L3 Growth loop · Single-variable hypothesis → bounded observation window →
+      4-layer unit economics attribution.
+    </p>
+  </div>
   <p>
     Avoid shipping multiple unmeasured changes at once. Record each hypothesis
     with its Git commit and release lineage, bind it to a minimum sample size
@@ -110,6 +124,19 @@ aisaaskit growth indexnow --project my-app --env production --urls https://my-ap
   />
 
   <h2 id="evolution">4. L1 → L4 closed-loop self-evolution</h2>
+  <div class="art-frame doc-visual">
+    <ResponsivePicture
+      src="/img/loop-l4-evolve.webp"
+      webpSrc="/img/loop-l4-evolve.webp"
+      width={1280}
+      height={720}
+      alt="Isometric illustration of archived logs feeding a dual-track blind-replay scanner and human key-lock promotion gate"
+    />
+    <p class="art-caption">
+      L4 Meta-evolution · LoopLogs → single-variable proposal → blind replay
+      gate → human sign-off into aisaas.lock.
+    </p>
+  </div>
   <p>
     Execution traces, eval scorecards, QA findings and growth verdicts stream
     into Control Plane LoopLogs. Four nested feedback loops turn production

@@ -8,6 +8,7 @@ import ComparisonTable from '../components/ComparisonTable.astro'
 import RelatedLinks from '../components/RelatedLinks.astro'
 import FaqAccordion from '../components/FaqAccordion.astro'
 import CliDemo from '../components/CliDemo.astro'
+import LoopShowcase from '../components/LoopShowcase.astro'
 import Code from '../components/Code.astro'
 import { faq, packages, links } from '../data/landing'
 import { examples } from '../data/examples'
@@ -117,8 +118,8 @@ const features = [
   <div class="wrap">
     <section class="hero">
       <div class="lead">
-        <a class="release" href="#turn">
-          <span>Protocol v2</span> Try an approval <b>↓</b>
+        <a class="release" href="#architecture">
+          <span>L1–L4 Closed Loop</span> See how releases self-optimize <b>↓</b>
         </a>
         <h1>
           Build AI SaaS
@@ -126,10 +127,10 @@ const features = [
           at the <em>edge.</em>
         </h1>
         <p>
-          A coding-agent-first TypeScript SDK, CLI and Control Plane to
-          discover, build, evaluate, deploy and grow AI SaaS. Cloudflare Workers
-          adapter built in; portable Web-Standard runtime ready for additional
-          targets.
+          A coding-agent-first TypeScript SDK, CLI and Control Plane that closes
+          the full L1–L4 optimization loop — discover, build, verify in sandbox,
+          run bounded growth experiments and evolve workflows from production
+          LoopLogs.
         </p>
         <div class="actions">
           <a class="button blue" href="/docs">
@@ -417,6 +418,7 @@ const features = [
           blind replays sharpen the next build, experiment and skill version
         </div>
       </div>
+      <LoopShowcase />
     </section>
 
     <Comparison />
