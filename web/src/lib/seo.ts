@@ -165,18 +165,47 @@ export function renderRouteHeadHtml(pathname: string): string {
   }
   const article = meta.path.startsWith('/docs')
   const breadcrumb = buildBreadcrumbJsonLd(meta, root)
+  const ogImage = root + '/og.png'
+  const headMeta = buildPageHeadMeta({
+    title: meta.title,
+    description: meta.description,
+    canonicalUrl,
+    env: meta.noindex ? 'sandbox' : 'production',
+  })
+  if (!meta.noindex) {
+    headMeta.robots =
+      'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+  }
+  const webPage = !meta.noindex
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: meta.title,
+        description: meta.description,
+        url: canonicalUrl,
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: ogImage,
+          contentUrl: ogImage,
+          width: 1200,
+          height: 630,
+        },
+        isPartOf: {
+          '@type': 'WebSite',
+          name: 'AISaaS Kit',
+          url: root + '/',
+        },
+        publisher: org,
+      }
+    : null
   return renderPageHeadHtml(
-    buildPageHeadMeta({
-      title: meta.title,
-      description: meta.description,
-      canonicalUrl,
-      env: meta.noindex ? 'sandbox' : 'production',
-    }),
+    headMeta,
     {
-      ogImage: root + '/og.png',
+      ogImage,
       ogType: article ? 'article' : 'website',
       jsonLd: [
         org,
+        ...(webPage ? [webPage] : []),
         ...(breadcrumb ? [breadcrumb] : []),
         ...(article
           ? [

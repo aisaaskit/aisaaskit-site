@@ -16,7 +16,7 @@ import {
 import { faq, links, packages, skills, version } from '../web/src/data/landing'
 import { examples } from '../web/src/data/examples'
 import { PRERENDER_ROUTES, ROUTE_META, renderRouteHeadHtml } from '../web/src/lib/seo'
-import { buildFaqPageJsonLd } from '@aisaaskit/kit/seo'
+import { buildFaqPageJsonLd, extractJsonLdBlocks } from '@aisaaskit/kit/seo'
 import { EXIT_CODES } from '@aisaaskit/core/contracts'
 
 describe('CLI builder', () => {
@@ -193,8 +193,35 @@ describe('published contracts', () => {
       const head = renderRouteHeadHtml(route)
       expect(head).toContain('application/ld+json')
       expect(head).toContain('"@type":"Organization"')
+      const jsonLdBlocks = extractJsonLdBlocks(head)
       if (route !== '/404') {
+        expect(head).toContain(
+          '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />',
+        )
         expect(head).toContain('"@type":"BreadcrumbList"')
+        const webPage = jsonLdBlocks.find((b) => b['@type'] === 'WebPage') as
+          | {
+              url?: string
+              primaryImageOfPage?: {
+                '@type'?: string
+                url?: string
+                contentUrl?: string
+                width?: number
+                height?: number
+              }
+            }
+          | undefined
+        expect(webPage, `${route} WebPage JSON-LD`).toBeDefined()
+        expect(webPage?.primaryImageOfPage).toMatchObject({
+          '@type': 'ImageObject',
+          url: 'https://aisaaskit.app/og.png',
+          contentUrl: 'https://aisaaskit.app/og.png',
+          width: 1200,
+          height: 630,
+        })
+      } else {
+        expect(head).toContain('<meta name="robots" content="noindex, nofollow" />')
+        expect(jsonLdBlocks.find((b) => b['@type'] === 'WebPage')).toBeUndefined()
       }
       if (route === '/') {
         expect(head).toContain('"@type":"SoftwareApplication"')
@@ -214,6 +241,20 @@ describe('published contracts', () => {
     }
     const sitemap = readFileSync('public/sitemap.xml', 'utf8')
     expect(sitemap).toContain('<lastmod>2026-12-24</lastmod>')
+    expect(sitemap).toContain(
+      'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"',
+    )
+    const imageLocs = [...sitemap.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(
+      (m) => m[1],
+    )
+    const imageTitles = [
+      ...sitemap.matchAll(/<image:title>(.*?)<\/image:title>/g),
+    ].map((m) => m[1])
+    expect(imageLocs).toHaveLength(10)
+    expect(imageLocs.every((u) => u === 'https://aisaaskit.app/og.png')).toBe(true)
+    expect(imageTitles).toHaveLength(10)
+    expect(imageTitles.every((t) => t.trim().length > 0)).toBe(true)
+    expect(sitemap).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)/)
     expect(readFileSync('public/BingSiteAuth.xml', 'utf8')).toContain('<users>')
     expect(readFileSync('public/googledc34aa1bb7638284.html', 'utf8')).toContain(
       'google-site-verification',
