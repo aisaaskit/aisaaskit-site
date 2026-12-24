@@ -241,4 +241,29 @@ export function runner(baseUrl: string, apiKey: string, sandboxId: string) {
 aisaaskit ai sandbox verify --sandbox-url https://runtime.aisaaskit.app --json
 aisaaskit ai sandbox verify --app-url https://my-app-sandbox.workers.dev --json`}
   />
+  <h2 id="governance">Dynamic capabilities &amp; sandbox compute billing</h2>
+  <p>
+    Register runtime public <code>SKILL.md</code> URLs, external MCP servers
+    (strictly by <code>auth_secret_name</code> — plaintext keys are rejected
+    with <code>400</code>) and Sandbox pricing/lifecycle rules per project and
+    environment in Console (<code>/ai</code>) or via CLI. Scaffolded{' '}
+    <code>server/agent.ts</code> handlers hot-reload these settings through{' '}
+    <code>createDynamicAgentCapabilities</code> (60s TTL cache, Service Binding
+    preferred) and fall back cleanly to <code>AGENT_SKILLS_JSON</code> and{' '}
+    <code>MCP_SERVERS_JSON</code> when unconfigured.
+  </p>
+  <Code
+    label="Capabilities registry & sandbox compute costs"
+    code={`aisaaskit ai capabilities show --project my-app --env production --json
+aisaaskit ai capabilities set --project my-app --env production --file capabilities.json --json
+aisaaskit ai sandbox costs --project my-app --env production --json`}
+  />
+  <p>
+    Every <code>bash_exec</code> invocation emits a{' '}
+    <code>SandboxUsageEvent</code> mapped via{' '}
+    <code>sandboxUsageToCostRecord</code> into the existing{' '}
+    <code>usage-costs/batch</code> pipeline (<code>feature: "sandbox_exec"</code>
+    ). Console Unit Economics (<code>/economics</code>) splits LLM inference vs.
+    Sandbox compute burn and folds both into negative-margin subscriber alerts.
+  </p>
 </Docs>

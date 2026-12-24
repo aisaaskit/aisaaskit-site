@@ -36,10 +36,14 @@ import { evaluate, deploy, qa } from '../../../../public/js/builder.js'
   </p>
   <p>
     With AISaaS Console access, use{' '}
-    <code>aisaaskit ai eval run --env sandbox --push --json</code> to submit
-    results, or <code>aisaaskit ai eval harvest --help</code> to promote
-    redacted failed sessions into golden suites. Full trace archival in R2 is
-    best effort. Verify the evidence separately.
+    <code>aisaaskit ai eval run --env sandbox --push --json</code> to publish
+    scorecards and R2 JSON traces, and{' '}
+    <code>aisaaskit ai eval harvest --session-file ./failed.jsonl --env sandbox --push --json</code>{' '}
+    to promote PII- and secret-redacted failed sessions into the Golden Cases
+    bank. Inspect scorecards (pass-rate deltas, Canary status, p50/p95 latency
+    and direct R2 JSON traces), accept or reject harvested golden cases and
+    export accepted NDJSON datasets directly from Console{' '}
+    <code>/quality</code>.
   </p>
   <h2>Prepare the sandbox</h2>
   <p>
