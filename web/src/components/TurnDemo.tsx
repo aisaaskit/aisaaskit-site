@@ -24,9 +24,14 @@ export function TurnDemo() {
   const approveBtnRef = useRef<HTMLButtonElement | null>(null)
   const noteInputRef = useRef<HTMLInputElement | null>(null)
   const downloadUrlRef = useRef<string | null>(null)
+  const mountedRef = useRef(true)
+  const runSeqRef = useRef(0)
 
   useEffect(() => {
+    mountedRef.current = true
     return () => {
+      mountedRef.current = false
+      runSeqRef.current += 1
       if (downloadUrlRef.current) URL.revokeObjectURL(downloadUrlRef.current)
     }
   }, [])
@@ -35,6 +40,7 @@ export function TurnDemo() {
   const command = `printf '%s\\n' '${quoted}' | tee outputs/report.txt`
 
   const handleRun = async () => {
+    const seq = ++runSeqRef.current
     setRunning(true)
     if (downloadUrlRef.current) {
       URL.revokeObjectURL(downloadUrlRef.current)
@@ -47,6 +53,7 @@ export function TurnDemo() {
     setEvents([{ id: '1', label: 'tool_input_available' }])
     trackSiteEvent('tool_started', { tool: 'turn_demo' })
     await wait(240)
+    if (!mountedRef.current || runSeqRef.current !== seq) return
     setEvents((prev) => [...prev, { id: '2', label: 'tool_approval_requested' }])
     setAwaitingApproval(true)
     requestAnimationFrame(() => {
@@ -73,6 +80,7 @@ export function TurnDemo() {
   }
 
   const handleApprove = async () => {
+    const seq = runSeqRef.current
     setAwaitingApproval(false)
     setEditing(false)
     setEvents((prev) => [
@@ -83,6 +91,7 @@ export function TurnDemo() {
     const value = note + '\n'
     let acc = ''
     for (const [chunk] of value.matchAll(/.{1,6}/gsu)) {
+      if (!mountedRef.current || runSeqRef.current !== seq) return
       acc += chunk
       const snapshot = acc
       setEvents((prev) =>
@@ -90,6 +99,7 @@ export function TurnDemo() {
       )
       await wait(95)
     }
+    if (!mountedRef.current || runSeqRef.current !== seq) return
     setEvents((prev) => [
       ...prev,
       { id: '5', label: 'tool_execution_end' },

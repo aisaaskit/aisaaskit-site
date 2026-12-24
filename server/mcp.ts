@@ -90,7 +90,19 @@ export const aisaaskitMcpConfig: McpServerConfig<McpEnvBindings> = {
       },
       annotations: { readOnlyHint: true, openWorldHint: false, idempotentHint: true },
       execute: async (args) => {
-        const parsed = searchDocsInput.parse(args)
+        const parsedRes = searchDocsInput.safeParse(args)
+        if (!parsedRes.success) {
+          return {
+            isError: true,
+            content: [
+              {
+                type: 'text',
+                text: `Invalid search_docs arguments: ${parsedRes.error.issues[0]?.message ?? 'query is required'}`,
+              },
+            ],
+          }
+        }
+        const parsed = parsedRes.data
         const terms = parsed.query.toLowerCase().split(/\s+/).filter(Boolean)
         const scored = DOC_INDEX.map((entry) => {
           const hay = `${entry.title} ${entry.summary} ${entry.url}`.toLowerCase()
@@ -165,16 +177,41 @@ export const aisaaskitMcpConfig: McpServerConfig<McpEnvBindings> = {
       },
       annotations: { readOnlyHint: true, openWorldHint: false, idempotentHint: true },
       execute: async (args) => {
-        const parsed = generateSetupInput.parse(args)
-        const out = build(
-          parsed.project,
-          parsed.sandbox,
-          parsed.maxSteps,
-          parsed.maxCostUsd,
-          parsed.includeRelease,
-          parsed.storage,
-          parsed.sandboxProvider,
-        )
+        const parsedRes = generateSetupInput.safeParse(args)
+        if (!parsedRes.success) {
+          return {
+            isError: true,
+            content: [
+              {
+                type: 'text',
+                text: `Invalid generate_agent_setup arguments: ${parsedRes.error.issues[0]?.message ?? 'invalid input'}`,
+              },
+            ],
+          }
+        }
+        const parsed = parsedRes.data
+        let out: ReturnType<typeof build>
+        try {
+          out = build(
+            parsed.project,
+            parsed.sandbox,
+            parsed.maxSteps,
+            parsed.maxCostUsd,
+            parsed.includeRelease,
+            parsed.storage,
+            parsed.sandboxProvider,
+          )
+        } catch (err) {
+          return {
+            isError: true,
+            content: [
+              {
+                type: 'text',
+                text: err instanceof Error ? err.message : String(err),
+              },
+            ],
+          }
+        }
         const payload = { version, ...out }
         return {
           content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }],

@@ -158,8 +158,8 @@ export function DocsCliPage() {
             'aisaaskit env check --env sandbox --json\naisaaskit env diff --from sandbox --to production --json\naisaaskit db status --env sandbox --json\naisaaskit deploy --help\naisaaskit qa seo --json\naisaaskit qa mcp --url https://aisaaskit.app/mcp --json\naisaaskit qa smoke --url https://aisaaskit.app --sitemap --json\naisaaskit qa walkthrough --serve --browser --all-pages --json',
           ],
           [
-            'AI gateways, routing, capabilities, evals & sandbox (ai, skill, mcp, patrol)',
-            'aisaaskit ai --help\naisaaskit ai gateways list --json\naisaaskit ai routing show --project my-app --env sandbox --json\naisaaskit ai capabilities show --project my-app --env production --json\naisaaskit ai sandbox costs --project my-app --env production --json\naisaaskit ai eval run --json\naisaaskit ai sandbox verify --dir . --json\naisaaskit skill list --json\naisaaskit mcp config --client claude\naisaaskit patrol --help',
+            'AI gateways, routing, capabilities, evals & sandbox (ai, skill, mcp)',
+            'aisaaskit ai --help\naisaaskit ai gateways list --json\naisaaskit ai routing show --project my-app --env sandbox --json\naisaaskit ai capabilities show --project my-app --env production --json\naisaaskit ai sandbox costs --project my-app --env production --json\naisaaskit ai eval run --json\naisaaskit ai sandbox verify --dir . --json\naisaaskit skill list --json\naisaaskit mcp config --client claude',
           ],
           [
             'Growth, promotion & operations (growth, ops)',

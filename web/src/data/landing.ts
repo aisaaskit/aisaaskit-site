@@ -13,7 +13,7 @@ export interface RelatedLinkItem {
   description: string
 }
 
-export const version = '0.3.19'
+export const version = '0.3.21'
 
 export const packages: ComparisonRow[] = [
   [

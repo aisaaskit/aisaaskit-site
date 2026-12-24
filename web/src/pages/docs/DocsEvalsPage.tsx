@@ -141,7 +141,7 @@ export function DocsEvalsPage() {
       <Code
         label="Growth Ops & LoopLogs"
         code={
-          'aisaaskit growth sync status --env production --json\naisaaskit growth audit --env production --json\naisaaskit growth diagnose --project my-app --days 7 --env production --json\naisaaskit growth economics --project my-app --days 7 --env production --json\naisaaskit growth distribution list --project my-app --env production --json\naisaaskit patrol loops --env production --json'
+          'aisaaskit growth sync status --env production --json\naisaaskit growth audit --env production --json\naisaaskit growth diagnose --project my-app --days 7 --env production --json\naisaaskit growth economics --project my-app --days 7 --env production --json\naisaaskit growth distribution list --project my-app --env production --json\naisaaskit ops inbox triage --env production --json'
         }
       />
       <p>

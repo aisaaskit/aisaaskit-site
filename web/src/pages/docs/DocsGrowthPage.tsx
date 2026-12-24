@@ -27,7 +27,7 @@ const LOOPS = [
     metric: 'Meta-Evolution',
     version: 'L4',
     purpose:
-      'aisaas-meta-evolution and patrol evolve: diagnose LoopLog regressions, propose single-variable skill or workflow edits, verify via blind replay gates and promote only with human sign-off.',
+      'aisaas-meta-evolution with Console LoopLogs & ai eval: diagnose recurring regressions, propose single-variable skill or workflow edits, verify via blind replay gates and promote only with human sign-off.',
   },
 ] as const
 
@@ -159,22 +159,21 @@ aisaaskit growth indexnow --project my-app --env production --urls https://my-ap
         rows={LOOPS}
       />
       <Code
-        label="L4 LoopLogs & blind-replay evolution"
-        code={`aisaaskit patrol loops --env production --json
-aisaaskit patrol evolve propose --help
-aisaaskit patrol evolve test --help
-aisaaskit patrol eval compare --help
-aisaaskit patrol evolve promote --help
-aisaaskit patrol evolve rollback --help`}
+        label="L4 LoopLogs, operational memory & blind-replay comparison"
+        code={`aisaaskit project logs --failures --env production --json
+aisaaskit ops inbox triage --env production --json
+aisaaskit ops memory search --help
+aisaaskit ai eval run --env sandbox --push --json
+aisaaskit ai eval compare --help
+aisaaskit ai eval harvest --help`}
       />
       <p>
         In L4, an agent proposes a single-variable edit to a Skill, Workflow DAG or
-        routing policy based on LoopLog regressions, runs{' '}
-        <code>patrol evolve test</code> and blind replay comparison (
-        <code>patrol eval compare</code>) against protected golden suites, and waits
-        for explicit human authorization before <code>patrol evolve promote</code>{' '}
-        updates <code>aisaas.lock</code>. Any regression rolls back immediately via{' '}
-        <code>patrol evolve rollback</code>.
+        routing policy based on LoopLog regressions and operational memory, runs{' '}
+        <code>ai eval run --push</code> and blind replay comparison (
+        <code>ai eval compare</code>) against protected golden suites, and waits
+        for explicit human authorization in Console before promoting to{' '}
+        <code>aisaas.lock</code> or rolling back.
       </p>
     </DocsLayout>
   )

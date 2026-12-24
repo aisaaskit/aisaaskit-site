@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import React, { createContext, useContext, useEffect, useState } from 'react'
 
 export function normalizePath(rawPath: string): string {
   const withoutQuery = rawPath.split(/[?#]/)[0] || '/'
@@ -6,15 +6,7 @@ export function normalizePath(rawPath: string): string {
   return cleaned
 }
 
-interface RouterContextValue {
-  pathname: string
-  navigate: (to: string) => void
-}
-
-const RouterContext = createContext<RouterContextValue>({
-  pathname: '/',
-  navigate: () => {},
-})
+const PathnameContext = createContext<string>('/')
 
 export function RouterProvider({
   initialPath,
@@ -38,38 +30,13 @@ export function RouterProvider({
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
 
-  const navigate = useCallback((to: string) => {
-    if (typeof window === 'undefined') return
-    const targetUrl = new URL(to, window.location.origin)
-    if (targetUrl.origin !== window.location.origin) {
-      window.location.href = targetUrl.href
-      return
-    }
-    const nextPath = normalizePath(targetUrl.pathname)
-    const nextHref = `${nextPath}${targetUrl.search}${targetUrl.hash}`
-    window.history.pushState(null, '', nextHref)
-    setPathname(nextPath)
-    if (targetUrl.hash) {
-      requestAnimationFrame(() => {
-        const el = document.getElementById(targetUrl.hash.slice(1))
-        if (el) el.scrollIntoView()
-      })
-    } else {
-      window.scrollTo(0, 0)
-    }
-  }, [])
-
   return (
-    <RouterContext.Provider value={{ pathname, navigate }}>
+    <PathnameContext.Provider value={pathname}>
       {children}
-    </RouterContext.Provider>
+    </PathnameContext.Provider>
   )
 }
 
 export function usePathname(): string {
-  return useContext(RouterContext).pathname
-}
-
-export function useNavigate(): (to: string) => void {
-  return useContext(RouterContext).navigate
+  return useContext(PathnameContext)
 }

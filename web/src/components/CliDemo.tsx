@@ -101,6 +101,7 @@ export function CliDemo({ restartSignal = 0 }: CliDemoProps) {
   const [elapsed, setElapsed] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [visible, setVisible] = useState(false)
+  const [docHidden, setDocHidden] = useState(false)
   const [reduced, setReduced] = useState(false)
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null)
 
@@ -109,6 +110,17 @@ export function CliDemo({ restartSignal = 0 }: CliDemoProps) {
   const indexRef = useRef(0)
   const elapsedRef = useRef(0)
   const lastRef = useRef<number | undefined>(undefined)
+  const copyTimerRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return
+    const onVis = () => setDocHidden(document.hidden)
+    document.addEventListener('visibilitychange', onVis)
+    return () => {
+      document.removeEventListener('visibilitychange', onVis)
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current)
+    }
+  }, [])
 
   useEffect(() => {
     indexRef.current = index
@@ -163,7 +175,7 @@ export function CliDemo({ restartSignal = 0 }: CliDemoProps) {
   }, [restartSignal])
 
   useEffect(() => {
-    if (!playing || !visible || typeof document === 'undefined' || document.hidden) {
+    if (!playing || !visible || docHidden) {
       lastRef.current = undefined
       return
     }
@@ -190,7 +202,7 @@ export function CliDemo({ restartSignal = 0 }: CliDemoProps) {
     }
     frame = window.requestAnimationFrame(tick)
     return () => window.cancelAnimationFrame(frame)
-  }, [playing, visible])
+  }, [playing, visible, docHidden])
 
   const inspect = useCallback(() => {
     startedRef.current = true
@@ -218,7 +230,11 @@ export function CliDemo({ restartSignal = 0 }: CliDemoProps) {
       await navigator.clipboard.writeText(cmd)
       setCopiedIdx(stageIdx)
       trackSiteEvent('export_copied', { label: `cli_demo_${STAGES[stageIdx].name}` })
-      window.setTimeout(() => setCopiedIdx((c) => (c === stageIdx ? null : c)), 1800)
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current)
+      copyTimerRef.current = window.setTimeout(
+        () => setCopiedIdx((c) => (c === stageIdx ? null : c)),
+        1800,
+      )
     } catch {
       // Ignore clipboard failures in restricted environments
     }

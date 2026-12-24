@@ -112,7 +112,7 @@ describe('CLI builder', () => {
 })
 describe('published contracts', () => {
   it('uses the public package set and exit codes', () => {
-    expect(version).toBe('0.3.19')
+    expect(version).toBe('0.3.21')
     for (const name of ['core', 'kit']) {
       const installed = JSON.parse(
         readFileSync(
@@ -149,20 +149,21 @@ describe('published contracts', () => {
     expect(skillDoc).toContain('aisaaskit project init')
     expect(skillDoc).toContain('aisaaskit ai eval run --json')
     expect(skillDoc).toContain('--project my-app')
-    expect(skillDoc).toContain('v0.3.19')
+    expect(skillDoc).toContain('v0.3.21')
     expect(skillDoc).toContain('aisaaskit ai capabilities show')
     expect(skillDoc).toContain('aisaaskit ai sandbox costs')
     expect(skillDoc).toContain('aisaaskit schema env.diff --compact --json')
     expect(skillDoc).toContain('aisaaskit ai sandbox verify')
     expect(skillDoc).toContain('aisaaskit qa mcp')
     expect(skillDoc).toContain('aisaaskit growth distribution sync-prs')
+    expect(skillDoc).not.toContain('aisaaskit patrol ')
     expect(skillDoc).not.toContain('npm i -g @aisaaskit/cli')
     expect(skillDoc).not.toMatch(/aisaaskit (app|agent|control|context|ticket|promote) /)
     expect(skillDoc).not.toContain('--app ')
     expect(skillDoc).not.toContain('AgentChat.astro')
     expect(skillDoc).not.toMatch(/```sh[\s\S]*?&&[\s\S]*?```/)
     const llmsDoc = readFileSync('public/llms.txt', 'utf8')
-    expect(llmsDoc).toContain('v0.3.19')
+    expect(llmsDoc).toContain('v0.3.21')
     expect(llmsDoc).toContain('ai sandbox verify')
     expect(llmsDoc).toContain('ai capabilities show/set')
     expect(llmsDoc).toContain('ai sandbox costs')
@@ -242,7 +243,7 @@ describe('published contracts', () => {
       )
       expect(
         await (await app.request('/api/health', {}, env)).json(),
-      ).toMatchObject({ ok: true, env: ENVIRONMENT, version: '0.3.19' })
+      ).toMatchObject({ ok: true, env: ENVIRONMENT, version: '0.3.21' })
     },
   )
 
@@ -308,7 +309,7 @@ describe('published contracts', () => {
       result: { serverInfo: { name: string; version: string } }
     }
     expect(initJson.result.serverInfo.name).toBe('aisaaskit-docs')
-    expect(initJson.result.serverInfo.version).toBe('0.3.19')
+    expect(initJson.result.serverInfo.version).toBe('0.3.21')
 
     const listRes = await app.request(
       'https://aisaaskit.app/mcp',
@@ -358,5 +359,32 @@ describe('published contracts', () => {
     }
     expect(callJson.result.structuredContent.commands).toContain('--sandbox-provider e2b')
     expect(callJson.result.structuredContent.code).toContain('destroySandboxAfterBatch: true')
+
+    // Trailing slash /mcp/ + invalid tool input returns structured isError: true
+    const badRes = await app.request(
+      'https://aisaaskit.app/mcp/',
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          accept: 'application/json, text/event-stream',
+          'mcp-protocol-version': '2025-06-18',
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 4,
+          method: 'tools/call',
+          params: {
+            name: 'generate_agent_setup',
+            arguments: { project: '../evil' },
+          },
+        }),
+      },
+      env,
+    )
+    expect(badRes.status).toBe(200)
+    const badJson = (await badRes.json()) as { result: { isError?: boolean; content: Array<{ text: string }> } }
+    expect(badJson.result.isError).toBe(true)
+    expect(badJson.result.content[0]?.text).toContain('lowercase')
   })
 })

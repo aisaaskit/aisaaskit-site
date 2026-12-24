@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
   build,
   copilot,
@@ -33,8 +33,10 @@ export function PlaygroundPage() {
 
   const lastValidRef = useRef<BuildResult>(INITIAL_OUTPUT)
   const trackedStartRef = useRef(false)
+  const hasEditedRef = useRef(false)
 
   const markInteracted = () => {
+    hasEditedRef.current = true
     if (!trackedStartRef.current) {
       trackedStartRef.current = true
       trackSiteEvent('tool_started', { tool: 'playground' })
@@ -62,6 +64,19 @@ export function PlaygroundPage() {
       }
     }
   }, [project, sandbox, steps, cost, release, storage, sandboxProvider])
+
+  useEffect(() => {
+    if (!hasEditedRef.current || error) return
+    const timer = window.setTimeout(() => {
+      trackSiteEvent('tool_generated', {
+        tool: 'playground',
+        sandbox,
+        sandboxProvider,
+        storage,
+      })
+    }, 600)
+    return () => window.clearTimeout(timer)
+  }, [output, error, sandbox, sandboxProvider, storage])
 
   const handleReset = (e: React.FormEvent) => {
     e.preventDefault()

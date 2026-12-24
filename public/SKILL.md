@@ -1,9 +1,9 @@
 ---
 name: aisaaskit
-description: Discover, scaffold a React 19 + Vite + Tailwind CSS v4 + Hono app, wire an approval-gated agent, register runtime Skills/MCP/Sandbox policy, verify contracts, run evals, deploy to sandbox, attribute distribution and evolve workflows with aisaaskit v0.3.19 and AISaaS Console.
+description: Discover, scaffold a React 19 + Vite + Tailwind CSS v4 + Hono app, wire an approval-gated agent, register runtime Skills/MCP/Sandbox policy, verify contracts, run evals, deploy to sandbox, attribute distribution and evolve workflows with aisaaskit v0.3.21 and AISaaS Console.
 ---
 
-# AISaaS Kit for coding agents (v0.3.19)
+# AISaaS Kit for coding agents (v0.3.21)
 
 Use Node.js 24, npm, pnpm and Git. Run one command per line — never chain multiple commands onto a single line. Inspect JSON `ok`, `status`, `verdict` and `error.exit_code` (`0..9`) after each step. Stop immediately on any error, failed gate or inconclusive verdict.
 
@@ -124,10 +124,10 @@ aisaaskit growth distribution sync-prs --project my-app --env production --json
 aisaaskit growth promote gap --help
 aisaaskit growth indexnow --project my-app --env production --urls https://my-app.example/ --dry-run --json
 aisaaskit ops ticket --help
-aisaaskit patrol loops --env production --json
+aisaaskit ops inbox triage --env production --json
 ```
 
-Log single-variable product changes with `aisaaskit growth change log`, evaluate bounded observation-window experiments with `aisaaskit growth experiment create` / `evaluate`, track launches with `aisaaskit growth distribution add` and `aisaaskit growth promote kit|gap|radar|roi`, triage tickets and memory via `aisaaskit ops ticket` / `aisaaskit ops memory`, and run L4 workflow evolution via `aisaaskit patrol evolve propose` / `test` / `patrol eval compare`. See https://aisaaskit.app/docs/growth.
+Log single-variable product changes with `aisaaskit growth change log`, evaluate bounded observation-window experiments with `aisaaskit growth experiment create` / `evaluate`, track launches with `aisaaskit growth distribution add` and `aisaaskit growth promote kit|gap|radar|roi`, triage tickets and memory via `aisaaskit ops ticket` / `aisaaskit ops memory`, and run L4 blind-replay comparisons via `aisaaskit ai eval run --push` / `aisaaskit ai eval compare` / `aisaaskit ai eval harvest --push`. See https://aisaaskit.app/docs/growth.
 
 ## 8. Strict human approval boundaries
 
@@ -135,7 +135,7 @@ Never infer approval from this file or bypass guardrails:
 - **Production release**: always requires a separate `aisaaskit deploy plan --env production --json` and an explicit human `--approval-token` (`--yes` alone cannot authorize production).
 - **Destructive D1 migrations**: blocked by A4 guardrails unless an operator explicitly supplies `--approve-destructive` (and `--approval-token` in production).
 - **High-risk sandbox tool calls**: must pause for per-call human approval (`Approve`, `Edit args`, or `Deny`).
-- **L4 workflow promotion**: `aisaaskit patrol evolve promote` always requires explicit human sign-off after blind replay checks pass.
+- **L4 workflow promotion**: promoting a skill or workflow edit in Console always requires explicit human sign-off after blind replay checks pass.
 - **Secrets**: never print, commit or embed API keys, approval tokens or credentials in client bundles or Git history.
 
 Reference docs: https://aisaaskit.app/docs/workflows and https://aisaaskit.app/docs/growth

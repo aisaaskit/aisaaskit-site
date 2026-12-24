@@ -48,6 +48,7 @@ createTrackingRoutes(app, {
 
 // Hosted Read-Only MCP Streamable HTTP endpoint (JSON-RPC 2.0) + Discovery Server Card
 app.all('/mcp', (c) => handleMcpRequest(c))
+app.all('/mcp/', (c) => handleMcpRequest(c))
 app.get('/.well-known/mcp/server-card.json', (c) =>
   c.json(getMcpServerCard(), 200, {
     'Cache-Control': 'public, max-age=300',
