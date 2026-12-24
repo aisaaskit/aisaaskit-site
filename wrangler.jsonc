@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "aisaaskit",
   "main": "server/index.ts",
-  "compatibility_date": "2026-01-15",
+  "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -16,6 +16,12 @@
   "env": {
     "sandbox": {
       "name": "aisaaskit-sandbox",
+      "services": [
+        {
+          "binding": "DASHBOARD",
+          "service": "aisaas-dashboard"
+        }
+      ],
       "vars": {
         "ENVIRONMENT": "sandbox",
         "ROBOTS_NOINDEX": "true"
@@ -31,6 +37,12 @@
     },
     "production": {
       "name": "aisaaskit-production",
+      "services": [
+        {
+          "binding": "DASHBOARD",
+          "service": "aisaas-dashboard"
+        }
+      ],
       "vars": {
         "ENVIRONMENT": "production",
         "ROBOTS_NOINDEX": "false"

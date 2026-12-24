@@ -2,7 +2,7 @@ import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 import assert from 'node:assert/strict'
 import { mkdir, readFile } from 'node:fs/promises'
-import { install, createCmd } from '../public/js/builder.js'
+import { install, createCmd } from '../shared/builder.ts'
 
 const url = new URL(process.env.AISAAS_JOURNEY_URL)
 assert(
@@ -43,14 +43,28 @@ try {
     const p = await context.newPage()
     p.setDefaultTimeout(7000)
     p.setDefaultNavigationTimeout(20000)
+    let offline = false
+    const setOfflineMode = async (value) => {
+      offline = value
+      await context.setOffline(value)
+    }
     p.on('pageerror', (e) => issues.push(e.message))
     p.on('console', (e) => {
-      if (e.type() === 'error') issues.push(e.text())
+      if (e.type() === 'error') {
+        if (offline && e.text().includes('ERR_INTERNET_DISCONNECTED')) return
+        issues.push(e.text())
+      }
     })
     p.on('response', (r) => {
       if (r.status() >= 400) issues.push([r.status(), r.url()])
     })
-    p.on('requestfailed', (r) => issues.push([r.url(), r.failure()]))
+    p.on('requestfailed', (r) => {
+      const err = r.failure()?.errorText ?? ''
+      if (offline && err === 'net::ERR_INTERNET_DISCONNECTED' && new URL(r.url()).pathname.startsWith('/img/')) {
+        return
+      }
+      issues.push([r.url(), r.failure()])
+    })
     for (const path of full
       ? pages
       : [
@@ -200,7 +214,7 @@ try {
             .textContent(),
           /Read https:\/\/aisaaskit.app\/SKILL.md/,
         )
-        await context.setOffline(true)
+        await setOfflineMode(true)
         // A simulated build must work offline, including mid-typing copies.
         await p.click('.watch-cli')
         const player = p.locator('#play-cli')
@@ -291,7 +305,7 @@ try {
             note + '\n',
           )
         }
-        await context.setOffline(false)
+        await setOfflineMode(false)
         await p.click('summary')
         assert(
           await p
@@ -386,7 +400,7 @@ try {
         }
       }
       if (path === '/playground') {
-        await context.setOffline(true)
+        await setOfflineMode(true)
         await p.selectOption('[name=storage]', 'd1')
         assert.match(
           await p.textContent('#storage-code code'),
@@ -445,7 +459,7 @@ try {
               .querySelector('#agent code')
               .textContent.includes('resolveSandbox'),
         )
-        await context.setOffline(false)
+        await setOfflineMode(false)
       }
       pass(width + path.replaceAll('/', '-'))
     }

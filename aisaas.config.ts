@@ -7,7 +7,7 @@ export const aisaasConfig = {
     sandbox: 'https://sandbox.aisaaskit.app',
     production: 'https://aisaaskit.app',
   },
-  channels: ['web'],
+  channels: ['web', 'mcp'],
   capabilities: ['seo'],
   plugins: [],
 } as const

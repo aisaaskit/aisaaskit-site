@@ -12,7 +12,7 @@ import {
   qa,
   evaluate,
   copilot,
-} from '../public/js/builder.js'
+} from '../shared/builder.js'
 import { faq, links, packages, skills, version } from '../web/src/data/landing'
 import { examples } from '../web/src/data/examples'
 import { buildFaqPageJsonLd } from '@aisaaskit/kit/seo'
@@ -60,8 +60,14 @@ describe('CLI builder', () => {
     expect(commands).toContain('aisaaskit deploy push --env sandbox --plan latest')
     expect(commands).not.toContain('production')
     expect(code).toContain('resolveSandbox: () => sandboxAdapter')
+    expect(code).toContain('lazySandbox: true')
     expect(code).toContain('maxSteps: 6')
     expect(code).toContain('maxCostUsd: 0.12')
+
+    const e2b = build('report-app', true, 6, 0.12, false, 'r2', 'e2b')
+    expect(e2b.commands).toContain('aisaaskit project add agent --with-sandbox --sandbox-provider e2b --json')
+    expect(e2b.commands).toContain('aisaaskit ai sandbox verify --dir . --json')
+    expect(e2b.code).toContain('destroySandboxAfterBatch: true')
   })
   it.each(['r2', 'd1', 'memory'])(
     'selects the %s workspace and mount route',
@@ -106,7 +112,7 @@ describe('CLI builder', () => {
 })
 describe('published contracts', () => {
   it('uses the public package set and exit codes', () => {
-    expect(version).toBe('0.3.11')
+    expect(version).toBe('0.3.19')
     for (const name of ['core', 'kit']) {
       const installed = JSON.parse(
         readFileSync(
@@ -143,7 +149,9 @@ describe('published contracts', () => {
     expect(skillDoc).toContain('aisaaskit project init')
     expect(skillDoc).toContain('aisaaskit ai eval run --json')
     expect(skillDoc).toContain('--project my-app')
-    expect(skillDoc).toContain('v0.3.11')
+    expect(skillDoc).toContain('v0.3.19')
+    expect(skillDoc).toContain('aisaaskit ai capabilities show')
+    expect(skillDoc).toContain('aisaaskit ai sandbox costs')
     expect(skillDoc).toContain('aisaaskit schema env.diff --compact --json')
     expect(skillDoc).toContain('aisaaskit ai sandbox verify')
     expect(skillDoc).toContain('aisaaskit qa mcp')
@@ -154,8 +162,11 @@ describe('published contracts', () => {
     expect(skillDoc).not.toContain('AgentChat.astro')
     expect(skillDoc).not.toMatch(/```sh[\s\S]*?&&[\s\S]*?```/)
     const llmsDoc = readFileSync('public/llms.txt', 'utf8')
-    expect(llmsDoc).toContain('v0.3.11')
+    expect(llmsDoc).toContain('v0.3.19')
     expect(llmsDoc).toContain('ai sandbox verify')
+    expect(llmsDoc).toContain('ai capabilities show/set')
+    expect(llmsDoc).toContain('ai sandbox costs')
+    expect(llmsDoc).toContain('https://aisaaskit.app/mcp')
     expect(llmsDoc).toContain('qa mcp')
     expect(llmsDoc).toContain('React 19')
     expect(llmsDoc).not.toContain('Astro UI blocks')
@@ -231,7 +242,121 @@ describe('published contracts', () => {
       )
       expect(
         await (await app.request('/api/health', {}, env)).json(),
-      ).toMatchObject({ ok: true, env: ENVIRONMENT })
+      ).toMatchObject({ ok: true, env: ENVIRONMENT, version: '0.3.19' })
     },
   )
+
+  it('handles managed POST /e tracking and Hosted MCP /mcp JSON-RPC 2.0 + server card', async () => {
+    const env = { ENVIRONMENT: 'sandbox' }
+
+    const trackRes = await app.request(
+      'https://sandbox.aisaaskit.app/e',
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-aisaas-qa': '1',
+        },
+        body: JSON.stringify({
+          event_name: 'page_engaged',
+          properties: { path: '/playground' },
+        }),
+      },
+      env,
+    )
+    expect(trackRes.status).toBe(200)
+    const trackBody = (await trackRes.json()) as { ok: boolean; accepted: string[] }
+    expect(trackBody.ok).toBe(true)
+    expect(trackBody.accepted).toHaveLength(1)
+
+    const cardRes = await app.request(
+      'https://aisaaskit.app/.well-known/mcp/server-card.json',
+      {},
+      env,
+    )
+    expect(cardRes.status).toBe(200)
+    const card = (await cardRes.json()) as {
+      serverInfo?: { name?: string }
+      name?: string
+      tools?: Array<{ name: string }>
+    }
+    expect(card.serverInfo?.name ?? card.name).toBe('aisaaskit-docs')
+
+    const initRes = await app.request(
+      'https://aisaaskit.app/mcp',
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          accept: 'application/json, text/event-stream',
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 1,
+          method: 'initialize',
+          params: {
+            protocolVersion: '2025-06-18',
+            capabilities: {},
+            clientInfo: { name: 'vitest', version: '1.0.0' },
+          },
+        }),
+      },
+      env,
+    )
+    expect(initRes.status).toBe(200)
+    const initJson = (await initRes.json()) as {
+      result: { serverInfo: { name: string; version: string } }
+    }
+    expect(initJson.result.serverInfo.name).toBe('aisaaskit-docs')
+    expect(initJson.result.serverInfo.version).toBe('0.3.19')
+
+    const listRes = await app.request(
+      'https://aisaaskit.app/mcp',
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          accept: 'application/json, text/event-stream',
+          'mcp-protocol-version': '2025-06-18',
+        },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} }),
+      },
+      env,
+    )
+    expect(listRes.status).toBe(200)
+    const listJson = (await listRes.json()) as { result: { tools: Array<{ name: string }> } }
+    expect(listJson.result.tools.map((t) => t.name)).toEqual([
+      'search_docs',
+      'list_packages',
+      'generate_agent_setup',
+    ])
+
+    const callRes = await app.request(
+      'https://aisaaskit.app/mcp',
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          accept: 'application/json, text/event-stream',
+          'mcp-protocol-version': '2025-06-18',
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 3,
+          method: 'tools/call',
+          params: {
+            name: 'generate_agent_setup',
+            arguments: { project: 'demo-app', sandbox: true, sandboxProvider: 'e2b' },
+          },
+        }),
+      },
+      env,
+    )
+    expect(callRes.status).toBe(200)
+    const callJson = (await callRes.json()) as {
+      result: { structuredContent: { commands: string; code: string } }
+    }
+    expect(callJson.result.structuredContent.commands).toContain('--sandbox-provider e2b')
+    expect(callJson.result.structuredContent.code).toContain('destroySandboxAfterBatch: true')
+  })
 })

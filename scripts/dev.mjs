@@ -6,7 +6,7 @@ if (!['127.0.0.1', 'localhost'].includes(ip))
 const childEnv = { ...process.env, CI: '1' }
 delete childEnv.CLOUDFLARE_API_TOKEN
 for (const [bin, ...args] of [
-  ['astro', 'build'],
+  ['pnpm', 'run', 'build'],
   [
     'wrangler',
     'dev',

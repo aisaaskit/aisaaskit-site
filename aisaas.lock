@@ -1,10 +1,10 @@
 lock_version: 1
-cli_version: 0.2.23
-sdk_version: 0.2.23
+cli_version: 0.3.21
+sdk_version: 0.3.21
 cli_api: 2.0.0
 template: tool-first
 project_id: aisaaskit
-graph_digest: 3aa34ae7aa63bd67c86eb87b47749532b76712e6690088f25e52f6fa0e4ad335
-integrity: 06726456c66018259fefdb416916d2781c4b7943d3ea4013d960f97b56210f33
+graph_digest: 6fc7fffbd19169eee472c3ef421d6cad5f0d8ac191c89516b99f19fe9d932819
+integrity: 9da23fa6a71d6f79e61bdce8431f96788f483b66a7f89731e9443c6baf2d052b
 plugins: {}
 skills: {}

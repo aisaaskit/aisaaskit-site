@@ -12,8 +12,10 @@ export interface RelatedLinkItem {
   title: string
   description: string
 }
-export const version = '0.3.11'
-export const packages = [
+
+export const version = '0.3.19'
+
+export const packages: ComparisonRow[] = [
   [
     'aisaaskit',
     version,
@@ -32,7 +34,7 @@ export const packages = [
   [
     '@aisaaskit/kit',
     version,
-    'Compose AI routing, agent sessions, storage, identity and billing.',
+    'Compose AI routing, agent sessions, hosted MCP, storage, identity and billing.',
   ],
   [
     '@aisaaskit/core',
@@ -54,7 +56,8 @@ export const packages = [
   version,
   purpose,
 }))
-export const links = [
+
+export const links: RelatedLinkItem[] = [
   ['/docs', 'Quickstart', 'Equip a coding agent or run the CLI locally.'],
   [
     '/docs/workflows',
@@ -65,10 +68,10 @@ export const links = [
   [
     '/docs/kit',
     'Kit runtime',
-    'Portable SQL, storage, AI, tracking, managed modules and React UI primitives.',
+    'Portable SQL, storage, AI, Hosted MCP, tracking, managed modules and React 19 UI.',
   ],
-  ['/docs/agent', 'Agents & sandbox', 'Stream runs and approve tool calls.'],
-  ['/docs/evals', 'Evals & delivery', 'Test behavior before a release.'],
+  ['/docs/agent', 'Agents & sandbox', 'Stream runs, approve tools, hot-reload capabilities and bill compute.'],
+  ['/docs/evals', 'Evals & delivery', 'Canary evals, Console scorecards, Golden Cases and releases.'],
   [
     '/docs/growth',
     'Growth & evolution',
@@ -77,6 +80,7 @@ export const links = [
   ['/packages', 'Packages', 'Browse npm modules and coding skills.'],
   ['/playground', 'Playground', 'Configure an agent in your browser.'],
 ].map(([href, title, description]) => ({ href, title, description }))
+
 export const skills = [
   [
     'aisaas-site-discovery',
@@ -124,7 +128,8 @@ export const skills = [
     'Diagnose LoopLog regressions, replay single-variable workflow edits and require human promotion.',
   ],
 ] as const
-export const faq = [
+
+export const faq: FaqItem[] = [
   {
     question: 'Do I need an API key to get started?',
     answer:
@@ -138,7 +143,7 @@ export const faq = [
   {
     question: 'When do I need the sandbox runner?',
     answer:
-      'Use it when an agent needs to run shell commands. File tools can use WorkspaceFS directly. For untrusted execution, configure Linux bubblewrap explicitly and disable networking on the runner.',
+      'Use it when an agent needs to run shell commands. File tools can use WorkspaceFS directly. For public multi-tenant production, prefer microVM isolation via Cloudflare Containers or E2B with lazySandbox; for local dev or single-tenant hosts, configure Linux bubblewrap and disable networking on sandbox-runner.',
   },
   {
     question: 'Can a coding agent deploy to production on its own?',

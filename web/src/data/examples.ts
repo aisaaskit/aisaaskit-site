@@ -7,7 +7,7 @@ import {
   verify,
   deploy,
   qa,
-} from '../../../public/js/builder.js'
+} from '../../../shared/builder.js'
 
 export const equip = `${install}
 aisaaskit skill install --global --agent claude
@@ -30,6 +30,7 @@ import {
 import {
   createHttpSandboxAdapter,
   createSandboxTools,
+  sandboxUsageToCostRecord,
 } from '@aisaaskit/kit/sandbox'
 
 const summarizeTool = defineAgentTool({
@@ -56,6 +57,7 @@ const agent = createAgentLoop({
     ...createSandboxTools(sandbox, {
       network: 'off',
       requireExecApproval: true,
+      onUsage: (u) => forwardCost(sandboxUsageToCostRecord(u, { projectId, env: 'production', actorKey: actorId })),
     }),
   ],
   maxSteps: 10,
@@ -65,12 +67,14 @@ const agent = createAgentLoop({
 export const handleAgent = createAgentHttpHandler(agent, {
   basePath: '/api/agent',
   defaultStream: true,
+  lazySandbox: true,
   resolveActorKey: () => actorId,
 })`
 
 export const runtimeSdk = `import { Hono } from 'hono'
 import { createCloudflareD1Adapter } from '@aisaaskit/kit/adapters'
 import { createDynamicAiRouter } from '@aisaaskit/kit/ai'
+import { createDynamicAgentCapabilities } from '@aisaaskit/kit/agent-skills'
 import { createTrackingRoutes } from '@aisaaskit/kit/tracking'
 import { tracking } from '../shared/tracking'
 
@@ -82,18 +86,24 @@ createTrackingRoutes(app, {
   events: tracking.events,
 })
 
-// Dynamic per-site AI routing backed by Control Plane + local fallback
+// Dynamic per-site AI routing + Console-registered Skills/MCP/Sandbox policy
 export function makeRuntime(env: Env) {
   const db = createCloudflareD1Adapter(env.DB)
   const router = createDynamicAiRouter({
     projectId: 'my-app',
+    environment: 'production',
     env,
     defaultRoute: {
       primary: { model: 'openai/gpt-4.1-mini' },
       fallbacks: [{ model: 'anthropic/claude-sonnet-4' }],
     },
   })
-  return { db, router }
+  const capabilities = createDynamicAgentCapabilities({
+    projectId: 'my-app',
+    environment: 'production',
+    env,
+  })
+  return { db, router, capabilities }
 }`
 
 export const growthCli = `aisaaskit growth sync status --env production --json
@@ -104,12 +114,12 @@ aisaaskit qa seo --json`
 
 export const quick = install + '\n' + init + '\ncd my-app\npnpm install\npnpm dev'
 export const mount = baseline + '\naisaaskit project add agent --json\n' + verify
-export const sandbox = `aisaaskit project add agent --with-sandbox --json
+export const sandbox = `aisaaskit project add agent --with-sandbox --sandbox-provider e2b --json
 # Local dev / CI / single-tenant runner (Linux with bubblewrap):
 npm i -g @aisaaskit/sandbox-runner
 SANDBOX_ISOLATION=bwrap SANDBOX_DISABLE_NETWORK=true aisaas-sandbox-runner`
 
-export const examples = [
+export const examples: ReadonlyArray<readonly [string, string, string]> = [
   [
     'Equip Coding Agent',
     equip,
@@ -118,12 +128,12 @@ export const examples = [
   [
     'Agent + Sandbox (SDK)',
     agentSdk,
-    'Portable Web-Standard Request/Response handler with approval-gated tools, maxCostUsd caps and Linux bwrap sandbox isolation.',
+    'Portable Web-Standard Request/Response handler with approval-gated tools, maxCostUsd caps, lazySandbox lifecycle and per-second compute telemetry.',
   ],
   [
     'Edge Runtime + Tracking (SDK)',
     runtimeSdk,
-    'Swap D1 for Node SQLite, PostgreSQL or MySQL via SqlDatabaseAdapter; route AI dynamically and isolate ?utm_source=qa traffic automatically.',
+    'Swap D1 for Node SQLite, PostgreSQL or MySQL via SqlDatabaseAdapter; hot-reload AI routing & capabilities from Console and isolate ?utm_source=qa traffic automatically.',
   ],
   [
     'Discover & Scaffold (CLI)',

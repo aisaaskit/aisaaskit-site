@@ -1,0 +1,264 @@
+import { z } from 'zod'
+import {
+  createHonoMcpRoute,
+  renderMcpServerCard,
+  type McpServerConfig,
+} from '@aisaaskit/kit/mcp-server'
+import {
+  forwardEventsToDashboard,
+  type ServiceBindingFetcher,
+} from '@aisaaskit/kit/analytics'
+import { classifyTraffic, normalizeRuntimeEnv } from '@aisaaskit/kit/tracking'
+import { build } from '../shared/builder.js'
+import { faq, links, packages, skills, version } from '../web/src/data/landing.js'
+
+export interface McpEnvBindings {
+  ENVIRONMENT?: string
+  AISAAS_DASHBOARD_URL?: string
+  AISAAS_DASHBOARD_TOKEN?: string
+  DASHBOARD_API_TOKEN?: string
+  DASHBOARD?: ServiceBindingFetcher
+}
+
+const DOC_INDEX = [
+  ...links.map((l) => ({
+    title: l.title,
+    url: `https://aisaaskit.app${l.href}`,
+    summary: l.description,
+    kind: 'page' as const,
+  })),
+  ...skills.map(([name, level, desc]) => ({
+    title: `${name} (${level})`,
+    url: 'https://aisaaskit.app/docs/workflows#skills-matrix',
+    summary: desc,
+    kind: 'skill' as const,
+  })),
+  ...faq.map((item) => ({
+    title: item.question,
+    url: 'https://aisaaskit.app/#faq',
+    summary: item.answer,
+    kind: 'faq' as const,
+  })),
+]
+
+const searchDocsInput = z.object({
+  query: z.string().trim().min(1).max(120),
+  limit: z.number().int().min(1).max(15).optional(),
+})
+
+const generateSetupInput = z.object({
+  project: z.string().trim().min(1).max(40).default('my-app'),
+  sandbox: z.boolean().default(false),
+  sandboxProvider: z.enum(['auto', 'e2b', 'cloudflare', 'http']).default('auto'),
+  storage: z.enum(['r2', 'd1', 'memory']).default('r2'),
+  maxSteps: z.number().int().min(1).max(50).default(10),
+  maxCostUsd: z.number().min(0.01).max(10).default(0.25),
+  includeRelease: z.boolean().default(false),
+})
+
+export const aisaaskitMcpConfig: McpServerConfig<McpEnvBindings> = {
+  name: 'aisaaskit-docs',
+  version,
+  title: 'AISaaS Kit Documentation & Scaffolder MCP',
+  description:
+    'Read-only MCP server for searching AISaaS Kit v0.3 documentation, listing published npm packages & official skills, and generating verified tool-first agent setup commands.',
+  websiteUrl: 'https://aisaaskit.app',
+  docsUrl: 'https://aisaaskit.app/docs',
+  endpoint: 'https://aisaaskit.app/mcp',
+  instructions:
+    'Use search_docs to find CLI/SDK guidance, list_packages to inspect published npm modules and official skills, or generate_agent_setup to produce safe one-command-per-line setup scripts.',
+  tools: [
+    {
+      name: 'search_docs',
+      description: 'Search AISaaS Kit docs pages, 9 official skills, and FAQs by keyword.',
+      access: 'public',
+      inputSchema: {
+        type: 'object',
+        required: ['query'],
+        properties: {
+          query: {
+            type: 'string',
+            description: 'Keyword or phrase to search across AISaaS Kit docs, skills and FAQs',
+          },
+          limit: {
+            type: 'integer',
+            minimum: 1,
+            maximum: 15,
+            description: 'Maximum results to return (default 6)',
+          },
+        },
+      },
+      annotations: { readOnlyHint: true, openWorldHint: false, idempotentHint: true },
+      execute: async (args) => {
+        const parsed = searchDocsInput.parse(args)
+        const terms = parsed.query.toLowerCase().split(/\s+/).filter(Boolean)
+        const scored = DOC_INDEX.map((entry) => {
+          const hay = `${entry.title} ${entry.summary} ${entry.url}`.toLowerCase()
+          const hits = terms.reduce((acc, t) => acc + (hay.includes(t) ? 1 : 0), 0)
+          return { entry, hits }
+        })
+          .filter((s) => s.hits > 0)
+          .sort((a, b) => b.hits - a.hits)
+          .slice(0, parsed.limit ?? 6)
+          .map((s) => s.entry)
+
+        return {
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify(
+                { version, query: parsed.query, count: scored.length, results: scored },
+                null,
+                2,
+              ),
+            },
+          ],
+          structuredContent: { version, query: parsed.query, count: scored.length, results: scored },
+        }
+      },
+    },
+    {
+      name: 'list_packages',
+      description: 'List published AISaaS Kit npm packages and all 9 official L1–L4 coding-agent skills.',
+      access: 'public',
+      inputSchema: {
+        type: 'object',
+        properties: {},
+      },
+      annotations: { readOnlyHint: true, openWorldHint: false, idempotentHint: true },
+      execute: async () => {
+        const payload = {
+          version,
+          packages,
+          skills: skills.map(([name, level, summary]) => ({ name, level, summary })),
+        }
+        return {
+          content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }],
+          structuredContent: payload,
+        }
+      },
+    },
+    {
+      name: 'generate_agent_setup',
+      description:
+        'Generate verified one-command-per-line CLI setup commands and server/agent.ts snippets for a tool-first app.',
+      access: 'public',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          project: { type: 'string', description: 'Lowercase hyphenated project slug (default: my-app)' },
+          sandbox: { type: 'boolean', description: 'Include isolated sandbox shell tools (default: false)' },
+          sandboxProvider: {
+            type: 'string',
+            enum: ['auto', 'e2b', 'cloudflare', 'http'],
+            description: 'Sandbox runtime adapter (default: auto)',
+          },
+          storage: {
+            type: 'string',
+            enum: ['r2', 'd1', 'memory'],
+            description: 'WorkspaceFS backend (default: r2)',
+          },
+          maxSteps: { type: 'integer', minimum: 1, maximum: 50 },
+          maxCostUsd: { type: 'number', minimum: 0.01, maximum: 10 },
+          includeRelease: { type: 'boolean' },
+        },
+      },
+      annotations: { readOnlyHint: true, openWorldHint: false, idempotentHint: true },
+      execute: async (args) => {
+        const parsed = generateSetupInput.parse(args)
+        const out = build(
+          parsed.project,
+          parsed.sandbox,
+          parsed.maxSteps,
+          parsed.maxCostUsd,
+          parsed.includeRelease,
+          parsed.storage,
+          parsed.sandboxProvider,
+        )
+        const payload = { version, ...out }
+        return {
+          content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }],
+          structuredContent: payload,
+        }
+      },
+    },
+  ],
+  resources: [
+    {
+      uri: 'https://aisaaskit.app/SKILL.md',
+      name: 'AISaaS Kit Coding Agent SKILL.md',
+      description: 'Primary machine-readable workflow guide for coding agents using aisaaskit.',
+      mimeType: 'text/markdown',
+    },
+    {
+      uri: 'https://aisaaskit.app/llms.txt',
+      name: 'AISaaS Kit llms.txt',
+      description: 'Concise documentation index for LLMs and answer engines.',
+      mimeType: 'text/plain',
+    },
+  ],
+  onTelemetry: async (event, ctx) => {
+    const env = ctx.runtime
+    const token = (env?.AISAAS_DASHBOARD_TOKEN ?? env?.DASHBOARD_API_TOKEN ?? '').trim()
+    if (!token || (!env?.DASHBOARD && !env?.AISAAS_DASHBOARD_URL)) return
+    const targetEnv = normalizeRuntimeEnv(env.ENVIRONMENT)
+    const eventName = event.kind === 'handshake' ? 'mcp_handshake' : 'mcp_tool_call'
+    const actor =
+      event.kind === 'tool_call' && event.actorKey ? event.actorKey : `mcp:${event.requestId}`
+    const qa = classifyTraffic(ctx.request, { visitor_id: actor })
+    const work = forwardEventsToDashboard(
+      [
+        {
+          schema_version: '1',
+          event_id: `mcp_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
+          project_id: 'aisaaskit',
+          env: targetEnv,
+          event_name: eventName,
+          path: '/mcp',
+          actor_key: actor,
+          visitor_id: actor,
+          is_internal: qa.is_internal,
+          traffic: qa.traffic,
+          occurred_at: new Date().toISOString(),
+          props: {
+            channel: 'mcp',
+            kind: event.kind,
+            ok: event.ok,
+            status: event.status,
+            latency_ms: event.latencyMs,
+            ...(event.kind === 'tool_call'
+              ? { tool_name: event.tool, is_error: event.isError, auth_mode: event.authMode }
+              : { method: event.method, protocol_version: event.protocolVersion ?? null }),
+          },
+        },
+      ],
+      {
+        projectId: 'aisaaskit',
+        env: targetEnv,
+        token,
+        ...(env.AISAAS_DASHBOARD_URL ? { dashboardUrl: env.AISAAS_DASHBOARD_URL } : {}),
+        ...(env.DASHBOARD ? { serviceBinding: env.DASHBOARD } : {}),
+      },
+    ).catch(() => undefined)
+    ctx.executionCtx?.waitUntil?.(work)
+  },
+}
+
+export const handleMcpRequest = createHonoMcpRoute<McpEnvBindings>(aisaaskitMcpConfig)
+
+export function getMcpServerCard() {
+  return renderMcpServerCard({
+    name: aisaaskitMcpConfig.name,
+    version,
+    title: aisaaskitMcpConfig.title,
+    description: aisaaskitMcpConfig.description,
+    endpoint: 'https://aisaaskit.app/mcp',
+    websiteUrl: 'https://aisaaskit.app',
+    docsUrl: 'https://aisaaskit.app/docs',
+    tools: aisaaskitMcpConfig.tools.map((t) => ({
+      name: t.name,
+      description: t.description,
+      access: t.access ?? 'public',
+    })),
+  })
+}

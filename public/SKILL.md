@@ -1,9 +1,9 @@
 ---
 name: aisaaskit
-description: Discover, scaffold a React 19 + Vite + Tailwind CSS v4 + Hono app, wire an approval-gated agent, verify contracts, run evals, deploy to sandbox, attribute distribution and evolve workflows with aisaaskit v0.3.11 and AISaaS Console.
+description: Discover, scaffold a React 19 + Vite + Tailwind CSS v4 + Hono app, wire an approval-gated agent, register runtime Skills/MCP/Sandbox policy, verify contracts, run evals, deploy to sandbox, attribute distribution and evolve workflows with aisaaskit v0.3.19 and AISaaS Console.
 ---
 
-# AISaaS Kit for coding agents (v0.3.11)
+# AISaaS Kit for coding agents (v0.3.19)
 
 Use Node.js 24, npm, pnpm and Git. Run one command per line — never chain multiple commands onto a single line. Inspect JSON `ok`, `status`, `verdict` and `error.exit_code` (`0..9`) after each step. Stop immediately on any error, failed gate or inconclusive verdict.
 
@@ -64,6 +64,7 @@ pnpm typecheck
 pnpm test
 pnpm build
 aisaaskit ai eval run --json
+aisaaskit ai eval run --env sandbox --push --json
 aisaaskit project graph diff .aisaas/base.json --json
 aisaaskit project verify --json
 aisaaskit qa seo --json
@@ -83,6 +84,8 @@ aisaaskit workspace list --json
 aisaaskit console status --json
 aisaaskit ai gateways list --json
 aisaaskit ai routing show --project my-app --env sandbox --json
+aisaaskit ai capabilities show --project my-app --env sandbox --json
+aisaaskit ai sandbox costs --project my-app --env production --json
 ```
 
 ## 6. Reviewed sandbox release & failure triage
