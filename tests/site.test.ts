@@ -106,7 +106,7 @@ describe('CLI builder', () => {
 })
 describe('published contracts', () => {
   it('uses the public package set and exit codes', () => {
-    expect(version).toBe('0.3.10')
+    expect(version).toBe('0.3.11')
     for (const name of ['core', 'kit']) {
       const installed = JSON.parse(
         readFileSync(
@@ -143,7 +143,7 @@ describe('published contracts', () => {
     expect(skillDoc).toContain('aisaaskit project init')
     expect(skillDoc).toContain('aisaaskit ai eval run --json')
     expect(skillDoc).toContain('--project my-app')
-    expect(skillDoc).toContain('v0.3.10')
+    expect(skillDoc).toContain('v0.3.11')
     expect(skillDoc).toContain('aisaaskit schema env.diff --compact --json')
     expect(skillDoc).toContain('aisaaskit ai sandbox verify')
     expect(skillDoc).toContain('aisaaskit qa mcp')
@@ -154,7 +154,7 @@ describe('published contracts', () => {
     expect(skillDoc).not.toContain('AgentChat.astro')
     expect(skillDoc).not.toMatch(/```sh[\s\S]*?&&[\s\S]*?```/)
     const llmsDoc = readFileSync('public/llms.txt', 'utf8')
-    expect(llmsDoc).toContain('v0.3.10')
+    expect(llmsDoc).toContain('v0.3.11')
     expect(llmsDoc).toContain('ai sandbox verify')
     expect(llmsDoc).toContain('qa mcp')
     expect(llmsDoc).toContain('React 19')
