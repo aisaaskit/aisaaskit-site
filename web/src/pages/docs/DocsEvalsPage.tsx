@@ -1,5 +1,6 @@
 import React from 'react'
 import { deploy, evaluate, qa } from '../../../../shared/builder.js'
+import { AnswerCard } from '../../components/AnswerCard.js'
 import { Code } from '../../components/Code.js'
 import { DocsLayout } from '../../components/DocsLayout.js'
 import { ResponsivePicture } from '../../components/ResponsivePicture.js'
@@ -15,6 +16,14 @@ export function DocsEvalsPage() {
           'Canary-gated LLM judges and headless Chromium walkthroughs verify releases before promotion.',
       }}
     >
+      <AnswerCard
+        id="evals-short-answer"
+        variant="capsule"
+        eyebrow="Short answer · Verification gates"
+        heading="Canary evals + Playwright walkthroughs before production"
+        leadLabel="Short answer:"
+        summary="Before promoting a Cloudflare Workers release, AISaaS Kit runs scripted and LLM-judged canary evaluations (aisaaskit ai eval run --push), 15-rule static SEO/GEO audits (qa seo), sitemap smoke checks (qa smoke --sitemap) and headless Playwright desktop/mobile browser walkthroughs (qa walkthrough --browser) with automatic ?utm_source=qa traffic isolation."
+      />
       <h2>Run a local suite</h2>
       <p>
         After <code>project add agent</code>, inspect <code>tests/agent.eval.ts</code>
@@ -96,8 +105,9 @@ export function DocsEvalsPage() {
         Smoke checks inspect live HTTP, HTML, canonicals and FAQ JSON-LD parity (add{' '}
         <code>--sitemap</code> to cover every published URL in{' '}
         <code>sitemap.xml</code>, and run <code>aisaaskit qa mcp</code> to verify
-        Hosted MCP Streamable HTTP JSON-RPC 2.0 endpoints). A walkthrough opens
-        Chromium and checks page errors, layout and mobile overflow. Add{' '}
+        Hosted MCP Streamable HTTP JSON-RPC 2.0 endpoints). A Playwright
+        walkthrough opens headless Chromium and checks page errors, Axe
+        accessibility, layout and mobile overflow. Add{' '}
         <code>--journey tests/business.mjs</code> for project-specific interactions.
         Isolate QA traffic using <code>utm_source=qa</code> and the{' '}
         <code>X-AISaaS-QA: 1</code> header.

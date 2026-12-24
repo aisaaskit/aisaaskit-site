@@ -1,4 +1,5 @@
 import React from 'react'
+import { AnswerCard } from '../../components/AnswerCard.js'
 import { Code } from '../../components/Code.js'
 import { DocsLayout } from '../../components/DocsLayout.js'
 import { version } from '../../data/landing.js'
@@ -14,6 +15,14 @@ export function DocsKitPage() {
           'Hot-swappable SQL, storage, AI router, Hosted MCP and identity adapters behind one portable Web-Standard runtime.',
       }}
     >
+      <AnswerCard
+        id="kit-short-answer"
+        variant="capsule"
+        eyebrow="Short answer · TypeScript SDK"
+        heading="Portable Cloudflare Workers + D1 AI SaaS runtime"
+        leadLabel="Short answer:"
+        summary="@aisaaskit/kit is a Web-Standard TypeScript SDK for building multi-tenant AI SaaS on Cloudflare Workers, D1 and R2 (plus swappable PostgreSQL, MySQL, Node SQLite and S3 adapters). It bundles verified Paddle & Stripe webhook billing, defineEntitlements quotas, dynamic multi-gateway AI routing with per-run maxCostUsd guardrails, Hosted MCP, first-party /e tracking and React 19 SSR edge SEO/GEO injection."
+      />
       <Code code="npm i @aisaaskit/kit @aisaaskit/core" />
       <p>
         <code>@aisaaskit/kit</code> is built on portable Web-Standard{' '}
@@ -198,16 +207,39 @@ aisaaskit project verify --json`}
         </div>
       </dl>
 
-      <h2>Identity, billing &amp; extractors</h2>
+      <h2 id="billing-guardrails">
+        Multi-tenant Paddle &amp; Stripe billing + AI cost guardrails
+      </h2>
       <p>
         Use <code>@aisaaskit/kit/auth</code> for session and API-key utilities or{' '}
         <code>@aisaaskit/kit/auth-bridge</code> for verified Better Auth, Clerk,
         Supabase and JWT identities. In <code>@aisaaskit/kit/billing</code> and{' '}
-        <code>@aisaaskit/kit/commerce</code>, verify Stripe or Paddle webhooks
-        before updating access, and define plan limits with{' '}
-        <code>defineEntitlements</code> from <code>@aisaaskit/kit/entitlements</code>
-        .
+        <code>@aisaaskit/kit/commerce</code>, verify Paddle or Stripe webhook
+        signatures idempotently into Cloudflare D1 (or PostgreSQL/MySQL) before
+        granting access, and enforce per-plan seat or usage quotas with{' '}
+        <code>defineEntitlements</code> from{' '}
+        <code>@aisaaskit/kit/entitlements</code>. Pair plan quotas with{' '}
+        <code>maxCostUsd</code> and <code>maxSteps</code> inside{' '}
+        <code>createAgentLoop</code> plus dynamic model routing in{' '}
+        <code>createDynamicAiRouter</code> so a single tenant cannot trigger
+        unbounded LLM or sandbox spend on Cloudflare Workers.
       </p>
+      <Code
+        label="billing-guardrails.ts"
+        code={`import { defineEntitlements } from '@aisaaskit/kit/entitlements'
+import { createDynamicAiRouter } from '@aisaaskit/kit/ai'
+
+export const plans = defineEntitlements({
+  free: { monthlyRuns: 20, maxCostUsdPerRun: 0.05 },
+  pro: { monthlyRuns: 500, maxCostUsdPerRun: 0.25 },
+})
+
+export const router = createDynamicAiRouter({
+  projectId: 'my-app',
+  env: 'production',
+  fallbackModel: 'gpt-4o-mini',
+})`}
+      />
       <p>
         Pass <code>--with extractors</code> to <code>project init</code> (or install{' '}
         <code>@aisaaskit/extractors</code>) to ingest video, transcripts, comments

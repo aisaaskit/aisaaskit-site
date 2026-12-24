@@ -1,5 +1,6 @@
 import React from 'react'
 import { baseline, createCmd, install, verify } from '../../../../shared/builder.js'
+import { AnswerCard } from '../../components/AnswerCard.js'
 import { Code } from '../../components/Code.js'
 import { DocsLayout } from '../../components/DocsLayout.js'
 
@@ -17,6 +18,14 @@ export function DocsIndexPage() {
           'Equip skills + MCP once, then drive scaffold, verify, eval and sandbox delivery via JSON CLI contracts.',
       }}
     >
+      <AnswerCard
+        id="quickstart-short-answer"
+        variant="capsule"
+        eyebrow="Short answer · Coding-agent starter kit"
+        heading="Scaffold a Cloudflare Workers + D1 AI SaaS in 3 steps"
+        leadLabel="Short answer:"
+        summary="Install the aisaaskit CLI (npm i -g aisaaskit), register the 9 official L1–L4 workflow skills plus read-only MCP config for Claude Code, Codex, Cursor or Antigravity, and run npm create aisaaskit@latest my-app to scaffold a React 19 + TypeScript + Vite + Tailwind v4 + Hono app on Cloudflare Workers, D1 and R2 with built-in billing, AI guardrails and Playwright QA."
+      />
       <h2>Recommended path: with a coding agent</h2>
       <p>
         AISaaS Kit is designed for coding agents first. Every CLI command returns

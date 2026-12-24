@@ -1,5 +1,6 @@
 import React from 'react'
 import { EXIT_CODES } from '@aisaaskit/core/contracts'
+import { AnswerCard } from '../../components/AnswerCard.js'
 import { Code } from '../../components/Code.js'
 import { DocsLayout } from '../../components/DocsLayout.js'
 import { version } from '../../data/landing.js'
@@ -28,6 +29,14 @@ export function DocsCliPage() {
           'Progressive schema discovery across the 12+3 CLI service taxonomy with strict exit codes 0..9.',
       }}
     >
+      <AnswerCard
+        id="cli-short-answer"
+        variant="capsule"
+        eyebrow="Short answer · Agent-first CLI"
+        heading="Structured JSON CLI with built-in SEO/GEO and Playwright QA"
+        leadLabel="Short answer:"
+        summary="The aisaaskit CLI exposes 12+3 command domains with progressive schema discovery (schema --json), deterministic exit codes 0..9, built-in 15-rule SEO/GEO auditing (aisaaskit qa seo), headless Playwright/Chromium browser walkthroughs (aisaaskit qa walkthrough --browser with ?utm_source=qa isolation) and human-gated Cloudflare Workers deployment plans."
+      />
       <h2>Discover a command</h2>
       <p>
         Start at the service list. Narrow the query to a domain and then a command.
@@ -120,11 +129,12 @@ export function DocsCliPage() {
         }
       />
 
-      <h3>Investigate failures</h3>
+      <h3>Investigate failures &amp; run Playwright walkthroughs</h3>
       <p>
-        For a linked sandbox, group failures from logs. To inspect specific pages,
-        pass comma-separated paths to <code>--routes</code> instead of scanning the
-        entire site.
+        For a linked sandbox, group failures from logs. To inspect specific pages
+        in headless Playwright/Chromium (desktop 1280px and mobile 390px with
+        automatic <code>?utm_source=qa</code> isolation), pass comma-separated
+        paths to <code>--routes</code> instead of scanning the entire site.
       </p>
       <Code
         code={

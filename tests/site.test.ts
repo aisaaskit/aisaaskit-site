@@ -15,6 +15,7 @@ import {
 } from '../shared/builder.js'
 import { faq, links, packages, skills, version } from '../web/src/data/landing'
 import { examples } from '../web/src/data/examples'
+import { PRERENDER_ROUTES, ROUTE_META, renderRouteHeadHtml } from '../web/src/lib/seo'
 import { buildFaqPageJsonLd } from '@aisaaskit/kit/seo'
 import { EXIT_CODES } from '@aisaaskit/core/contracts'
 
@@ -174,12 +175,48 @@ describe('published contracts', () => {
     expect(llmsDoc).not.toContain('AgentChat.astro')
   })
   it('keeps FAQ markup in sync', () => {
+    expect(faq.length).toBeGreaterThanOrEqual(8)
     expect(buildFaqPageJsonLd(faq).mainEntity).toEqual(
       faq.map((f) => ({
         '@type': 'Question',
         name: f.question,
         acceptedAnswer: { '@type': 'Answer', text: f.answer },
       })),
+    )
+  })
+  it('enforces GEO metadata, JSON-LD, AI crawler policy and ownership verification files', () => {
+    for (const route of PRERENDER_ROUTES) {
+      const meta = ROUTE_META[route]
+      expect(meta.title.length, `${route} title length`).toBeLessThanOrEqual(60)
+      expect(meta.description.length, `${route} desc min`).toBeGreaterThanOrEqual(50)
+      expect(meta.description.length, `${route} desc max`).toBeLessThanOrEqual(160)
+      const head = renderRouteHeadHtml(route)
+      expect(head).toContain('application/ld+json')
+      expect(head).toContain('"@type":"Organization"')
+      if (route !== '/404') {
+        expect(head).toContain('"@type":"BreadcrumbList"')
+      }
+      if (route === '/') {
+        expect(head).toContain('"@type":"SoftwareApplication"')
+        expect(head).toContain('"featureList"')
+      }
+    }
+    const robots = readFileSync('public/robots.txt', 'utf8')
+    for (const bot of [
+      'GPTBot',
+      'OAI-SearchBot',
+      'ChatGPT-User',
+      'ClaudeBot',
+      'PerplexityBot',
+      'Google-Extended',
+    ]) {
+      expect(robots).toContain(`User-agent: ${bot}`)
+    }
+    const sitemap = readFileSync('public/sitemap.xml', 'utf8')
+    expect(sitemap).toContain('<lastmod>2026-12-24</lastmod>')
+    expect(readFileSync('public/BingSiteAuth.xml', 'utf8')).toContain('<users>')
+    expect(readFileSync('public/googledc34aa1bb7638284.html', 'utf8')).toContain(
+      'google-site-verification',
     )
   })
   it.each(['local', 'sandbox', 'production'])(

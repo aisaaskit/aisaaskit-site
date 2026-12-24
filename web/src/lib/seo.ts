@@ -5,6 +5,7 @@ export interface RouteMeta {
   path: string
   title: string
   description: string
+  breadcrumbLabel?: string
   canonicalUrl?: string
   noindex?: boolean
 }
@@ -12,64 +13,74 @@ export interface RouteMeta {
 export const ROUTE_META: Record<string, RouteMeta> = {
   '/': {
     path: '/',
-    title: 'AISaaS Kit — Build AI SaaS at the edge',
+    title: 'AISaaS Kit — TypeScript AI SaaS Kit for Cloudflare Workers',
     description:
-      'Coding-agent-first TypeScript SDK, CLI and Control Plane to discover, build, evaluate, deploy and evolve AI SaaS apps on a portable Web-Standard stack.',
+      'Coding-agent-first TypeScript SDK, CLI and Control Plane for Cloudflare Workers + D1: Paddle billing, AI cost guardrails, SEO/GEO and Playwright QA.',
+    breadcrumbLabel: 'Home',
     canonicalUrl: 'https://aisaaskit.app/',
   },
   '/docs': {
     path: '/docs',
-    title: 'Quickstart — AISaaS Kit docs',
+    title: 'Quickstart — Cloudflare Workers AI SaaS Kit Docs',
     description:
-      'Equip Claude Code, Codex, Cursor or Antigravity with AISaaS Kit in three steps, or run the CLI manually for local development.',
+      'Equip Claude Code, Codex, Cursor or Antigravity with AISaaS Kit in three steps, or scaffold a Cloudflare Workers + D1 React 19 + Hono SaaS app locally.',
+    breadcrumbLabel: 'Quickstart',
   },
   '/docs/workflows': {
     path: '/docs/workflows',
-    title: 'Agent workflows — AISaaS Kit docs',
+    title: 'Agent Workflows & 9 Skills — AISaaS Kit Docs',
     description:
-      'Seven ready-to-copy prompt recipes, human-vs-agent approval guardrails and all nine official skills for building and operating AI SaaS with a coding agent.',
+      'Seven copy-paste coding-agent workflows, approval guardrails and 9 L1–L4 skills for building, testing and operating Cloudflare Workers + D1 AI SaaS apps.',
+    breadcrumbLabel: 'Agent workflows',
   },
   '/docs/cli': {
     path: '/docs/cli',
-    title: 'CLI reference — AISaaS Kit docs',
+    title: 'CLI Reference & Playwright QA — AISaaS Kit Docs',
     description:
-      'Discover commands from the installed CLI, inspect their effects and handle JSON results in a shell or coding agent.',
+      'AISaaS CLI reference: progressive JSON schemas, exit codes 0..9, 15-rule SEO/GEO audit (qa seo), Playwright walkthroughs, env diff and plan-gated deploys.',
+    breadcrumbLabel: 'CLI reference',
   },
   '/docs/kit': {
     path: '/docs/kit',
-    title: 'Kit runtime — AISaaS Kit docs',
+    title: 'Kit SDK: D1, Paddle & AI Guardrails — AISaaS Kit',
     description:
-      'Portable Web-Standard TypeScript runtime with swappable SQL, R2/S3 storage, AI routing, Hosted MCP, first-party tracking, React 19 UI primitives and edge SEO/GEO.',
+      'Portable Web-Standard TypeScript SDK (@aisaaskit/kit): Cloudflare D1/PG/R2 adapters, Paddle and Stripe billing, AI cost guardrails, Hosted MCP and edge SEO.',
+    breadcrumbLabel: 'Kit runtime',
   },
   '/docs/agent': {
     path: '/docs/agent',
-    title: 'Agents & sandbox — AISaaS Kit docs',
+    title: 'Agents, Approval & Sandbox — AISaaS Kit Docs',
     description:
-      'Add a stateful agent to a tool-first app. Stream model and tool events, pause sensitive actions for review and return generated files to their owner.',
+      'Build stateful multi-tenant AI agents on Cloudflare Workers with Protocol v2 SSE, tool approvals, E2B/Container sandboxes and per-run USD cost ceilings.',
+    breadcrumbLabel: 'Agents & sandbox',
   },
   '/docs/evals': {
     path: '/docs/evals',
-    title: 'Evals & delivery — AISaaS Kit docs',
+    title: 'Evals, Playwright QA & Console — AISaaS Kit Docs',
     description:
-      'Check an agent against a repeatable suite, inspect the judge and verify the deployed application in a real browser.',
+      'Run canary-gated agent evals, headless Playwright browser walkthroughs, Hosted MCP verification and review Console /quality scorecards before production.',
+    breadcrumbLabel: 'Evals & delivery',
   },
   '/docs/growth': {
     path: '/docs/growth',
-    title: 'Growth & evolution — AISaaS Kit docs',
+    title: 'AI Unit Economics & GEO Growth — AISaaS Kit Docs',
     description:
-      'Diagnose multi-site funnels with blind-spot disclosure, run bounded experiments, attribute promotion channels and evolve workflows via blind replay.',
+      'Track 4-layer AI unit economics (LLM + sandbox vs revenue), first-party conversion funnels, 15-rule SEO/GEO audits, IndexNow and L1–L4 evolution loops.',
+    breadcrumbLabel: 'Growth & evolution',
   },
   '/packages': {
     path: '/packages',
-    title: 'Packages and agent skills — AISaaS Kit',
+    title: 'npm Packages & Coding-Agent Skills — AISaaS Kit',
     description:
-      'Install the AISaaS CLI, Kit runtime, core contracts, sandbox runner and extractors. Find the coding agent skills for each delivery task.',
+      'Install aisaaskit, create-aisaaskit, @aisaaskit/kit, @aisaaskit/core, sandbox-runner and extractors plus 9 coding-agent skills for Cloudflare SaaS.',
+    breadcrumbLabel: 'Packages',
   },
   '/playground': {
     path: '/playground',
-    title: 'CLI playground — AISaaS Kit',
+    title: 'Cloudflare Workers AI SaaS Playground — AISaaS Kit',
     description:
-      'Configure an agent, generate CLI commands and copy the matching TypeScript edits for your tool-first project. No API key required.',
+      'Configure a Cloudflare Workers + D1/R2 AI SaaS agent, set USD cost guardrails and copy generated CLI commands and TypeScript code. No API key.',
+    breadcrumbLabel: 'Playground',
   },
   '/404': {
     path: '/404',
@@ -86,6 +97,48 @@ export function getRouteMeta(pathname: string): RouteMeta {
   return ROUTE_META[pathname] ?? ROUTE_META['/404']
 }
 
+function buildBreadcrumbJsonLd(meta: RouteMeta, root: string): Record<string, unknown> | null {
+  if (meta.noindex || meta.path === '/404') return null
+  const items: Array<{ '@type': 'ListItem'; position: number; name: string; item: string }> = [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'AISaaS Kit',
+      item: `${root}/`,
+    },
+  ]
+
+  if (meta.path !== '/') {
+    if (meta.path.startsWith('/docs/')) {
+      items.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Documentation',
+        item: `${root}/docs`,
+      })
+      items.push({
+        '@type': 'ListItem',
+        position: 3,
+        name: meta.breadcrumbLabel ?? meta.title,
+        item: `${root}${meta.path}`,
+      })
+    } else {
+      items.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: meta.breadcrumbLabel ?? meta.title,
+        item: `${root}${meta.path}`,
+      })
+    }
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items,
+  }
+}
+
 export function renderRouteHeadHtml(pathname: string): string {
   const meta = getRouteMeta(pathname)
   const root = 'https://aisaaskit.app'
@@ -96,7 +149,14 @@ export function renderRouteHeadHtml(pathname: string): string {
     name: 'AISaaS Kit',
     url: root,
     logo: root + '/mark.png',
+    description:
+      'Coding-agent-first TypeScript SDK, CLI and multi-tenant Control Plane for building, verifying and evolving AI SaaS applications on Cloudflare Workers, D1 and R2.',
     email: 'support@aisaaskit.app',
+    sameAs: [
+      'https://github.com/aisaaskit',
+      'https://www.npmjs.com/package/aisaaskit',
+      'https://console.aisaaskit.app',
+    ],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'technical support',
@@ -104,6 +164,7 @@ export function renderRouteHeadHtml(pathname: string): string {
     },
   }
   const article = meta.path.startsWith('/docs')
+  const breadcrumb = buildBreadcrumbJsonLd(meta, root)
   return renderPageHeadHtml(
     buildPageHeadMeta({
       title: meta.title,
@@ -116,6 +177,7 @@ export function renderRouteHeadHtml(pathname: string): string {
       ogType: article ? 'article' : 'website',
       jsonLd: [
         org,
+        ...(breadcrumb ? [breadcrumb] : []),
         ...(article
           ? [
               {
@@ -124,7 +186,10 @@ export function renderRouteHeadHtml(pathname: string): string {
                 headline: meta.title,
                 description: meta.description,
                 url: canonicalUrl,
+                mainEntityOfPage: canonicalUrl,
+                dateModified: '2026-12-24',
                 author: org,
+                publisher: org,
               },
             ]
           : meta.path === '/'
@@ -134,10 +199,29 @@ export function renderRouteHeadHtml(pathname: string): string {
                   '@type': 'SoftwareApplication',
                   name: 'AISaaS Kit',
                   applicationCategory: 'DeveloperApplication',
+                  applicationSubCategory: 'AI SaaS Starter Kit & TypeScript SDK',
                   operatingSystem: 'Cross-platform',
+                  runtimePlatform: 'Cloudflare Workers, D1, R2, Node.js',
+                  programmingLanguage: 'TypeScript',
+                  softwareRequirements: 'Node.js 24+, TypeScript 5+',
                   softwareVersion: version,
                   url: root,
                   description: meta.description,
+                  publisher: org,
+                  offers: {
+                    '@type': 'Offer',
+                    price: '0',
+                    priceCurrency: 'USD',
+                    description: 'MIT-licensed TypeScript SDK and CLI packages on npm',
+                  },
+                  featureList: [
+                    'Cloudflare Workers, D1, R2 and portable PostgreSQL/MySQL/S3 Web-Standard adapters',
+                    'Multi-tenant Paddle and Stripe webhook billing with entitlement limits and Better Auth/Clerk/Supabase/JWT bridges',
+                    'Dynamic multi-gateway AI routing with per-run USD cost guardrails (maxCostUsd) and E2B/Cloudflare Containers sandboxes',
+                    'Built-in 15-rule SEO/GEO static audit CLI (aisaaskit qa seo), IndexNow submission and Playwright browser walkthroughs',
+                    'First-party /e conversion funnel tracking and 4-layer AI unit economics (LLM + sandbox compute vs revenue) in AISaaS Console',
+                    'Coding-agent-first CLI with progressive JSON schemas, exit codes 0..9, AppGraph contract diffs and 9 L1–L4 workflow skills',
+                  ],
                 },
               ]
             : []),

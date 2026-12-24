@@ -57,9 +57,107 @@ const TOOLS = [
   ],
 ] as const
 
+const BENCHMARK_COLUMNS = [
+  'AISaaS Kit (Cloudflare Workers + D1 + R2)',
+  'Traditional Boilerplate (Next.js + Vercel + Supabase/Postgres)',
+  'Hand-Rolled / DIY Stack',
+] as const
+
+const BENCHMARK_ROWS = [
+  [
+    'Edge cold start & global latency',
+    'V8 isolates (<10ms cold start) across 300+ Cloudflare PoPs; static React 19 SSR + Hono edge responses.',
+    'Regional serverless Node functions (200–800ms cold starts) plus extra round-trips to a central Postgres region.',
+    'Fast if hand-tuned on Workers, but caching, SSR prerendering and edge headers require manual plumbing.',
+  ],
+  [
+    'Early-stage monthly infra cost',
+    '$0–$5/mo baseline (Workers Paid $5 + generous D1 & R2 free tiers; lazySandbox avoids idle VM charges).',
+    '$45–$120+/mo typical baseline (Vercel Pro $20 + Supabase Pro $25 + Redis/queues + external monitoring).',
+    '$5–$25/mo raw cloud spend, offset by weeks of bespoke auth, webhook and observability maintenance.',
+  ],
+  [
+    'First-paint SSR & SEO/GEO guardrails',
+    'Build-time React 19 SSR + Hono edge meta/JSON-LD + built-in 15-rule `aisaaskit qa seo` and IndexNow CLI.',
+    'Next.js SSR supported, but canonical/FAQ JSON-LD parity, AI crawler policy and GEO audits are manual.',
+    'Custom SSR pipeline with no automated static SEO/GEO verification or structured schema parity checks.',
+  ],
+  [
+    'Multi-tenant billing & auth',
+    'Managed @aisaaskit/kit/commerce (Paddle & Stripe webhooks + defineEntitlements) and Better Auth/Clerk/Supabase/JWT bridges.',
+    'Usually Stripe-only starter templates; Paddle Merchant-of-Record tax handling and seat entitlements are DIY.',
+    'Custom webhook signature verification, idempotency tables and entitlement checks per repository.',
+  ],
+  [
+    'AI cost guardrails & sandbox isolation',
+    'Per-run maxCostUsd & maxSteps caps, 60s dynamic routing, Protocol v2 tool approvals, lazy E2B/CF Containers with per-second billing.',
+    'Basic LLM SDK wrapper; no built-in per-tenant margin caps, approval pause/resume or microVM sandbox billing.',
+    'Ad-hoc token counting and DIY container isolation with high risk of runaway loops or tenant escape.',
+  ],
+  [
+    'Playwright QA & contract checks',
+    'Built-in `qa walkthrough --browser` (Playwright desktop 1280px + mobile 390px + ?utm_source=qa isolation) & AppGraph diffs.',
+    'Manual Playwright config; QA sessions frequently pollute GA4/PostHog funnels without explicit filtering.',
+    'Fragmented integration tests without AppGraph route/API contract diffing or automated visual regression.',
+  ],
+  [
+    'AI unit economics & funnel telemetry',
+    'Same-origin /e conversion funnels + 4-layer unit economics (LLM + sandbox vs. revenue) + negative-margin alerts in Console.',
+    'Third-party analytics (PostHog/GA4) disconnected from OpenAI/Anthropic bills and Stripe/Paddle net revenue.',
+    'Manual SQL joins and spreadsheets across billing exports and LLM provider invoices.',
+  ],
+  [
+    'Coding-agent ops & closed loop',
+    'Progressive `schema --json`, exit codes 0..9, 9 L1–L4 Skills, Hosted /mcp and human-approved production release plans.',
+    'Human-oriented README templates; no structured JSON CLI, canary eval gates or LoopLog evolution pipeline.',
+    'Unstandardized repo scripts that increase coding-agent hallucination and accidental production changes.',
+  ],
+] as const
+
 export function Comparison() {
   return (
     <>
+      <section className="section compare benchmark" id="architecture-benchmark">
+        <div className="eyebrow">Architecture &amp; cost benchmark</div>
+        <h2>Cloudflare Workers + D1 vs. Traditional SaaS Boilerplates</h2>
+        <p className="intro">
+          Short answer: running an AI SaaS on Cloudflare Workers, D1 and R2 with
+          AISaaS Kit cuts early-stage infrastructure cost from $45–$120+/mo to
+          $0–$5/mo, removes serverless Node cold starts, and replaces disconnected
+          glue code with built-in Paddle/Stripe billing, AI spend ceilings,
+          Playwright QA and 4-layer unit economics.
+        </p>
+        <table>
+          <caption>
+            Empirical engineering benchmark comparing AISaaS Kit on Cloudflare
+            Workers + D1 against traditional Next.js/Vercel/Supabase boilerplates
+            and hand-rolled stacks (2026 baseline pricing).
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Dimension</th>
+              {BENCHMARK_COLUMNS.map((label) => (
+                <th key={label} scope="col">
+                  {label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {BENCHMARK_ROWS.map(([dimension, ...cells]) => (
+              <tr key={dimension}>
+                <th scope="row">{dimension}</th>
+                {cells.map((cell, i) => (
+                  <td key={BENCHMARK_COLUMNS[i]}>
+                    <span aria-hidden="true">{BENCHMARK_COLUMNS[i]}</span>
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
       <section className="section compare">
         <div className="eyebrow">Choosing a stack</div>
         <h2>Why AISaaS Kit?</h2>

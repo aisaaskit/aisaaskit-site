@@ -155,4 +155,22 @@ export const faq: FaqItem[] = [
     answer:
       'A surviving canary invalidates the judge. Inspect the assertion and the deliberately failing case before treating the scorecard as release evidence.',
   },
+  {
+    question:
+      'How does AISaaS Kit handle multi-tenant Paddle or Stripe billing and AI cost guardrails on Cloudflare Workers?',
+    answer:
+      'The managed @aisaaskit/kit/commerce and @aisaaskit/kit/billing modules verify Paddle and Stripe webhooks idempotently into Cloudflare D1 (or Postgres/MySQL) and enforce plan quotas via defineEntitlements. For AI spend, createDynamicAiRouter and createAgentLoop enforce per-run maxCostUsd and maxSteps ceilings, 60-second hot-reloaded gateway routing, per-second E2B/Cloudflare Containers sandbox compute billing, and negative-margin subscriber alerts in console.aisaaskit.app.',
+  },
+  {
+    question:
+      'Does AISaaS Kit include built-in SEO/GEO audits and a Playwright browser walkthrough CLI?',
+    answer:
+      'Yes. Run aisaaskit qa seo --json to enforce 15 static SEO and GEO guards (SSR first paint, canonical URLs, JSON-LD parity, CLS ResultSpacer and llms.txt), aisaaskit qa smoke --sitemap to validate every published URL, and aisaaskit qa walkthrough --browser to test desktop (1280px) and mobile (390px) journeys in headless Playwright/Chromium with automatic ?utm_source=qa and X-AISaaS-QA: 1 traffic isolation.',
+  },
+  {
+    question:
+      'How do I track AI unit economics and conversion funnels in the AISaaS Control Plane?',
+    answer:
+      'Mount createTrackingRoutes from @aisaaskit/kit/tracking to ingest same-origin /e funnel events with automatic QA and bot filtering, while LLM and sandbox runs emit structured usage records to usage-costs/batch. AISaaS Console (console.aisaaskit.app) and aisaaskit growth economics unify four cost/revenue layers — LLM inference, sandbox compute, edge storage/distribution spend, and Paddle/Stripe/ad revenue — alongside 8-dimension funnel diagnostics with explicit blind-spot disclosure.',
+  },
 ]

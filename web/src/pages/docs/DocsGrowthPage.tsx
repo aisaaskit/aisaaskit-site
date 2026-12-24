@@ -1,4 +1,5 @@
 import React from 'react'
+import { AnswerCard } from '../../components/AnswerCard.js'
 import { Code } from '../../components/Code.js'
 import { ComparisonTable } from '../../components/ComparisonTable.js'
 import { DocsLayout } from '../../components/DocsLayout.js'
@@ -43,6 +44,14 @@ export function DocsGrowthPage() {
           'L1–L4 feedback loops: production telemetry, experiments and blind replays continuously sharpen skills and routes.',
       }}
     >
+      <AnswerCard
+        id="growth-short-answer"
+        variant="capsule"
+        eyebrow="Short answer · Telemetry & GEO"
+        heading="Track 4-layer AI unit economics, funnels and SEO/GEO"
+        leadLabel="Short answer:"
+        summary="AISaaS Console (console.aisaaskit.app) and aisaaskit growth combine same-origin /e conversion funnels (automatically excluding ?utm_source=qa and bot traffic) with 4-layer AI unit economics — LLM inference + per-second sandbox compute + edge storage/distribution spend vs. Paddle/Stripe/ad revenue — plus 15-rule SEO/GEO static audits (qa seo), Playwright browser walkthroughs and IndexNow submission."
+      />
       <h2>1. Fleet audit, 8-dimension diagnosis &amp; 4-layer economics</h2>
       <p>
         Before reading metrics or proposing changes, verify Control Plane data

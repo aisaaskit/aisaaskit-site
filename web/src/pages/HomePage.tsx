@@ -149,10 +149,10 @@ export function HomePage() {
               at the <em>edge.</em>
             </h1>
             <p>
-              A coding-agent-first TypeScript SDK, CLI and Control Plane that closes
-              the full L1–L4 optimization loop — discover, build, verify in sandbox,
-              run bounded growth experiments and evolve workflows from production
-              LoopLogs.
+              A coding-agent-first TypeScript SDK, CLI and Control Plane for
+              Cloudflare Workers, D1 and R2 — combining Paddle/Stripe billing, AI
+              cost guardrails, 15-rule SEO/GEO audits, Playwright walkthroughs and
+              L1–L4 closed-loop evolution.
             </p>
             <div className="actions">
               <a className="button blue" href="/docs">
@@ -263,6 +263,23 @@ export function HomePage() {
               Closed Loop
             </a>
           </div>
+        </section>
+
+        <section className="section capsule-wrap" aria-label="Quick summary">
+          <AnswerCard
+            id="short-answer-heading"
+            variant="capsule"
+            eyebrow="Entity definition · v0.3.21"
+            heading="What is AISaaS Kit?"
+            leadLabel="Short answer:"
+            summary="AISaaS Kit is a coding-agent-first TypeScript AI SaaS framework composed of @aisaaskit/core (schemas and 0..9 exit codes), @aisaaskit/kit (portable Web-Standard runtime and React 19 + Hono UI), the aisaaskit CLI and the console.aisaaskit.app Control Plane. It ships natively to Cloudflare Workers, D1 and R2 with sub-50ms global edge latency and a $0–$5/mo early-stage infra baseline, while bundling multi-tenant Auth, Paddle/Stripe billing, per-run AI cost guardrails, first-party /e funnels and autonomous SEO/GEO + Playwright QA loops."
+            highlights={[
+              'Edge stack & portability: Cloudflare Workers (<10ms V8 cold start), D1 SQL and R2 object storage out of the box, plus swappable Node SQLite, PostgreSQL, MySQL and S3 adapters.',
+              'Multi-tenant billing & AI cost guardrails: Managed Paddle & Stripe webhooks with defineEntitlements quotas, dynamic multi-gateway AI routing, per-run maxCostUsd/maxSteps ceilings and per-second E2B/Cloudflare Containers sandbox billing.',
+              'Built-in SEO/GEO & Playwright CLI: 15 static SEO/GEO guards (aisaaskit qa seo), sitemap smoke checks (qa smoke --sitemap), Hosted MCP verification (qa mcp) and headless Playwright desktop/mobile walkthroughs (qa walkthrough --browser) with ?utm_source=qa isolation.',
+              '4-layer AI unit economics & closed-loop ops: First-party /e conversion funnels, LLM + sandbox compute vs. revenue attribution, negative-margin subscriber alerts and L1–L4 LoopLog self-evolution.',
+            ]}
+          />
         </section>
 
         <section className="section synergy-wrap" aria-labelledby="synergy-heading">
@@ -423,6 +440,7 @@ export function HomePage() {
         <section className="section" id="architecture">
           <div className="eyebrow">Closed-loop architecture</div>
           <AnswerCard
+            id="architecture-answer-heading"
             heading="End-to-end closed loop & portable runtime"
             summary="Every release feeds telemetry, screenshots and eval scorecards back into Control Plane LoopLogs. Cloudflare Workers is the built-in deploy adapter today; the Web-Standard runtime and adapters are portable so future targets like Vercel plug into the same contract."
           />
