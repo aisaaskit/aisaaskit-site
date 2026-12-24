@@ -83,8 +83,11 @@ import { sandbox } from '../../data/examples'
     Use the same actor identity (or the server-issued <code>HttpOnly</code>{' '}
     <code>aisaas_agent_sid</code> cookie) and the default{' '}
     <code>/api/agent</code> prefix for each request. The v0.3.10 native React{' '}
-    <code>&lt;AgentChat /&gt;</code> client can reconnect after an interrupted
-    stream, switch sessions and retry a turn.
+    <code>&lt;AgentChat /&gt;</code> client speaks the full Protocol v2 wire
+    contract (<code>prompt</code>, <code>decisions</code>,{' '}
+    <code>editedArgs</code>, <code>?dir=outputs</code>), reconnects after an
+    interrupted stream, switches sessions, retries turns and automatically
+    rotates stale <code>403</code> sessions in <code>localStorage</code>.
   </p>
   <dl>
     <div>
@@ -158,6 +161,21 @@ import { sandbox } from '../../data/examples'
   </p>
   <h2 id="runner">Isolated shell execution</h2>
   <p>
+    Scaffold sandbox execution directly with{' '}
+    <code>--sandbox-provider &lt;auto|e2b|cloudflare|http&gt;</code>. All
+    generated handlers enable <code>lazySandbox: true</code> so uploads, file
+    listing and pure-edge turns trigger zero microVM wake-ups, while approved
+    outputs sync back to durable R2/D1 storage before optional{' '}
+    <code>destroySandboxAfterBatch: true</code> teardown.
+  </p>
+  <Code
+    code={`# Managed Firecracker microVMs (E2B) — lazy boot + destroy after batch
+aisaaskit project add agent --with-sandbox --sandbox-provider e2b --json
+
+# Cloudflare Containers (@cloudflare/sandbox)
+aisaaskit project add agent --with-sandbox --sandbox-provider cloudflare --json`}
+  />
+  <p>
     For public multi-tenant production, back <code>@aisaaskit/kit/sandbox</code>{' '}
     with hardware microVM isolation: Cloudflare Containers via{' '}
     <code>createCloudflareNativeSandboxAdapter</code> (<code>@cloudflare/sandbox</code>)
@@ -207,12 +225,15 @@ export function runner(baseUrl: string, apiKey: string, sandboxId: string) {
   })
 }`}
   />
-  <h3>Verify Protocol v2 &amp; live sandbox security</h3>
+  <h2 id="verify">Verify Protocol v2 &amp; live sandbox security</h2>
   <p>
     Run <code>aisaaskit ai sandbox verify</code> before shipping to audit local
-    Protocol v2 contracts, <code>lazySandbox</code> wiring, and non-destructive
-    live security, streaming, binary-transfer and cross-actor isolation probes
-    against your sandbox runner or deployed site.
+    Protocol v2 contracts and <code>lazySandbox</code> wiring, probe a live HTTP
+    sandbox runner (<code>/healthz</code>, <code>401</code> auth gate, traversal
+    jail, binary round-trip, SSE <code>/exec/stream</code> and{' '}
+    <code>network: "off"</code> egress isolation) or smoke-test a deployed
+    site&apos;s <code>/api/agent/*</code> endpoints with cross-actor isolation
+    checks.
   </p>
   <Code
     label="Agent + Sandbox verification"
