@@ -32,9 +32,15 @@ const reasons = [
   </p>
   <Code
     code={
-      'aisaaskit --help\naisaaskit schema --json\naisaaskit schema project --json\naisaaskit schema "project init" --compact --json'
+      'aisaaskit --help\naisaaskit schema --json\naisaaskit schema project --json\naisaaskit schema env.diff --compact --json\naisaaskit schema "project init" --compact --json'
     }
   />
+  <p>
+    Both dot-notation (<code>schema env.diff</code>) and quoted command paths
+    resolve directly to the level-3 schema. Mistyped CLI flags return a
+    structured <code>UNKNOWN_FLAG</code> notice with a <code>Did you mean</code>{' '}
+    suggestion instead of silent ignores.
+  </p>
   <h2 id="discover">Pre-build market discovery</h2>
   <p>
     Before running <code>project init</code>, validate demand at zero cost with
@@ -46,23 +52,42 @@ const reasons = [
       'aisaaskit discover brief "invoice extractor" --json\naisaaskit discover pain "pdf invoice api" --json\naisaaskit discover spy https://example.com --json\naisaaskit discover domain invoicepilot.app --json'
     }
   />
-  <h2 id="release">What changed in v0.3.7 (v0.3 line)</h2>
+  <h2 id="release">What changed in v0.3.10 (v0.3 line)</h2>
   <p>
-    The <code>v0.3</code> release line (latest <code>v0.3.7</code>) introduces
-    the unified 12+3 CLI service taxonomy
-    (<code>project</code>, <code>console</code>, <code>workspace</code>,{' '}
-    <code>ai</code>, <code>ops</code> and <code>growth promote</code>),
-    standardizes <code>--project &lt;id&gt;</code> across every command, moves
-    CLI sign-in to dynamic OAuth minting revocable per-device{' '}
-    <code>aisaas_usr_...</code> tokens (revoked server-side via{' '}
-    <code>aisaaskit logout</code> / <code>/v1/auth/revoke-self</code>), and
-    unifies all generated templates (<code>tool-first</code>,{' '}
-    <code>--minimal</code>, <code>game-portal</code>) on React 19 + TypeScript +
-    Vite + Tailwind CSS v4 + shadcn-style UI primitives + Hono.
+    The <code>v0.3</code> release line (latest <code>v0.3.10</code>) builds on
+    the unified 12+3 CLI service taxonomy (<code>project</code>,{' '}
+    <code>console</code>, <code>workspace</code>, <code>ai</code>,{' '}
+    <code>ops</code>, <code>growth</code>), dynamic per-device OAuth tokens (
+    <code>aisaas_usr_...</code>) and React 19 + Vite + Tailwind CSS v4 + Hono
+    templates with a hardened 215-scenario E2E and 1,003+ unit test baseline:
   </p>
+  <ul>
+    <li>
+      <strong>Agent &amp; Sandbox verification:</strong>{' '}
+      <code>aisaaskit ai sandbox verify</code> audits Protocol v2 contracts,{' '}
+      <code>lazySandbox</code> lifecycle wiring, and live runner or site
+      security probes (<code>--dir</code>, <code>--sandbox-url</code>,{' '}
+      <code>--app-url</code>), alongside Cloudflare native and E2B managed
+      sandbox adapters.
+    </li>
+    <li>
+      <strong>Expanded QA &amp; env gates:</strong>{' '}
+      <code>aisaaskit qa mcp</code> probes Hosted MCP Streamable HTTP JSON-RPC
+      2.0 compliance, <code>aisaaskit qa smoke --sitemap</code> checks every
+      published sitemap URL, and <code>aisaaskit env diff --from/--to</code>{' '}
+      compares environment keys across local, sandbox and production.
+    </li>
+    <li>
+      <strong>Distribution PR sync &amp; agent DX:</strong>{' '}
+      <code>aisaaskit growth distribution sync-prs</code> reconciles live GitHub
+      PR states back to Console, <code>aisaaskit schema env.diff</code> adds
+      progressive dot-notation lookup, and mistyped flags surface{' '}
+      <code>UNKNOWN_FLAG</code> <code>Did you mean</code> notices.
+    </li>
+  </ul>
   <Code
     code={
-      'aisaaskit project init my-docs --template tool-first --minimal --json\ncd my-docs\naisaaskit skill install --agent codex --only aisaas-dev --json'
+      'aisaaskit schema env.diff --compact --json\naisaaskit env diff --from sandbox --to production --json\naisaaskit ai sandbox verify --dir . --json\naisaaskit qa mcp --url https://my-app.example/api/mcp --json\naisaaskit qa smoke --url https://my-app.example --sitemap --json'
     }
   />
   <h3>Compare contracts</h3>
@@ -110,15 +135,15 @@ const reasons = [
     ],
     [
       'Environment, database, delivery & QA (env, db, deploy, qa)',
-      'aisaaskit env check --env sandbox --json\naisaaskit db status --env sandbox --json\naisaaskit deploy --help\naisaaskit qa seo --json\naisaaskit qa walkthrough --serve --browser --all-pages --json',
+      'aisaaskit env check --env sandbox --json\naisaaskit env diff --from sandbox --to production --json\naisaaskit db status --env sandbox --json\naisaaskit deploy --help\naisaaskit qa seo --json\naisaaskit qa mcp --url https://my-app.example/api/mcp --json\naisaaskit qa smoke --url https://my-app.example --sitemap --json\naisaaskit qa walkthrough --serve --browser --all-pages --json',
     ],
     [
-      'AI gateways, routing, evals & automation (ai, skill, mcp, patrol)',
-      'aisaaskit ai --help\naisaaskit ai gateways list --json\naisaaskit ai routing show --project my-app --env sandbox --json\naisaaskit ai eval run --json\naisaaskit skill list --json\naisaaskit mcp config --client claude\naisaaskit mcp serve --dry-run --json\naisaaskit patrol --help',
+      'AI gateways, routing, evals, sandbox & automation (ai, skill, mcp, patrol)',
+      'aisaaskit ai --help\naisaaskit ai gateways list --json\naisaaskit ai routing show --project my-app --env sandbox --json\naisaaskit ai eval run --json\naisaaskit ai sandbox verify --dir . --json\naisaaskit skill list --json\naisaaskit mcp config --client claude\naisaaskit mcp serve --dry-run --json\naisaaskit patrol --help',
     ],
     [
       'Growth, promotion & operations (growth, ops)',
-      'aisaaskit growth audit --env production --json\naisaaskit growth diagnose --project my-app --days 7 --env production --json\naisaaskit growth promote kit --help\naisaaskit ops ticket --help\naisaaskit ops memory --help',
+      'aisaaskit growth audit --env production --json\naisaaskit growth diagnose --project my-app --days 7 --env production --json\naisaaskit growth distribution sync-prs --project my-app --env production --json\naisaaskit growth promote kit --help\naisaaskit ops ticket --help\naisaaskit ops memory --help',
     ],
   ].map(([label, code]) => (
     <Code label={label} code={code} />

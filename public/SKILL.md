@@ -1,9 +1,9 @@
 ---
 name: aisaaskit
-description: Discover, scaffold a React 19 + Vite + Tailwind CSS v4 + Hono app, wire an approval-gated agent, verify contracts, run evals, deploy to sandbox, attribute distribution and evolve workflows with aisaaskit v0.3.7 and AISaaS Console.
+description: Discover, scaffold a React 19 + Vite + Tailwind CSS v4 + Hono app, wire an approval-gated agent, verify contracts, run evals, deploy to sandbox, attribute distribution and evolve workflows with aisaaskit v0.3.10 and AISaaS Console.
 ---
 
-# AISaaS Kit for coding agents (v0.3.7)
+# AISaaS Kit for coding agents (v0.3.10)
 
 Use Node.js 24, npm, pnpm and Git. Run one command per line — never chain multiple commands onto a single line. Inspect JSON `ok`, `status`, `verdict` and `error.exit_code` (`0..9`) after each step. Stop immediately on any error, failed gate or inconclusive verdict.
 
@@ -16,10 +16,11 @@ npm i -g aisaaskit
 aisaaskit skill install --global --agent all
 aisaaskit mcp config --client claude
 aisaaskit schema --json
+aisaaskit schema env.diff --compact --json
 aisaaskit schema "project init" --compact --json
 ```
 
-Use `aisaaskit schema --json` (12+3 CLI service catalog) and `aisaaskit schema "<command>" --compact --json` (exact input schema, risk, side effects and confirmation requirements) instead of guessing flags. Always use `--project <id>` across commands that target a specific project. You can also expose read-only tools over stdio with `aisaaskit mcp serve`.
+Use `aisaaskit schema --json` (12+3 CLI service catalog) and dot-notation or quoted queries like `aisaaskit schema env.diff --compact --json` (exact input schema, risk, side effects and confirmation requirements) instead of guessing flags. Mistyped flags surface structured `UNKNOWN_FLAG` notices with `Did you mean` suggestions. Always use `--project <id>` across commands that target a specific project. You can also expose read-only tools over stdio with `aisaaskit mcp serve` and probe Hosted MCP endpoints with `aisaaskit qa mcp`. Hardened by 215 E2E scenarios and 1,003+ unit tests.
 
 ## 1. Pre-build discovery (optional before new sites)
 
@@ -51,9 +52,10 @@ npm create aisaaskit@latest my-app
 
 ```sh
 aisaaskit project add agent --json
+aisaaskit ai sandbox verify --dir . --json
 ```
 
-Pass `--with-sandbox` on a fresh app when the agent needs isolated Linux `bubblewrap` (`bwrap`) shell execution via `@aisaaskit/sandbox-runner`. Pass `--update-ui` later to refresh `web/src/components/AgentChat.tsx` without overwriting server handlers. Mount `<AgentChat />` in `web/src/pages/CopilotPage.tsx` (wired with server-issued `HttpOnly` `aisaas_agent_sid` cookie) and keep model keys in server bindings. See https://aisaaskit.app/docs/agent.
+For multi-tenant production, back `@aisaaskit/kit/sandbox` with Cloudflare native (`createCloudflareNativeSandboxAdapter`) or E2B (`createE2BSandboxAdapter`) managed sandbox adapters and wrap them with the `lazySandbox` lifecycle so containers/microVMs boot on demand. Pass `--with-sandbox` on a fresh app for local/single-tenant Linux `bubblewrap` (`bwrap`) shell execution via `@aisaaskit/sandbox-runner`. Run `aisaaskit ai sandbox verify` (`--dir`, `--sandbox-url`, `--app-url`) to audit Protocol v2 contracts and live runner/site security probes. Pass `--update-ui` later to refresh `web/src/components/AgentChat.tsx` without overwriting server handlers. Mount `<AgentChat />` in `web/src/pages/CopilotPage.tsx` (wired with server-issued `HttpOnly` `aisaas_agent_sid` cookie) and keep model keys in server bindings. See https://aisaaskit.app/docs/agent.
 
 ## 4. Verify contracts, SEO/GEO guards, evals & browser walkthrough
 
@@ -89,6 +91,7 @@ Configure isolated sandbox resources and commit reviewed changes to a clean Git 
 
 ```sh
 aisaaskit env check --env sandbox --json
+aisaaskit env diff --from sandbox --to production --json
 aisaaskit deploy plan --env sandbox --json
 ```
 
@@ -97,8 +100,10 @@ Inspect the project, commit, environment, migrations and build proof. Use `--pla
 ```sh
 aisaaskit deploy push --env sandbox --plan latest --json
 aisaaskit deploy verify --env sandbox --json
-aisaaskit qa smoke --env sandbox --json
+aisaaskit qa smoke --env sandbox --sitemap --json
+aisaaskit qa mcp --url https://my-app.example/api/mcp --json
 aisaaskit qa walkthrough --env sandbox --browser --routes / --json
+aisaaskit ai sandbox verify --app-url https://my-app-sandbox.workers.dev --json
 aisaaskit project logs --failures --env sandbox --json
 ```
 
@@ -112,6 +117,7 @@ aisaaskit growth audit --env production --json
 aisaaskit growth diagnose --project my-app --days 7 --env production --json
 aisaaskit growth economics --project my-app --days 7 --env production --json
 aisaaskit growth distribution list --project my-app --env production --json
+aisaaskit growth distribution sync-prs --project my-app --env production --json
 aisaaskit growth promote gap --help
 aisaaskit growth indexnow --project my-app --env production --urls https://my-app.example/ --dry-run --json
 aisaaskit ops ticket --help

@@ -106,7 +106,7 @@ describe('CLI builder', () => {
 })
 describe('published contracts', () => {
   it('uses the public package set and exit codes', () => {
-    expect(version).toBe('0.3.7')
+    expect(version).toBe('0.3.10')
     for (const name of ['core', 'kit']) {
       const installed = JSON.parse(
         readFileSync(
@@ -143,13 +143,20 @@ describe('published contracts', () => {
     expect(skillDoc).toContain('aisaaskit project init')
     expect(skillDoc).toContain('aisaaskit ai eval run --json')
     expect(skillDoc).toContain('--project my-app')
+    expect(skillDoc).toContain('v0.3.10')
+    expect(skillDoc).toContain('aisaaskit schema env.diff --compact --json')
+    expect(skillDoc).toContain('aisaaskit ai sandbox verify')
+    expect(skillDoc).toContain('aisaaskit qa mcp')
+    expect(skillDoc).toContain('aisaaskit growth distribution sync-prs')
     expect(skillDoc).not.toContain('npm i -g @aisaaskit/cli')
     expect(skillDoc).not.toMatch(/aisaaskit (app|agent|control|context|ticket|promote) /)
     expect(skillDoc).not.toContain('--app ')
     expect(skillDoc).not.toContain('AgentChat.astro')
     expect(skillDoc).not.toMatch(/```sh[\s\S]*?&&[\s\S]*?```/)
     const llmsDoc = readFileSync('public/llms.txt', 'utf8')
-    expect(llmsDoc).toContain('v0.3.7')
+    expect(llmsDoc).toContain('v0.3.10')
+    expect(llmsDoc).toContain('ai sandbox verify')
+    expect(llmsDoc).toContain('qa mcp')
     expect(llmsDoc).toContain('React 19')
     expect(llmsDoc).not.toContain('Astro UI blocks')
     expect(llmsDoc).not.toContain('AgentChat.astro')

@@ -96,13 +96,17 @@ aisaaskit growth experiment stop --help`}
   <h2 id="distribution">3. Promotion, distribution &amp; SEO/GEO/IndexNow</h2>
   <p>
     Track every launch post, directory listing, store submission, newsletter
-    mention or backlink in the Control Plane distribution ledger so traffic and
-    revenue can be attributed back to specific campaigns and UTM tags.
+    mention, GitHub PR or backlink in the Control Plane distribution ledger so
+    traffic and revenue can be attributed back to specific campaigns and UTM
+    tags. Use <code>growth distribution sync-prs</code> to reconcile live GitHub
+    PR states (open, merged, closed) and blocking review comments back to
+    Console.
   </p>
   <Code
     label="Distribution & promotion"
     code={`aisaaskit growth distribution add --project my-app --env production --channel directory --target-name "AI Tools Directory" --submitted-url https://my-app.example --status submitted --utm-campaign launch-v1 --json
 aisaaskit growth distribution list --project my-app --env production --json
+aisaaskit growth distribution sync-prs --project my-app --env production --json
 aisaaskit growth promote kit --help
 aisaaskit growth promote gap --help
 aisaaskit growth promote radar --help
