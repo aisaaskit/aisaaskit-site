@@ -218,6 +218,9 @@ describe('published contracts', () => {
     expect(readFileSync('public/googledc34aa1bb7638284.html', 'utf8')).toContain(
       'google-site-verification',
     )
+    expect(
+      readFileSync('public/bcf446d0659e31f84f580ce3768b8330.txt', 'utf8'),
+    ).toBe('bcf446d0659e31f84f580ce3768b8330')
   })
   it.each(['local', 'sandbox', 'production'])(
     'isolates indexing and enforces CSP in %s',

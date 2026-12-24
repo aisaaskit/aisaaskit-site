@@ -8,6 +8,7 @@
     "dev:web": "vite",
     "build": "vite build && vite build --ssr web/src/entry-server.tsx --outDir .ssr-dist && node scripts/prerender.mjs && rm -rf .ssr-dist",
     "preview": "vite preview",
+    "indexnow:ping": "node scripts/indexnow-ping.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
