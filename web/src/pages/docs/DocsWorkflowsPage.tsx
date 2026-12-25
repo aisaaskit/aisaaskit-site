@@ -1,8 +1,29 @@
 import React from 'react'
+import { AnswerCard } from '../../components/AnswerCard.js'
 import { Code } from '../../components/Code.js'
 import { ComparisonTable } from '../../components/ComparisonTable.js'
 import { DocsLayout } from '../../components/DocsLayout.js'
-import { skills } from '../../data/landing.js'
+import { FaqAccordion } from '../../components/FaqAccordion.js'
+import { skills, type FaqItem } from '../../data/landing.js'
+
+export const DOCS_WORKFLOWS_FAQ: readonly FaqItem[] = [
+  {
+    question:
+      'How do coding agents use AISaaS Kit as a starter kit for Cloudflare Workers and D1?',
+    answer:
+      'Install the 14 unified L1–L4 skills with aisaaskit skill install --global --agent all and connect the read-only MCP config (aisaaskit mcp config --client claude). Agents then discover exact flags via aisaaskit schema --json, scaffold Workers + D1 apps, run qa billing and Playwright walkthroughs on sandbox, and pause for an explicit human approval token before production.',
+  },
+  {
+    question: 'Which coding agents support the 14 official AISaaS Kit workflow skills?',
+    answer:
+      'The CLI installs skills directly for Claude Code, Codex, Cursor, Antigravity, Windsurf and OpenCode, backed by the machine-readable https://aisaaskit.app/SKILL.md guide and Hosted Streamable HTTP /mcp docs endpoint.',
+  },
+  {
+    question: 'Can a coding agent deploy to production or run destructive D1 migrations alone?',
+    answer:
+      'No. A4 guardrails block destructive D1 migrations without --approve-destructive and block production pushes without a reviewed plan ID and an explicit human --approval-token (--yes alone cannot authorize production).',
+  },
+]
 
 const RECIPES = [
   {
@@ -149,6 +170,14 @@ export function DocsWorkflowsPage() {
           '14 unified L1–L4 skills (aisaaskit-* & wf-*) orchestrating autonomous local/sandbox loops under explicit human production guardrails.',
       }}
     >
+      <AnswerCard
+        id="workflows-short-answer"
+        variant="capsule"
+        eyebrow="Short answer · Coding-agent-first starter kit"
+        heading="Autonomous Cloudflare Workers + D1 workflows with human release gates"
+        leadLabel="Short answer:"
+        summary="AISaaS Kit equips Claude Code, Codex, Cursor, Antigravity and Windsurf with 14 unified L1–L4 skills, progressive JSON CLI schemas (exit codes 0..9), Hosted /mcp documentation and strict A4 human approval tokens — turning Cloudflare Workers + D1 scaffolding, Hybrid Credits billing, Playwright QA and GEO growth into repeatable agent workflows."
+      />
       <p>
         Equip your agent once with{' '}
         <code>aisaaskit skill install --global --agent claude</code> and{' '}
@@ -156,8 +185,12 @@ export function DocsWorkflowsPage() {
         , <code>cursor</code>, <code>antigravity</code>, <code>windsurf</code> or{' '}
         <code>all</code>), sign in to{' '}
         <a href="https://console.aisaaskit.app">console.aisaaskit.app</a>, then
-        paste any recipe below. For deep dives on Hybrid Credits FinOps, lifecycle
-        email, Opportunity Wiki and L4 evolution, see{' '}
+        paste any recipe below (or inspect the MIT starter repo at{' '}
+        <a href="https://github.com/aisaaskit/cloudflare-saas-starter-lite">
+          cloudflare-saas-starter-lite
+        </a>
+        ). For deep dives on Hybrid Credits FinOps, lifecycle email, Opportunity
+        Wiki and L4 evolution, see{' '}
         <a href="/docs/growth">Growth &amp; evolution →</a>.
       </p>
 
@@ -198,6 +231,12 @@ export function DocsWorkflowsPage() {
           </div>
         ))}
       </dl>
+
+      <FaqAccordion
+        id="workflows-faq"
+        heading="Coding-Agent Workflows & Approval Guardrails FAQ"
+        items={DOCS_WORKFLOWS_FAQ}
+      />
     </DocsLayout>
   )
 }

@@ -1,9 +1,24 @@
 import React, { useState } from 'react'
+import { AnswerCard } from '../components/AnswerCard.js'
 import { Code } from '../components/Code.js'
 import { ComparisonTable } from '../components/ComparisonTable.js'
+import { FaqAccordion } from '../components/FaqAccordion.js'
 import { Layout } from '../components/Layout.js'
 import { ResponsivePicture } from '../components/ResponsivePicture.js'
-import { packages, skills } from '../data/landing.js'
+import { packages, skills, version, type FaqItem } from '../data/landing.js'
+
+export const PACKAGES_FAQ: readonly FaqItem[] = [
+  {
+    question: 'What is the best TypeScript SDK package set for building AI SaaS on Cloudflare Workers?',
+    answer:
+      'Install @aisaaskit/kit and @aisaaskit/core in your Worker application for D1/R2/PostgreSQL/S3 adapters, Stripe and Paddle commerce, Hybrid Credits FinOps, AI cost guardrails, RFC 8058 lifecycle email, Hosted MCP and SSR SEO/GEO helpers, paired with the global aisaaskit CLI for QA and deployments.',
+  },
+  {
+    question: 'Are the AISaaS Kit npm packages and cloudflare-saas-starter-lite MIT licensed?',
+    answer:
+      'Yes. aisaaskit, create-aisaaskit, @aisaaskit/kit, @aisaaskit/core, @aisaaskit/sandbox-runner, @aisaaskit/extractors, all 14 official skills and the companion https://github.com/aisaaskit/cloudflare-saas-starter-lite repository are MIT open-source with zero revenue share.',
+  },
+]
 
 const AGENTS = [
   ['Codex', 'codex', '.codex/skills'],
@@ -25,6 +40,32 @@ export function PackagesPage() {
           Web-Standard runtime packages to your app (Cloudflare Workers deploy
           adapter built in; swappable SQL/S3/Redis adapters for Node and future
           targets) and install the optional sandbox runner on its own Linux host.
+        </p>
+        <AnswerCard
+          id="packages-short-answer"
+          variant="capsule"
+          eyebrow={`Short answer · MIT TypeScript SDK v${version}`}
+          heading="Modular TypeScript SDK & CLI for Cloudflare Workers AI SaaS"
+          leadLabel="Short answer:"
+          summary="AISaaS Kit publishes seven MIT npm packages — led by aisaaskit (CLI), @aisaaskit/kit (Workers + D1/R2 runtime, Paddle & Stripe commerce, Hybrid Credits, AI cost guardrails, RFC 8058 email, Agent v2 & edge SEO) and @aisaaskit/core (contracts & exit codes 0..9) — alongside the companion MIT starter repository cloudflare-saas-starter-lite and 14 official coding-agent skills."
+        />
+        <p className="sources">
+          Direct registry &amp; starter links ·{' '}
+          <a href="https://www.npmjs.com/package/aisaaskit">
+            npm: aisaaskit ↗
+          </a>{' '}
+          ·{' '}
+          <a href="https://www.npmjs.com/package/@aisaaskit/kit">
+            npm: @aisaaskit/kit ↗
+          </a>{' '}
+          ·{' '}
+          <a href="https://www.npmjs.com/package/@aisaaskit/core">
+            npm: @aisaaskit/core ↗
+          </a>{' '}
+          ·{' '}
+          <a href="https://github.com/aisaaskit/cloudflare-saas-starter-lite">
+            GitHub: cloudflare-saas-starter-lite ↗
+          </a>
         </p>
         <div className="art-frame home-visual">
           <ResponsivePicture
@@ -112,6 +153,11 @@ export function PackagesPage() {
             </div>
           ))}
         </dl>
+        <FaqAccordion
+          id="packages-faq"
+          heading="Packages, TypeScript SDK & MIT Starter FAQ"
+          items={PACKAGES_FAQ}
+        />
         <a className="more" href="/docs">
           Set up your first project →
         </a>

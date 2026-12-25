@@ -19,6 +19,13 @@ import { examples } from '../web/src/data/examples'
 import { renderRoute } from '../web/src/entry-server'
 import { AUDIT_FAQ } from '../web/src/pages/AuditPage'
 import { PRICING_FAQ } from '../web/src/pages/PricingPage'
+import { PACKAGES_FAQ } from '../web/src/pages/PackagesPage'
+import { DOCS_CLI_FAQ } from '../web/src/pages/docs/DocsCliPage'
+import { DOCS_EVALS_FAQ } from '../web/src/pages/docs/DocsEvalsPage'
+import { DOCS_GROWTH_FAQ } from '../web/src/pages/docs/DocsGrowthPage'
+import { DOCS_QUICKSTART_FAQ } from '../web/src/pages/docs/DocsIndexPage'
+import { DOCS_KIT_FAQ } from '../web/src/pages/docs/DocsKitPage'
+import { DOCS_WORKFLOWS_FAQ } from '../web/src/pages/docs/DocsWorkflowsPage'
 import { PRERENDER_ROUTES, ROUTE_META, renderRouteHeadHtml } from '../web/src/lib/seo'
 import { buildFaqPageJsonLd, extractJsonLdBlocks } from '@aisaaskit/kit/seo'
 import { EXIT_CODES } from '@aisaaskit/core/contracts'
@@ -239,15 +246,31 @@ describe('published contracts', () => {
     for (const route of PRERENDER_ROUTES) {
       const meta = ROUTE_META[route]
       expect(meta.title.length, `${route} title length`).toBeLessThanOrEqual(60)
-      expect(meta.description.length, `${route} desc min`).toBeGreaterThanOrEqual(50)
-      expect(meta.description.length, `${route} desc max`).toBeLessThanOrEqual(160)
+      expect(meta.description.length, `${route} desc min`).toBeGreaterThanOrEqual(110)
+      expect(meta.description.length, `${route} desc max`).toBeLessThanOrEqual(155)
       const head = renderRouteHeadHtml(route)
       expect(head).toContain('application/ld+json')
       expect(head).toContain('"@type":"Organization"')
       const jsonLdBlocks = extractJsonLdBlocks(head)
+      const orgBlock = jsonLdBlocks.find((b) => b['@type'] === 'Organization') as
+        | { sameAs?: string[] }
+        | undefined
+      expect(orgBlock?.sameAs).toEqual(
+        expect.arrayContaining([
+          'https://github.com/aisaaskit/cloudflare-saas-starter-lite',
+          'https://www.npmjs.com/package/aisaaskit',
+          'https://www.npmjs.com/package/@aisaaskit/kit',
+          'https://www.npmjs.com/package/@aisaaskit/core',
+        ]),
+      )
       if (route !== '/404') {
         expect(head).toContain(
           '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />',
+        )
+        expect(head).toContain('<meta property="og:image:width" content="1200" />')
+        expect(head).toContain('<meta property="og:image:height" content="630" />')
+        expect(head).toContain(
+          '<meta name="twitter:image" content="https://aisaaskit.app/og.png" />',
         )
         expect(head).toContain('"@type":"BreadcrumbList"')
         const webPage = jsonLdBlocks.find((b) => b['@type'] === 'WebPage') as
@@ -279,18 +302,39 @@ describe('published contracts', () => {
         expect(head).toContain('"featureList"')
       }
     }
+    const indexHtml = readFileSync('index.html', 'utf8')
+    expect(indexHtml).toContain('<meta property="og:image:width" content="1200" />')
+    expect(indexHtml).toContain('<meta property="og:image:height" content="630" />')
+    expect(indexHtml).toContain(
+      '<meta name="twitter:image" content="https://aisaaskit.app/og.png" />',
+    )
     const robots = readFileSync('public/robots.txt', 'utf8')
     for (const bot of [
       'GPTBot',
       'OAI-SearchBot',
       'ChatGPT-User',
       'ClaudeBot',
+      'Claude-SearchBot',
       'PerplexityBot',
       'Google-Extended',
+      'Applebot-Extended',
+      'Bingbot',
+      'Amazonbot',
     ]) {
-      expect(robots).toContain(`User-agent: ${bot}`)
+      expect(robots).toContain(`User-agent: ${bot}\nAllow: /`)
     }
+    expect(robots).toContain('Sitemap: https://aisaaskit.app/sitemap.xml')
+    const llms = readFileSync('public/llms.txt', 'utf8')
+    expect(Buffer.byteLength(llms, 'utf8')).toBeLessThan(15 * 1024)
+    expect(llms).toContain('https://github.com/aisaaskit/cloudflare-saas-starter-lite')
+    expect(llms).toContain('https://www.npmjs.com/package/aisaaskit')
+    expect(llms).toContain('https://www.npmjs.com/package/@aisaaskit/kit')
+    expect(llms).toContain('https://www.npmjs.com/package/@aisaaskit/core')
     const sitemap = readFileSync('public/sitemap.xml', 'utf8')
+    const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])
+    for (const url of sitemapUrls) {
+      expect(llms, `llms.txt contains ${url}`).toContain(url)
+    }
     expect(sitemap).toContain('<lastmod>2026-12-25</lastmod>')
     expect(sitemap).toContain(
       'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"',
@@ -447,15 +491,184 @@ describe('published contracts', () => {
         },
         body: JSON.stringify({
           event_name: 'page_engaged',
-          properties: { path: '/playground' },
+          props: { path: '/playground' },
         }),
       },
       env,
     )
     expect(trackRes.status).toBe(200)
-    const trackBody = (await trackRes.json()) as { ok: boolean; accepted: string[] }
+    const trackBody = (await trackRes.json()) as {
+      ok: boolean
+      is_internal: boolean
+      traffic: string
+      accepted: string[]
+    }
     expect(trackBody.ok).toBe(true)
+    expect(trackBody.is_internal).toBe(true)
+    expect(trackBody.traffic).toBe('internal')
     expect(trackBody.accepted).toHaveLength(1)
+
+    // Verify 1P tracking hygiene across /e and /api/events: QA params, internal=1,
+    // path-embedded QA params, and bot/headless UAs must never pollute traffic: "human".
+    const prodEnv = { ENVIRONMENT: 'production' }
+    const utmQaRes = await app.request(
+      'https://aisaaskit.app/api/events?utm_source=qa',
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/131.0.0.0 Safari/537.36',
+        },
+        body: JSON.stringify({
+          event_name: 'page_engaged',
+          visitor_id: 'v_qa_check_1',
+          path: '/docs',
+        }),
+      },
+      prodEnv,
+    )
+    expect(utmQaRes.status).toBe(200)
+    expect(await utmQaRes.json()).toMatchObject({
+      ok: true,
+      is_internal: true,
+      traffic: 'internal',
+    })
+
+    const internalParamRes = await app.request(
+      'https://aisaaskit.app/api/events?internal=1',
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/131.0.0.0 Safari/537.36',
+        },
+        body: JSON.stringify({
+          event_name: 'page_engaged',
+          visitor_id: 'v_internal_check_1',
+          path: '/docs',
+        }),
+      },
+      prodEnv,
+    )
+    expect(internalParamRes.status).toBe(200)
+    expect(await internalParamRes.json()).toMatchObject({
+      ok: true,
+      is_internal: true,
+      traffic: 'internal',
+    })
+
+    const pathQaRes = await app.request(
+      'https://aisaaskit.app/e',
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/131.0.0.0 Safari/537.36',
+        },
+        body: JSON.stringify({
+          event_name: 'page_engaged',
+          visitor_id: 'v_path_qa_1',
+          path: '/pricing?utm_source=qa',
+        }),
+      },
+      prodEnv,
+    )
+    expect(pathQaRes.status).toBe(200)
+    expect(await pathQaRes.json()).toMatchObject({
+      ok: true,
+      is_internal: true,
+      traffic: 'internal',
+    })
+
+    for (const botUa of [
+      'Mozilla/5.0 (compatible; Bingbot/2.0; +http://www.bing.com/bingbot.htm)',
+      'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2)',
+      'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36',
+      'curl/8.7.1',
+    ]) {
+      const botRes = await app.request(
+        'https://aisaaskit.app/api/events',
+        {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'user-agent': botUa,
+          },
+          body: JSON.stringify({
+            event_name: 'page_engaged',
+            visitor_id: 'v_bot_probe',
+            path: '/',
+          }),
+        },
+        prodEnv,
+      )
+      expect(botRes.status).toBe(200)
+      expect(await botRes.json(), `bot UA ${botUa}`).toMatchObject({
+        ok: true,
+        is_internal: true,
+        traffic: 'bot',
+      })
+    }
+
+    const humanRes = await app.request(
+      'https://aisaaskit.app/e',
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'user-agent':
+            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        },
+        body: JSON.stringify({
+          event_name: 'page_engaged',
+          visitor_id: 'v_realhuman_123',
+          path: '/docs/kit',
+        }),
+      },
+      prodEnv,
+    )
+    expect(humanRes.status).toBe(200)
+    expect(await humanRes.json()).toMatchObject({
+      ok: true,
+      is_internal: false,
+      traffic: 'human',
+    })
+
+    // Verify BingSiteAuth.xml and IndexNow key file pass through verbatim with ; charset=utf-8
+    const bingXmlBody = readFileSync('public/BingSiteAuth.xml', 'utf8')
+    const indexNowKeyBody = readFileSync('public/bcf446d0659e31f84f580ce3768b8330.txt', 'utf8')
+    const verifyAssetEnv = {
+      ENVIRONMENT: 'production',
+      ASSETS: {
+        fetch: async (req: Request) => {
+          const p = new URL(req.url).pathname
+          if (p === '/BingSiteAuth.xml') {
+            return new Response(bingXmlBody, {
+              headers: { 'Content-Type': 'application/xml' },
+            })
+          }
+          if (p === '/bcf446d0659e31f84f580ce3768b8330.txt') {
+            return new Response(indexNowKeyBody, {
+              headers: { 'Content-Type': 'text/plain' },
+            })
+          }
+          return new Response('not found', { status: 404 })
+        },
+      },
+    }
+    const bingRes = await app.request('https://aisaaskit.app/BingSiteAuth.xml', {}, verifyAssetEnv)
+    expect(bingRes.status).toBe(200)
+    expect(bingRes.headers.get('Content-Type')).toBe('application/xml; charset=utf-8')
+    expect(await bingRes.text()).toBe(bingXmlBody)
+
+    const keyRes = await app.request(
+      'https://aisaaskit.app/bcf446d0659e31f84f580ce3768b8330.txt',
+      {},
+      verifyAssetEnv,
+    )
+    expect(keyRes.status).toBe(200)
+    expect(keyRes.headers.get('Content-Type')).toBe('text/plain; charset=utf-8')
+    expect(await keyRes.text()).toBe(indexNowKeyBody)
 
     const cardRes = await app.request(
       'https://aisaaskit.app/.well-known/mcp/server-card.json',
@@ -697,6 +910,53 @@ describe('published contracts', () => {
     expect(homeHtml).toContain('Profitable AI SaaS')
     expect(homeHtml).toContain('$5/mo edge runtime')
     expect(homeHtml).toContain('npx aisaaskit qa seo https://your-app.com')
+    expect(homeHtml).toContain('geo-capsule answer-capsule')
+    expect(homeHtml).toContain('https://github.com/aisaaskit/cloudflare-saas-starter-lite')
+    expect(homeHtml).toContain('https://www.npmjs.com/package/aisaaskit')
+    expect(homeHtml).toContain('https://www.npmjs.com/package/@aisaaskit/kit')
+    expect(homeHtml).toContain('https://www.npmjs.com/package/@aisaaskit/core')
+
+    // Every canonical URL in public/sitemap.xml must be 1-hop reachable via native <a href> from /
+    const sitemapXml = readFileSync('public/sitemap.xml', 'utf8')
+    const sitemapPaths = [...sitemapXml.matchAll(/<loc>https:\/\/aisaaskit\.app([^<]*)<\/loc>/g)].map(
+      (m) => m[1] || '/',
+    )
+    expect(sitemapPaths).toHaveLength(12)
+    for (const p of sitemapPaths) {
+      expect(homeHtml, `1-hop native <a href="${p}"> from /`).toContain(`href="${p}"`)
+    }
+
+    // Verify SSR .geo-capsule.answer-capsule + semantic <table> + 1:1 FAQPage parity across core pages
+    const faqRouteExpectations = [
+      ['/', faq],
+      ['/docs', DOCS_QUICKSTART_FAQ],
+      ['/docs/workflows', DOCS_WORKFLOWS_FAQ],
+      ['/docs/cli', DOCS_CLI_FAQ],
+      ['/docs/kit', DOCS_KIT_FAQ],
+      ['/docs/evals', DOCS_EVALS_FAQ],
+      ['/docs/growth', DOCS_GROWTH_FAQ],
+      ['/packages', PACKAGES_FAQ],
+      ['/pricing', PRICING_FAQ],
+      ['/audit', AUDIT_FAQ],
+    ] as const
+    for (const [route, expectedFaq] of faqRouteExpectations) {
+      const routeHtml = renderRoute(route).html
+      expect(routeHtml, `${route} .geo-capsule.answer-capsule`).toContain(
+        'geo-capsule answer-capsule',
+      )
+      expect(routeHtml, `${route} Short answer:`).toContain('Short answer:')
+      if (route !== '/audit') {
+        expect(routeHtml, `${route} semantic <table>`).toContain('<table>')
+      }
+      const routeDetailsCount = (routeHtml.match(/<details[\s>]/g) ?? []).length
+      expect(routeDetailsCount, `${route} <details> count`).toBe(expectedFaq.length)
+      const routeJsonLd = extractJsonLdBlocks(routeHtml)
+      const routeFaq = routeJsonLd.find((b) => b['@type'] === 'FAQPage') as
+        | { mainEntity?: unknown[] }
+        | undefined
+      expect(routeFaq, `${route} FAQPage JSON-LD`).toBeDefined()
+      expect(routeFaq?.mainEntity).toEqual(buildFaqPageJsonLd(expectedFaq).mainEntity)
+    }
 
     const pricingHtml = renderRoute('/pricing').html
     expect(pricingHtml).toContain('data-geo-block="answer-card"')

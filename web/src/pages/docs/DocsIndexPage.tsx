@@ -2,10 +2,54 @@ import React from 'react'
 import { baseline, createCmd, install, verify } from '../../../../shared/builder.js'
 import { AnswerCard } from '../../components/AnswerCard.js'
 import { Code } from '../../components/Code.js'
+import { ComparisonTable } from '../../components/ComparisonTable.js'
 import { DocsLayout } from '../../components/DocsLayout.js'
+import { FaqAccordion } from '../../components/FaqAccordion.js'
+import type { ComparisonRow, FaqItem } from '../../data/landing.js'
 
 const starterPrompt =
   'Read https://aisaaskit.app/SKILL.md and use aisaaskit to build an AI SaaS app with an approval-gated agent copilot, verify contracts, run evals, and walk through sandbox.'
+
+const STARTER_MATRIX: readonly ComparisonRow[] = [
+  {
+    metric: 'npm create aisaaskit@latest',
+    version: 'Full CLI scaffold',
+    purpose:
+      'React 19 + Vite 6 + Tailwind v4 + Hono SSR on Cloudflare Workers & D1, Paddle/Stripe commerce, Hybrid Credits, Agent v2 and 15-rule qa seo.',
+  },
+  {
+    metric: 'cloudflare-saas-starter-lite',
+    version: 'MIT GitHub starter',
+    purpose:
+      'Minimal open-source Cloudflare Workers + D1 + Paddle/Stripe + SEO guardrails reference repo you can clone and inspect in minutes.',
+  },
+  {
+    metric: '@aisaaskit/kit + @aisaaskit/core',
+    version: 'Drop-in npm SDK',
+    purpose:
+      'Adopt Hybrid Credits FinOps, multi-driver commerce, RFC 8058 email, Hosted MCP and SSR SEO helpers inside an existing Workers or Node app.',
+  },
+]
+
+export const DOCS_QUICKSTART_FAQ: readonly FaqItem[] = [
+  {
+    question:
+      'How do I scaffold a Cloudflare Workers SaaS boilerplate with D1, Paddle billing, and SEO guardrails?',
+    answer:
+      'Run npm create aisaaskit@latest my-app or clone https://github.com/aisaaskit/cloudflare-saas-starter-lite. Both ship React 19 + TypeScript + Vite 6 + Hono SSR on Cloudflare Workers and D1 ($0–$5/mo baseline) with pre-wired Paddle and Stripe billing, Hybrid Credits, and 15-rule SEO/GEO guardrails verified by npx aisaaskit qa seo.',
+  },
+  {
+    question:
+      'Why is AISaaS Kit designed as a coding-agent-first SaaS starter kit for Cloudflare Workers and D1?',
+    answer:
+      'Every aisaaskit CLI command outputs deterministic JSON with exit codes 0..9, exposes progressive schemas via aisaaskit schema --json, bundles 14 L1–L4 workflow skills for Claude Code, Codex, Cursor and Antigravity, and requires explicit human approval tokens before destructive D1 migrations or production pushes.',
+  },
+  {
+    question: 'Which npm packages should I install to use AISaaS Kit?',
+    answer:
+      'Install aisaaskit globally for CLI workflows (npm i -g aisaaskit) and add @aisaaskit/kit plus @aisaaskit/core to your application dependencies (npm i @aisaaskit/kit @aisaaskit/core). All core packages are MIT-licensed.',
+  },
+]
 
 export function DocsIndexPage() {
   return (
@@ -121,8 +165,32 @@ ${verify}`}
         <code>AI_MODEL</code> and <code>AI_API_KEY</code> as server bindings (or
         manage dynamic routing and runtime capabilities from{' '}
         <a href="https://console.aisaaskit.app">console.aisaaskit.app</a>). Keep
-        keys out of source control and browser code.
+        keys out of source control and browser code. You can also clone the
+        companion MIT starter at{' '}
+        <a href="https://github.com/aisaaskit/cloudflare-saas-starter-lite">
+          github.com/aisaaskit/cloudflare-saas-starter-lite
+        </a>{' '}
+        or install{' '}
+        <a href="https://www.npmjs.com/package/aisaaskit">aisaaskit</a>,{' '}
+        <a href="https://www.npmjs.com/package/@aisaaskit/kit">@aisaaskit/kit</a>{' '}
+        and{' '}
+        <a href="https://www.npmjs.com/package/@aisaaskit/core">@aisaaskit/core</a>{' '}
+        directly from npm.
       </p>
+
+      <ComparisonTable
+        id="starter-options"
+        heading="Cloudflare Workers + D1 starter options"
+        caption="Choose between the full coding-agent CLI scaffold, the MIT starter repository or direct npm SDK adoption."
+        columns={['Entry point', 'Format', 'Included capabilities']}
+        rows={STARTER_MATRIX}
+      />
+
+      <FaqAccordion
+        id="quickstart-faq"
+        heading="Quickstart & Boilerplate FAQ"
+        items={DOCS_QUICKSTART_FAQ}
+      />
     </DocsLayout>
   )
 }

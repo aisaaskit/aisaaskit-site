@@ -608,6 +608,24 @@ export function HomePage() {
             columns={['Package', 'Version', 'Responsibility']}
             rows={packages}
           />
+          <p className="sources">
+            Open-source links ·{' '}
+            <a href="https://github.com/aisaaskit/cloudflare-saas-starter-lite">
+              cloudflare-saas-starter-lite (MIT Starter) ↗
+            </a>{' '}
+            ·{' '}
+            <a href="https://www.npmjs.com/package/aisaaskit">
+              npm: aisaaskit ↗
+            </a>{' '}
+            ·{' '}
+            <a href="https://www.npmjs.com/package/@aisaaskit/kit">
+              npm: @aisaaskit/kit ↗
+            </a>{' '}
+            ·{' '}
+            <a href="https://www.npmjs.com/package/@aisaaskit/core">
+              npm: @aisaaskit/core ↗
+            </a>
+          </p>
           <a className="more" href="/packages">
             Installation commands and all 14 skills →
           </a>

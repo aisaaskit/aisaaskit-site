@@ -1,5 +1,6 @@
 import React from 'react'
 import { copilot } from '../../../../shared/builder.js'
+import { AnswerCard } from '../../components/AnswerCard.js'
 import { Code } from '../../components/Code.js'
 import { DocsLayout } from '../../components/DocsLayout.js'
 import { sandbox } from '../../data/examples.js'
@@ -16,6 +17,14 @@ export function DocsAgentPage() {
           'Protocol v2 streaming: model execution pauses at the approval gate before touching isolated sandboxes.',
       }}
     >
+      <AnswerCard
+        id="agent-short-answer"
+        variant="capsule"
+        eyebrow="Short answer · Approval-gated agents & microVM sandboxes"
+        heading="Build cost-capped, approval-gated AI agents on Cloudflare Workers"
+        leadLabel="Short answer:"
+        summary="@aisaaskit/kit/agent and @aisaaskit/kit/sandbox run resumable Protocol v2 SSE agents on Cloudflare Workers with per-run maxCostUsd and maxSteps cost guardrails, human-in-the-loop tool approvals, durable R2/D1 WorkspaceFS and lazy E2B Firecracker or Cloudflare Containers microVMs billed per second into AISaaS Console unit economics."
+      />
       <Code code="aisaaskit project add agent --json" />
       <p>
         Choose the <a href="#runner">sandbox variant</a> instead for shell access.

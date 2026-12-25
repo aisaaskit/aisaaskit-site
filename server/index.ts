@@ -1,7 +1,11 @@
 import { Hono } from 'hono'
 import type { ServiceBindingFetcher } from '@aisaaskit/kit/analytics'
-import { createTrackingRoutes } from '@aisaaskit/kit/tracking'
-import { tracking } from '../shared/tracking.js'
+import { createTrackingRoutes, handleCollectEvents } from '@aisaaskit/kit/tracking'
+import {
+  hasQaOrInternalPathParam,
+  isBotOrHeadlessUserAgent,
+  tracking,
+} from '../shared/tracking.js'
 import { version } from '../web/src/data/landing.js'
 import {
   AuditInputError,
@@ -42,15 +46,15 @@ const SITE_CSP = [
 
 function normalizeAssetContentType(rawCt: string | null, reqPath: string): string | null {
   const ct = (rawCt ?? '').trim()
-  if (!ct) {
+  const mediaType = ct.split(';')[0]?.trim().toLowerCase() ?? ''
+  if (!ct || mediaType === 'application/octet-stream') {
     if (reqPath.endsWith('.xml')) return 'application/xml; charset=utf-8'
     if (reqPath.endsWith('.md')) return 'text/markdown; charset=utf-8'
     if (reqPath.endsWith('.txt')) return 'text/plain; charset=utf-8'
     if (reqPath.endsWith('.json')) return 'application/json; charset=utf-8'
-    return null
+    return ct || null
   }
   if (/;\s*charset\s*=/i.test(ct)) return ct
-  const mediaType = ct.split(';')[0]?.trim().toLowerCase() ?? ''
   if (
     mediaType.startsWith('text/') ||
     mediaType === 'application/xml' ||
@@ -62,6 +66,44 @@ function normalizeAssetContentType(rawCt: string | null, reqPath: string): strin
   }
   return ct
 }
+
+function isBotOrHeadlessRequest(request: Request): boolean {
+  if (isBotOrHeadlessUserAgent(request.headers.get('user-agent'))) return true
+  const secChUa = request.headers.get('sec-ch-ua') ?? ''
+  if (/headlesschrome/i.test(secChUa)) return true
+  const purpose = (
+    request.headers.get('purpose') ??
+    request.headers.get('sec-purpose') ??
+    request.headers.get('x-purpose') ??
+    ''
+  ).toLowerCase()
+  return purpose.includes('prefetch') || purpose.includes('preview')
+}
+
+function payloadHasQaOrInternalPath(rawText: string): boolean {
+  try {
+    const parsed = JSON.parse(rawText) as {
+      path?: unknown
+      events?: Array<{ path?: unknown }>
+    }
+    if (typeof parsed?.path === 'string' && hasQaOrInternalPathParam(parsed.path)) {
+      return true
+    }
+    if (Array.isArray(parsed?.events)) {
+      return parsed.events.some(
+        (ev) => typeof ev?.path === 'string' && hasQaOrInternalPathParam(ev.path),
+      )
+    }
+  } catch {
+    // Let handleCollectEvents return the standard 400 Invalid JSON error.
+  }
+  return false
+}
+
+const TRACKING_CONFIG = {
+  projectId: 'aisaaskit',
+  events: tracking.events,
+} as const
 
 function applySiteSecurityHeaders(headers: Headers, production: boolean): void {
   if (production) {
@@ -191,11 +233,64 @@ app.post('/api/audit', async (c) => {
   }
 })
 
-// First-party managed event collector (POST /e & POST /api/events) with automatic QA isolation
-createTrackingRoutes(app, {
-  projectId: 'aisaaskit',
-  events: tracking.events,
-})
+// First-party managed event collector (POST /e & POST /api/events) with automatic QA,
+// internal, and bot/headless UA isolation so automated traffic never pollutes human funnels.
+for (const trackingPath of ['/e', '/api/events'] as const) {
+  app.use(trackingPath, async (c, next) => {
+    if (c.req.method !== 'POST') {
+      await next()
+      return
+    }
+    const isBot = isBotOrHeadlessRequest(c.req.raw)
+    let rawText: string | null = null
+    let pathIsQa = false
+    if (!isBot && c.req.header('x-aisaas-qa') !== '1') {
+      try {
+        rawText = await c.req.raw.clone().text()
+        pathIsQa = payloadHasQaOrInternalPath(rawText)
+      } catch {
+        rawText = null
+      }
+    }
+    if (!isBot && !pathIsQa) {
+      await next()
+      return
+    }
+    const headers = new Headers(c.req.raw.headers)
+    headers.set('x-aisaas-qa', '1')
+    const bodyText = rawText ?? (await c.req.raw.text())
+    const taggedRequest = new Request(c.req.url, {
+      method: 'POST',
+      headers,
+      body: bodyText,
+    })
+    let execCtx: Parameters<typeof handleCollectEvents>[3]
+    try {
+      execCtx = c.executionCtx
+    } catch {
+      execCtx = undefined
+    }
+    const res = await handleCollectEvents(taggedRequest, c.env, TRACKING_CONFIG, execCtx)
+    if (isBot && res.ok) {
+      try {
+        const data = (await res.clone().json()) as Record<string, unknown>
+        if (typeof data === 'object' && data !== null && 'traffic' in data) {
+          data.traffic = 'bot'
+          data.is_internal = true
+          return new Response(JSON.stringify(data), {
+            status: res.status,
+            headers: { 'content-type': 'application/json; charset=utf-8' },
+          })
+        }
+      } catch {
+        // Fall through to original response
+      }
+    }
+    return res
+  })
+}
+
+createTrackingRoutes(app, TRACKING_CONFIG)
 
 // Hosted Read-Only MCP Streamable HTTP endpoint (JSON-RPC 2.0) + Discovery Server Card
 app.all('/mcp', (c) => handleMcpRequest(c))

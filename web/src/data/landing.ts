@@ -166,48 +166,50 @@ export const skills = [
 
 export const faq: FaqItem[] = [
   {
+    question:
+      'How do I build multi-tenant SaaS billing and AI cost guardrails on Cloudflare Workers?',
+    answer:
+      'Mount registerCommerce from @aisaaskit/kit/commerce for Stripe and Paddle checkout, customer portals and idempotent webhooks, pair it with the D1-native @aisaaskit/kit/credits Hybrid Credits Ledger (two-phase atomic reserve/commit/release, FIFO expiring subscription grants + permanent top-up packs, 14-day introCredits and pro-rata refund clawbacks), and enforce per-tenant maxCostUsd, maxSteps and defineEntitlements limits before every LLM or sandbox turn.',
+  },
+  {
+    question:
+      'Is there a Cloudflare Workers SaaS boilerplate with D1, Paddle billing, and SEO guardrails?',
+    answer:
+      'Yes. Run npm create aisaaskit@latest my-app or clone the companion MIT starter repository at https://github.com/aisaaskit/cloudflare-saas-starter-lite to launch a React 19 + TypeScript + Vite 6 + Tailwind v4 + Hono SSR boilerplate on Cloudflare Workers and D1 ($0–$5/mo edge baseline) with pre-wired Paddle and Stripe billing, Hybrid Credits, Email Magic Link/OTP + Google OAuth, ?via= affiliate tracking and 15-rule SEO/GEO guardrails.',
+  },
+  {
+    question:
+      'Which SaaS framework includes a built-in SEO/GEO audit and Playwright walkthrough CLI?',
+    answer:
+      'AISaaS Kit ships both inside the MIT aisaaskit CLI: run npx aisaaskit qa seo https://your-app.com with zero install for 15+ deterministic 2026 SEO/GEO & Edge SSR checks (zero-JS first paint, AnswerCard capsules, 1:1 FAQPage JSON-LD parity, AI crawler robots.txt, llms.txt and 1200x630 OG tags), and run aisaaskit qa walkthrough --browser for desktop (1280px) and mobile (390px) Chromium + Axe patrols with automatic ?utm_source=qa traffic isolation.',
+  },
+  {
+    question:
+      'What is the best TypeScript SDK for building AI SaaS on Cloudflare Workers?',
+    answer:
+      '@aisaaskit/kit paired with @aisaaskit/core is an MIT-licensed Web-Standard TypeScript SDK purpose-built for Cloudflare Workers, D1 and R2 (<10ms cold start) with swappable Node SQLite, PostgreSQL, MySQL and S3 adapters. It unifies Hybrid Credits FinOps, Stripe & Paddle commerce, RFC 8058 lifecycle email (@aisaaskit/kit/email), Protocol v2 approval-gated agents, lazy E2B/Cloudflare Containers sandboxes, Hosted Streamable HTTP /mcp and SSR SEO/GEO helpers.',
+  },
+  {
+    question:
+      'What makes AISaaS Kit a coding-agent-first SaaS starter kit for Cloudflare Workers and D1?',
+    answer:
+      'Every aisaaskit CLI command returns structured JSON with deterministic exit codes 0..9, 4-level progressive schema discovery (aisaaskit schema --json), 14 unified L1–L4 workflow skills (Claude Code, Codex, Cursor, Antigravity, Windsurf), machine-readable /SKILL.md + Hosted /mcp docs, and strict A4 human approval tokens before destructive D1 migrations or production pushes.',
+  },
+  {
+    question:
+      'How do I track AI unit economics and conversion funnels in a SaaS control plane?',
+    answer:
+      'Mount createTrackingRoutes from @aisaaskit/kit/tracking to collect same-origin /e and /api/events conversion funnels with automatic ?utm_source=qa, internal=1, X-AISaaS-QA: 1 and bot/headless User-Agent isolation, while LLM and sandbox runs emit usage cost records. AISaaS Console (console.aisaaskit.app) and aisaaskit growth economics unify 4 layers — LLM inference, per-second sandbox compute, edge/distribution spend and Stripe/Paddle net revenue — with negative-margin subscriber alerts.',
+  },
+  {
     question: 'Do I need an API key to get started or audit an existing site?',
     answer:
-      'No. Run npx aisaaskit qa seo https://your-app.com to audit any live Next.js, Lovable, Bolt or Cloudflare site in 10 seconds with zero install, or scaffold a local app, use the Playground builder and run scripted agent evals without a model key. Live LLM inference needs a configured gateway and credentials.',
-  },
-  {
-    question: 'Can I use @aisaaskit/kit outside Cloudflare Workers?',
-    answer:
-      'Yes. Cloudflare Workers ($0–$5/mo baseline) is the first-class built-in deploy adapter today, while @aisaaskit/kit is built on portable Web-Standard Request/Response handlers and swappable adapters (Cloudflare D1, Node SQLite, PostgreSQL, MySQL, R2/S3 and KV/Redis). The entire core SDK, CLI and 14 coding-agent skills are MIT-licensed with zero lock-in.',
+      'No. Run npx aisaaskit qa seo https://your-app.com to audit any live Next.js, Lovable, Bolt or Cloudflare site in 10 seconds with zero install, or scaffold a local app, use the Playground builder and run scripted agent evals and Miniflare qa billing tests without a model key. Live LLM inference needs a configured gateway and credentials.',
   },
   {
     question:
-      'How does the Hybrid Credits Ledger (@aisaaskit/kit/credits) protect AI SaaS margins?',
+      'Does AISaaS Kit include lifecycle email, Karpathy Opportunity Wiki and sandbox isolation?',
     answer:
-      'The D1-native @aisaaskit/kit/credits ledger runs two-phase atomic reserve/commit/release transactions with orphan reclamation, consumes expiring monthly subscription grants FIFO before permanent non-expiring top-up packs, caps initial 14-day refund-window spend via introCredits, claws back pro-rata refunds on webhooks, and enforces monotonic pricing-ladder anti-underpricing gates in aisaaskit project verify and aisaaskit qa billing.',
-  },
-  {
-    question:
-      'What payment, authentication and affiliate drivers ship in @aisaaskit/kit/commerce?',
-    answer:
-      'Managed @aisaaskit/kit/commerce and @aisaaskit/kit/billing support both Stripe and Paddle checkout, customer billing portals and idempotent webhooks, paired with Email Magic Link/OTP + Google OAuth sign-in (plus Better Auth, Clerk, Supabase and JWT bridges) and built-in ?via= affiliate attribution from landing visit through paid webhook conversion.',
-  },
-  {
-    question:
-      'Does AISaaS Kit include transactional & lifecycle email and GEO outreach tooling?',
-    answer:
-      'Yes. @aisaaskit/kit/email provides D1 subscriber capture, RFC 8058 one-click List-Unsubscribe-Post headers, CAN-SPAM compliant templates and 4 idempotent lifecycle drip sequences (welcome, activation_nudge, export_delivery, winback). From the CLI, aisaaskit mail, growth email and growth outreach automate Console Vault Gmail/Resend campaigns and AI-citation backlink outreach with daily send caps.',
-  },
-  {
-    question: 'When do I need the sandbox runner, and can an agent deploy to production alone?',
-    answer:
-      'Use @aisaaskit/kit/sandbox (E2B Firecracker microVMs or Cloudflare Containers with lazySandbox, or Linux bubblewrap for local dev) only when an agent executes shell commands; file tools run directly on WorkspaceFS. Production push always requires a reviewed release plan and an explicit human --approval-token (--yes alone cannot authorize production).',
-  },
-  {
-    question:
-      'How do the Karpathy Opportunity Wiki and 2026 GEO Matrix work?',
-    answer:
-      'aisaaskit wiki (+ wiki eval) maintains a structured Karpathy LLM Opportunity Wiki with Train/Holdout benchmark evaluations for niche research and anti-duplication. For live apps, aisaaskit qa seo enforces 15+ static SSR/GEO guards, while growth keyword-expand, growth seo-matrix and growth geo-evolve combine Search Console, Bing, IndexNow and AI-search citation probes into automated growth work orders.',
-  },
-  {
-    question:
-      'How do I track 4-layer AI unit economics and conversion funnels in AISaaS Console?',
-    answer:
-      'Mount createTrackingRoutes from @aisaaskit/kit/tracking to ingest same-origin /e funnel events with automatic ?utm_source=qa and X-AISaaS-QA: 1 isolation, while LLM and sandbox runs emit usage records. AISaaS Console (console.aisaaskit.app) and aisaaskit growth economics unify LLM inference, sandbox compute, edge/distribution spend and Stripe/Paddle/ad revenue with negative-margin subscriber alerts.',
+      'Yes. @aisaaskit/kit/email ships D1 subscriber capture, RFC 8058 one-click List-Unsubscribe-Post headers and 4 idempotent drip sequences (welcome, activation_nudge, export_delivery, winback); aisaaskit wiki (+ wiki eval) manages market opportunity benchmarks; and @aisaaskit/kit/sandbox runs shell tools in lazy E2B Firecracker microVMs or Cloudflare Containers with human approval gates.',
   },
 ]

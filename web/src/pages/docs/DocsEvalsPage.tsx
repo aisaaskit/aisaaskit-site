@@ -2,8 +2,52 @@ import React from 'react'
 import { deploy, evaluate, qa } from '../../../../shared/builder.js'
 import { AnswerCard } from '../../components/AnswerCard.js'
 import { Code } from '../../components/Code.js'
+import { ComparisonTable } from '../../components/ComparisonTable.js'
 import { DocsLayout } from '../../components/DocsLayout.js'
+import { FaqAccordion } from '../../components/FaqAccordion.js'
 import { ResponsivePicture } from '../../components/ResponsivePicture.js'
+import type { ComparisonRow, FaqItem } from '../../data/landing.js'
+
+const EVAL_GATES: readonly ComparisonRow[] = [
+  {
+    metric: 'Canary Agent Evals',
+    version: 'aisaaskit ai eval run',
+    purpose:
+      'Runs deterministic tool/budget checks and LLM rubric judges with a deliberately failing canary case to detect invalid judges.',
+  },
+  {
+    metric: '15-Rule SEO/GEO Audit',
+    version: 'aisaaskit qa seo',
+    purpose:
+      'Verifies zero-JS SSR first paint, canonical tags, 1200x630 OG metadata, AnswerCard capsules, 1:1 FAQPage JSON-LD and AI crawler access.',
+  },
+  {
+    metric: 'Playwright Walkthrough',
+    version: 'aisaaskit qa walkthrough --browser',
+    purpose:
+      'Drives desktop (1280px) and mobile (390px) Chromium journeys with Axe WCAG AA checks and automatic ?utm_source=qa traffic isolation.',
+  },
+  {
+    metric: 'Sitemap & MCP Smoke',
+    version: 'qa smoke --sitemap · qa mcp',
+    purpose:
+      'Confirms every sitemap URL returns HTTP 200 with HSTS/CSP headers and validates Streamable HTTP JSON-RPC 2.0 /mcp endpoints.',
+  },
+]
+
+export const DOCS_EVALS_FAQ: readonly FaqItem[] = [
+  {
+    question:
+      'How do Playwright walkthroughs avoid polluting production analytics in AISaaS Kit?',
+    answer:
+      'aisaaskit qa walkthrough --browser automatically appends ?utm_source=qa and sends X-AISaaS-QA: 1 headers, while @aisaaskit/kit/tracking and server bot/headless UA middleware classify synthetic runs as internal or bot traffic so human conversion funnels remain clean.',
+  },
+  {
+    question: 'What is a canary check in aisaaskit ai eval run?',
+    answer:
+      'A canary is an intentionally flawed test case that the evaluation judge must reject. If the canary passes, the CLI returns invalid_judge and stops release promotion until the rubric or judge is fixed.',
+  },
+]
 
 export function DocsEvalsPage() {
   return (
@@ -160,6 +204,20 @@ export function DocsEvalsPage() {
         (L4). For L4, change one variable, compare blind replays and require human
         approval before promotion.
       </p>
+
+      <ComparisonTable
+        id="eval-gates"
+        heading="Pre-release verification gates"
+        caption="Automated gates executed before any Cloudflare Workers release is promoted to production."
+        columns={['Gate', 'CLI Command', 'Release guarantee']}
+        rows={EVAL_GATES}
+      />
+
+      <FaqAccordion
+        id="evals-faq"
+        heading="Evals, Playwright QA & Release Gates FAQ"
+        items={DOCS_EVALS_FAQ}
+      />
     </DocsLayout>
   )
 }

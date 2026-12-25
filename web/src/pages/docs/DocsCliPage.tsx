@@ -2,8 +2,62 @@ import React from 'react'
 import { EXIT_CODES } from '@aisaaskit/core/contracts'
 import { AnswerCard } from '../../components/AnswerCard.js'
 import { Code } from '../../components/Code.js'
+import { ComparisonTable } from '../../components/ComparisonTable.js'
 import { DocsLayout } from '../../components/DocsLayout.js'
-import { version } from '../../data/landing.js'
+import { FaqAccordion } from '../../components/FaqAccordion.js'
+import { version, type ComparisonRow, type FaqItem } from '../../data/landing.js'
+
+const QA_CLI_TABLE: readonly ComparisonRow[] = [
+  {
+    metric: 'npx aisaaskit qa seo <url>',
+    version: '15+ GEO rules',
+    purpose:
+      'Audits zero-JS SSR first paint, <=60-char titles, 1200x630 OG metadata, AnswerCard capsules, 1:1 FAQPage JSON-LD, robots.txt AI crawlers and llms.txt.',
+  },
+  {
+    metric: 'aisaaskit qa walkthrough --browser',
+    version: 'Playwright + Axe',
+    purpose:
+      'Runs desktop (1280px) and mobile (390px) Chromium walkthroughs, WCAG AA Axe checks and mobile overflow assertions with ?utm_source=qa isolation.',
+  },
+  {
+    metric: 'aisaaskit qa billing --dir .',
+    version: 'Miniflare D1 E2E',
+    purpose:
+      'Verifies 2-phase Hybrid Credits reserve/commit/release, 14-day introCredits unlocks, FIFO buckets and Stripe/Paddle refund clawbacks.',
+  },
+  {
+    metric: 'aisaaskit qa smoke --sitemap',
+    version: 'Full-site HTTP',
+    purpose:
+      'Probes every canonical URL in sitemap.xml for HTTP 200, canonical parity, HSTS/CSP headers and zero template leakage.',
+  },
+  {
+    metric: 'aisaaskit growth seo-matrix',
+    version: 'GSC + Bing + OpenSEO',
+    purpose:
+      'Joins Search Console, Bing indexing, OpenSEO AI-citation probes and live HTTP checks into deduplicated GEO work orders.',
+  },
+]
+
+export const DOCS_CLI_FAQ: readonly FaqItem[] = [
+  {
+    question:
+      'How does the aisaaskit CLI combine SEO/GEO auditing with Playwright browser walkthroughs?',
+    answer:
+      'Install aisaaskit from npm (https://www.npmjs.com/package/aisaaskit) or run npx aisaaskit qa seo https://your-app.com with zero install for 15+ deterministic SSR/GEO rules, then run aisaaskit qa walkthrough --browser to test desktop and mobile Chromium flows with Axe accessibility and automatic ?utm_source=qa traffic isolation.',
+  },
+  {
+    question: 'Why do all aisaaskit CLI commands use JSON output and exit codes 0..9?',
+    answer:
+      'Structured JSON payloads, progressive schema discovery (aisaaskit schema --json) and deterministic exit codes 0..9 let coding agents (Claude Code, Codex, Cursor, Antigravity) reliably parse pass/fail/inconclusive verdicts and stop immediately on verification or approval gates.',
+  },
+  {
+    question: 'Can I run qa seo and qa walkthrough against the MIT starter repository?',
+    answer:
+      'Yes. Both npx aisaaskit qa seo and aisaaskit qa walkthrough --serve --browser work directly against apps scaffolded via npm create aisaaskit@latest or cloned from https://github.com/aisaaskit/cloudflare-saas-starter-lite.',
+  },
+]
 
 const REASONS = [
   'Command completed. Read the verdict before continuing.',
@@ -52,8 +106,22 @@ export function DocsCliPage() {
       />
       <p>
         Mistyped CLI flags return a structured <code>UNKNOWN_FLAG</code> notice with
-        a <code>Did you mean</code> suggestion instead of silent ignores.
+        a <code>Did you mean</code> suggestion instead of silent ignores. Install
+        from <a href="https://www.npmjs.com/package/aisaaskit">npm (aisaaskit)</a>{' '}
+        or test against the MIT starter at{' '}
+        <a href="https://github.com/aisaaskit/cloudflare-saas-starter-lite">
+          cloudflare-saas-starter-lite
+        </a>
+        .
       </p>
+
+      <ComparisonTable
+        id="cli-qa-matrix"
+        heading="Built-in SEO/GEO audit & Playwright walkthrough CLI commands"
+        caption="Deterministic verification commands included in the MIT aisaaskit CLI."
+        columns={['Command', 'Engine', 'What it verifies']}
+        rows={QA_CLI_TABLE}
+      />
 
       <h2 id="discover">
         Pre-build discovery &amp; Karpathy Opportunity Wiki (<code>discover</code>{' '}
@@ -195,6 +263,12 @@ export function DocsCliPage() {
           </div>
         ))}
       </dl>
+
+      <FaqAccordion
+        id="cli-faq"
+        heading="SEO/GEO Audit & Playwright CLI FAQ"
+        items={DOCS_CLI_FAQ}
+      />
     </DocsLayout>
   )
 }

@@ -3,7 +3,56 @@ import { AnswerCard } from '../../components/AnswerCard.js'
 import { Code } from '../../components/Code.js'
 import { ComparisonTable } from '../../components/ComparisonTable.js'
 import { DocsLayout } from '../../components/DocsLayout.js'
+import { FaqAccordion } from '../../components/FaqAccordion.js'
 import { ResponsivePicture } from '../../components/ResponsivePicture.js'
+import type { ComparisonRow, FaqItem } from '../../data/landing.js'
+
+const ECONOMICS_LAYERS: readonly ComparisonRow[] = [
+  {
+    metric: 'Layer 1 · LLM Inference',
+    version: 'Per-turn tokens',
+    purpose:
+      'Tracks model, prompt/completion tokens and exact USD burn per tenant, feature and agent run via /ai gateway and usage records.',
+  },
+  {
+    metric: 'Layer 2 · Sandbox Compute',
+    version: 'Per-second microVM',
+    purpose:
+      'Maps E2B Firecracker and Cloudflare Containers bash_exec durations via sandboxUsageToCostRecord into usage-costs/batch.',
+  },
+  {
+    metric: 'Layer 3 · Edge & Distribution',
+    version: 'Infra + outreach',
+    purpose:
+      'Accounts for Cloudflare Workers, D1, R2 and paid/email distribution overhead against active workspace cohorts.',
+  },
+  {
+    metric: 'Layer 4 · Net Revenue & Funnels',
+    version: 'Stripe/Paddle + /e',
+    purpose:
+      'Joins verified Stripe/Paddle net payouts and ?via= affiliate fees with QA/bot-isolated same-origin /e conversion funnels.',
+  },
+]
+
+export const DOCS_GROWTH_FAQ: readonly FaqItem[] = [
+  {
+    question:
+      'How do I track AI unit economics and conversion funnels in a SaaS control plane?',
+    answer:
+      'Mount createTrackingRoutes from @aisaaskit/kit/tracking for same-origin /e and /api/events conversion funnels with automatic ?utm_source=qa, internal=1 and bot/headless UA isolation, and forward LLM inference, sandbox compute and Stripe/Paddle net revenue into AISaaS Console (console.aisaaskit.app) or query aisaaskit growth economics --json for 4-layer gross-margin alerts.',
+  },
+  {
+    question:
+      'How does AISaaS Kit stop Playwright QA runs and crawlers from polluting conversion funnels?',
+    answer:
+      'Both client (@aisaaskit/kit/browser) and server (@aisaaskit/kit/tracking plus bot/headless UA detection) stamp ?utm_source=qa, ?internal=1, X-AISaaS-QA: 1, navigator.webdriver and search/AI crawler requests as internal or bot traffic so real human funnel conversion rates stay uncontaminated.',
+  },
+  {
+    question: 'How do growth seo-matrix and growth geo-evolve improve AI search citations?',
+    answer:
+      'growth seo-matrix audits Google Search Console, Bing indexing, OpenSEO AI-search citation prompts and live HTTP SSR/JSON-LD rules in one matrix, while growth keyword-expand and growth geo-evolve queue deduplicated, non-cannibalizing GEO tickets and IndexNow pushes.',
+  },
+]
 
 const LOOPS = [
   {
@@ -81,6 +130,13 @@ aisaaskit qa pricing-parity --project my-app --json`}
         pricing-ladder gates), Console alerts operators immediately if any plan or
         heavy subscriber slips toward negative gross margin.
       </p>
+      <ComparisonTable
+        id="unit-economics-layers"
+        heading="4-layer AI unit economics & conversion funnel model"
+        caption="How AISaaS Console attributes LLM, sandbox, edge and Stripe/Paddle revenue alongside QA-isolated /e funnels."
+        columns={['Cost / Revenue Layer', 'Granularity', 'Control Plane attribution']}
+        rows={ECONOMICS_LAYERS}
+      />
 
       <h2>2. Single-variable change log &amp; observation-window experiments</h2>
       <div className="art-frame doc-visual">
@@ -195,6 +251,12 @@ aisaaskit ops memory search --help
 aisaaskit ai eval run --env sandbox --push --json
 aisaaskit ai eval compare --help
 aisaaskit ai eval harvest --help`}
+      />
+
+      <FaqAccordion
+        id="growth-faq"
+        heading="AI Unit Economics, Funnels & GEO Growth FAQ"
+        items={DOCS_GROWTH_FAQ}
       />
     </DocsLayout>
   )

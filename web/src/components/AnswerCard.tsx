@@ -22,7 +22,7 @@ export function AnswerCard({
   return (
     <section
       aria-labelledby={id}
-      className={variant === 'capsule' ? 'answer-card answer-capsule' : 'answer-card'}
+      className={variant === 'capsule' ? 'answer-card geo-capsule answer-capsule' : 'answer-card'}
       data-geo-block="answer-card"
     >
       {eyebrow ? <div className="eyebrow">{eyebrow}</div> : null}

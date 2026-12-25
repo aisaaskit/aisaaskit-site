@@ -44,7 +44,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     path: '/docs/kit',
     title: 'Kit SDK: D1, Paddle & AI Guardrails — AISaaS Kit',
     description:
-      'Portable Web-Standard TypeScript SDK (@aisaaskit/kit): Cloudflare D1/PG/R2 adapters, Paddle and Stripe billing, AI cost guardrails, Hosted MCP and edge SEO.',
+      'Portable TypeScript SDK (@aisaaskit/kit): Cloudflare D1/PG/R2 adapters, Paddle & Stripe billing, AI cost guardrails, Hosted MCP and edge SEO/GEO.',
     breadcrumbLabel: 'Kit runtime',
   },
   '/docs/agent': {
@@ -100,7 +100,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     path: '/404',
     title: 'Page not found — AISaaS Kit',
     description:
-      'The requested route does not exist on aisaaskit.app. Return to the homepage, documentation or CLI playground.',
+      'The requested route does not exist on aisaaskit.app. Return to the homepage, Cloudflare Workers documentation or playground.',
     noindex: true,
   },
 }
@@ -168,8 +168,11 @@ export function renderRouteHeadHtml(pathname: string): string {
     email: 'support@aisaaskit.app',
     sameAs: [
       'https://github.com/aisaaskit/aisaas',
+      'https://github.com/aisaaskit/cloudflare-saas-starter-lite',
       'https://github.com/aisaaskit',
       'https://www.npmjs.com/package/aisaaskit',
+      'https://www.npmjs.com/package/@aisaaskit/kit',
+      'https://www.npmjs.com/package/@aisaaskit/core',
       'https://console.aisaaskit.app',
     ],
     contactPoint: {
@@ -218,6 +221,16 @@ export function renderRouteHeadHtml(pathname: string): string {
     {
       ogImage,
       ogType: article ? 'article' : 'website',
+      ...(!meta.noindex
+        ? {
+            primaryImageOfPage: {
+              url: ogImage,
+              width: 1200,
+              height: 630,
+              alt: meta.title,
+            },
+          }
+        : {}),
       jsonLd: [
         org,
         ...(webPage ? [webPage] : []),

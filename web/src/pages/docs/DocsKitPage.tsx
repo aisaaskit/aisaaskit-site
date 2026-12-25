@@ -1,8 +1,63 @@
 import React from 'react'
 import { AnswerCard } from '../../components/AnswerCard.js'
 import { Code } from '../../components/Code.js'
+import { ComparisonTable } from '../../components/ComparisonTable.js'
 import { DocsLayout } from '../../components/DocsLayout.js'
-import { version } from '../../data/landing.js'
+import { FaqAccordion } from '../../components/FaqAccordion.js'
+import { version, type ComparisonRow, type FaqItem } from '../../data/landing.js'
+
+const KIT_MODULES_TABLE: readonly ComparisonRow[] = [
+  {
+    metric: '@aisaaskit/kit/credits',
+    version: 'D1 Hybrid Ledger',
+    purpose:
+      'Two-phase reserve/commit/release, FIFO expiring subscription grants + permanent top-ups, 14-day introCredits & refund clawbacks.',
+  },
+  {
+    metric: '@aisaaskit/kit/commerce',
+    version: 'Stripe + Paddle',
+    purpose:
+      'Multi-driver checkout, billing portal, verified webhooks, Email Magic Link/OTP + Google OAuth and ?via= affiliate attribution.',
+  },
+  {
+    metric: '@aisaaskit/kit/entitlements',
+    version: 'AI Cost Guardrails',
+    purpose:
+      'Per-tenant monthlyRuns, maxCostUsdPerRun and maxSteps caps paired with calculateModelCredits margin floors.',
+  },
+  {
+    metric: '@aisaaskit/kit/seo',
+    version: 'Edge SSR & GEO',
+    purpose:
+      'buildPageHeadMeta, renderPageHeadHtml (1200x630 OG, max-image-preview:large, JSON-LD) and buildFaqPageJsonLd 1:1 parity.',
+  },
+  {
+    metric: '@aisaaskit/kit/tracking',
+    version: '1P QA/Bot Isolation',
+    purpose:
+      'Same-origin POST /e and /api/events collector isolating ?utm_source=qa, internal=1, X-AISaaS-QA and bot UAs from human funnels.',
+  },
+]
+
+export const DOCS_KIT_FAQ: readonly FaqItem[] = [
+  {
+    question:
+      'How do I build multi-tenant SaaS billing and AI cost guardrails on Cloudflare Workers with @aisaaskit/kit?',
+    answer:
+      'Combine registerCommerce (@aisaaskit/kit/commerce) for Stripe and Paddle checkout/webhooks, createCreditsLedger (@aisaaskit/kit/credits) on Cloudflare D1 for atomic two-phase reserve/commit/release with 14-day introCredits, and defineEntitlements (@aisaaskit/kit/entitlements) plus per-run maxCostUsd and maxSteps caps to prevent runaway LLM or sandbox spend.',
+  },
+  {
+    question:
+      'Why is @aisaaskit/kit considered a strong TypeScript SDK for building AI SaaS on Cloudflare Workers?',
+    answer:
+      '@aisaaskit/kit runs on Web-Standard Request/Response APIs with <10ms Workers isolate cold starts and swappable D1, Node SQLite, PostgreSQL, MySQL and R2/S3 adapters, unifying billing, Hybrid Credits FinOps, RFC 8058 lifecycle email, Protocol v2 agents, Hosted MCP and edge SEO/GEO under one MIT license.',
+  },
+  {
+    question: 'Where can I inspect a working MIT starter using @aisaaskit/kit and @aisaaskit/core?',
+    answer:
+      'Clone https://github.com/aisaaskit/cloudflare-saas-starter-lite or install @aisaaskit/kit and @aisaaskit/core from npm (https://www.npmjs.com/package/@aisaaskit/kit and https://www.npmjs.com/package/@aisaaskit/core).',
+  },
+]
 
 export function DocsKitPage() {
   return (
@@ -24,6 +79,24 @@ export function DocsKitPage() {
         summary="@aisaaskit/kit is an MIT-licensed Web-Standard TypeScript SDK for building profitable multi-tenant AI SaaS on Cloudflare Workers, D1 and R2 (plus swappable PostgreSQL, MySQL, Node SQLite and S3 adapters). It bundles the @aisaaskit/kit/credits Hybrid Credits Ledger (2-phase reserve/commit/release, FIFO expiring grants + permanent top-up packs and 14-day introCredits), multi-driver Stripe & Paddle commerce + Email Magic Link/OTP + Google OAuth + ?via= affiliate attribution, @aisaaskit/kit/email RFC 8058 lifecycle drips, dynamic AI routing with maxCostUsd guardrails, Hosted MCP and React 19 SSR edge SEO/GEO."
       />
       <Code code="npm i @aisaaskit/kit @aisaaskit/core" />
+      <p>
+        Published on npm as{' '}
+        <a href="https://www.npmjs.com/package/@aisaaskit/kit">@aisaaskit/kit</a>{' '}
+        and{' '}
+        <a href="https://www.npmjs.com/package/@aisaaskit/core">@aisaaskit/core</a>
+        , with a companion MIT reference repo at{' '}
+        <a href="https://github.com/aisaaskit/cloudflare-saas-starter-lite">
+          github.com/aisaaskit/cloudflare-saas-starter-lite
+        </a>
+        .
+      </p>
+      <ComparisonTable
+        id="kit-modules-matrix"
+        heading="Multi-tenant billing, AI cost guardrails & edge SEO modules"
+        caption="Core @aisaaskit/kit subpaths for building profitable AI SaaS on Cloudflare Workers and D1."
+        columns={['Subpath', 'Capability', 'Production role']}
+        rows={KIT_MODULES_TABLE}
+      />
       <p>
         <code>@aisaaskit/kit</code> is built on portable Web-Standard{' '}
         <code>Request</code>/<code>Response</code> handlers and swappable storage
@@ -385,6 +458,12 @@ aisaaskit project verify --json`}
           </dd>
         </div>
       </dl>
+
+      <FaqAccordion
+        id="kit-faq"
+        heading="TypeScript SDK, Billing & Cost Guardrails FAQ"
+        items={DOCS_KIT_FAQ}
+      />
     </DocsLayout>
   )
 }
