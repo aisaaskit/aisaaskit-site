@@ -20,6 +20,37 @@ export interface McpEnvBindings {
   DASHBOARD?: ServiceBindingFetcher
 }
 
+const CAPABILITY_INDEX = [
+  {
+    title: 'Hybrid Credits Ledger & FinOps Margin Governance (@aisaaskit/kit/credits)',
+    url: 'https://aisaaskit.app/docs/kit#credits',
+    summary:
+      'D1-native portable Hybrid Credits Ledger: 2-phase atomic reserve/commit/release, FIFO expiring subscription grants + non-expiring top-up packs, 14-day refund-window introCredits, pro-rata refund clawbacks, credits-governance monotonic pricing-ladder gates and aisaaskit qa billing.',
+    kind: 'page' as const,
+  },
+  {
+    title: 'Multi-Driver Commerce, Auth & Affiliates (@aisaaskit/kit/commerce)',
+    url: 'https://aisaaskit.app/docs/kit#commerce',
+    summary:
+      'Managed Stripe + Paddle checkout, customer billing portal and idempotent webhooks, Email Magic Link/OTP + Google OAuth sign-in, and ?via= affiliate attribution.',
+    kind: 'page' as const,
+  },
+  {
+    title: 'Lifecycle Email Engine & Outreach (@aisaaskit/kit/email, aisaaskit mail, growth email/outreach)',
+    url: 'https://aisaaskit.app/docs/kit#email',
+    summary:
+      'RFC 8058 one-click List-Unsubscribe-Post headers, CAN-SPAM compliant templates, 4 idempotent lifecycle drip sequences (welcome, activation_nudge, export_delivery, winback), zero-secret Vault Gmail CLI (aisaaskit mail) and AI-citation outreach.',
+    kind: 'page' as const,
+  },
+  {
+    title: 'Karpathy Opportunity Wiki, Encrypted Vault & 2026 GEO Matrix',
+    url: 'https://aisaaskit.app/docs/growth#geo-matrix',
+    summary:
+      'aisaaskit wiki (+ wiki eval Train/Holdout benchmarks), Console Encrypted Vault (growth cred), non-cannibalizing keyword clustering (growth keyword-expand), live HTTP + GSC/OpenSEO matrix (growth seo-matrix), autonomous growth geo-evolve and zero-install npx aisaaskit qa seo.',
+    kind: 'page' as const,
+  },
+]
+
 const DOC_INDEX = [
   ...links.map((l) => ({
     title: l.title,
@@ -27,6 +58,7 @@ const DOC_INDEX = [
     summary: l.description,
     kind: 'page' as const,
   })),
+  ...CAPABILITY_INDEX,
   ...skills.map(([name, level, desc]) => ({
     title: `${name} (${level})`,
     url: 'https://aisaaskit.app/docs/workflows#skills-matrix',
@@ -61,16 +93,16 @@ export const aisaaskitMcpConfig: McpServerConfig<McpEnvBindings> = {
   version,
   title: 'AISaaS Kit Documentation & Scaffolder MCP',
   description:
-    'Read-only MCP server for searching AISaaS Kit v0.3 documentation, listing published npm packages & official skills, and generating verified tool-first agent setup commands.',
+    'Read-only MCP server for searching AISaaS Kit v0.3.30 documentation, Hybrid Credits/Commerce/Email/GEO capabilities, published npm packages, all 14 official skills, and generating verified tool-first agent setup commands.',
   websiteUrl: 'https://aisaaskit.app',
   docsUrl: 'https://aisaaskit.app/docs',
   endpoint: 'https://aisaaskit.app/mcp',
   instructions:
-    'Use search_docs to find CLI/SDK guidance, list_packages to inspect published npm modules and official skills, or generate_agent_setup to produce safe one-command-per-line setup scripts.',
+    'Use search_docs to find CLI/SDK guidance (including Hybrid Credits, Stripe/Paddle commerce, RFC 8058 lifecycle email, Opportunity Wiki, Encrypted Vault, GEO matrix and pricing), list_packages to inspect published npm modules and all 14 official skills, or generate_agent_setup to produce safe one-command-per-line setup scripts.',
   tools: [
     {
       name: 'search_docs',
-      description: 'Search AISaaS Kit docs pages, 9 official skills, and FAQs by keyword.',
+      description: 'Search AISaaS Kit docs pages, commercial capabilities, 14 official skills, pricing and FAQs by keyword.',
       access: 'public',
       inputSchema: {
         type: 'object',
@@ -131,7 +163,7 @@ export const aisaaskitMcpConfig: McpServerConfig<McpEnvBindings> = {
     },
     {
       name: 'list_packages',
-      description: 'List published AISaaS Kit npm packages and all 9 official L1–L4 coding-agent skills.',
+      description: 'List published AISaaS Kit npm packages and all 14 official L1–L4 coding-agent skills.',
       access: 'public',
       inputSchema: {
         type: 'object',
@@ -224,7 +256,7 @@ export const aisaaskitMcpConfig: McpServerConfig<McpEnvBindings> = {
     {
       uri: 'https://aisaaskit.app/SKILL.md',
       name: 'AISaaS Kit Coding Agent SKILL.md',
-      description: 'Primary machine-readable workflow guide for coding agents using aisaaskit.',
+      description: 'Primary machine-readable workflow guide for coding agents using aisaaskit v0.3.30.',
       mimeType: 'text/markdown',
     },
     {

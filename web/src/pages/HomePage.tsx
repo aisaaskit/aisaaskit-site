@@ -36,7 +36,7 @@ const synergy = [
     '/docs/kit',
   ],
   [
-    'Skills · 9 SOPs',
+    'Skills · 14 SOPs',
     'Domain playbook',
     'L1–L4 workflows teaching Claude Code, Codex, Cursor and Antigravity when to discover, verify, audit, experiment, distribute and evolve.',
     '/docs/workflows',
@@ -65,7 +65,7 @@ const features = [
     'Discover before building',
     'Validate demand before project init with discover brief, Google Autocomplete expansion, SERP composition probes, HN/GitHub/Reddit pain mining, competitor spy and RDAP domain checks.',
     '/docs/cli#discover',
-    'aisaaskit discover · aisaas-site-discovery',
+    'aisaaskit discover · aisaaskit-site-discovery',
   ],
   [
     '02',
@@ -105,9 +105,9 @@ const features = [
   [
     '07',
     'Growth, Distribution & L1–L4 evolution',
-    'Run multi-site growth audit, 8-dimension growth diagnose, 4-layer economics, observation-window experiments, growth distribution sync-prs, growth promote & IndexNow attribution, ops ticket/memory triage and L4 blind-replay evolution across 9 official Skills, MCP, @aisaaskit/plugin-game and @aisaaskit/plugin-ml.',
+    'Run multi-site growth audit, 8-dimension growth diagnose, 4-layer economics, observation-window experiments, growth distribution sync-prs, growth promote & IndexNow attribution, ops ticket/memory triage and L4 blind-replay evolution across 14 official Skills, MCP, @aisaaskit/plugin-game and @aisaaskit/plugin-ml.',
     '/docs/growth',
-    'growth · sync-prs · ops · 9 skills',
+    'growth · sync-prs · ops · 14 skills',
   ],
 ] as const
 
@@ -269,7 +269,7 @@ export function HomePage() {
           <AnswerCard
             id="short-answer-heading"
             variant="capsule"
-            eyebrow="Entity definition · v0.3.21"
+            eyebrow="Entity definition · v0.3.30"
             heading="What is AISaaS Kit?"
             leadLabel="Short answer:"
             summary="AISaaS Kit is a coding-agent-first TypeScript AI SaaS framework composed of @aisaaskit/core (schemas and 0..9 exit codes), @aisaaskit/kit (portable Web-Standard runtime and React 19 + Hono UI), the aisaaskit CLI and the console.aisaaskit.app Control Plane. It ships natively to Cloudflare Workers, D1 and R2 with sub-50ms global edge latency and a $0–$5/mo early-stage infra baseline, while bundling multi-tenant Auth, Paddle/Stripe billing, per-run AI cost guardrails, first-party /e funnels and autonomous SEO/GEO + Playwright QA loops."
@@ -389,7 +389,7 @@ export function HomePage() {
               </div>
               <div className="visual-card-body">
                 <div className="kicker">
-                  9 Official Skills · MCP <span>↗</span>
+                  14 Official Skills · MCP <span>↗</span>
                 </div>
                 <h3>Coding-agent playbooks &amp; guardrails</h3>
                 <p>
@@ -517,7 +517,7 @@ export function HomePage() {
             rows={packages}
           />
           <a className="more" href="/packages">
-            Installation commands and all 9 skills →
+            Installation commands and all 14 skills →
           </a>
         </div>
         <div className="section">

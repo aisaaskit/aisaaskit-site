@@ -24,7 +24,7 @@ export function DocsIndexPage() {
         eyebrow="Short answer · Coding-agent starter kit"
         heading="Scaffold a Cloudflare Workers + D1 AI SaaS in 3 steps"
         leadLabel="Short answer:"
-        summary="Install the aisaaskit CLI (npm i -g aisaaskit), register the 9 official L1–L4 workflow skills plus read-only MCP config for Claude Code, Codex, Cursor or Antigravity, and run npm create aisaaskit@latest my-app to scaffold a React 19 + TypeScript + Vite + Tailwind v4 + Hono app on Cloudflare Workers, D1 and R2 with built-in billing, AI guardrails and Playwright QA."
+        summary="Install the aisaaskit CLI (npm i -g aisaaskit), register the 14 official L1–L4 workflow skills plus read-only MCP config for Claude Code, Codex, Cursor or Antigravity, and run npm create aisaaskit@latest my-app to scaffold a React 19 + TypeScript + Vite + Tailwind v4 + Hono app on Cloudflare Workers, D1 and R2 with built-in Stripe/Paddle + Hybrid Credits billing, AI guardrails and Playwright QA."
       />
       <h2>Recommended path: with a coding agent</h2>
       <p>
@@ -41,7 +41,7 @@ export function DocsIndexPage() {
 
       <h3>2. Equip your agent with Skills and MCP</h3>
       <p>
-        Install the 9 official workflow skills globally and generate the read-only
+        Install the 14 official workflow skills globally and generate the read-only
         MCP config for your coding agent. Swap <code>claude</code> for{' '}
         <code>codex</code>, <code>cursor</code>, <code>antigravity</code>,{' '}
         <code>windsurf</code> or <code>all</code> (for skills), and{' '}

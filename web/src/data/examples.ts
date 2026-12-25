@@ -106,11 +106,12 @@ export function makeRuntime(env: Env) {
   return { db, router, capabilities }
 }`
 
-export const growthCli = `aisaaskit growth sync status --env production --json
+export const growthCli = `npx aisaaskit qa seo https://your-app.com
+aisaaskit growth sync status --env production --json
 aisaaskit growth diagnose --project my-app --days 7 --env production --json
-aisaaskit growth distribution add --project my-app --env production --channel directory --target-name "Launch Directory" --submitted-url https://my-app.example --status submitted --json
-aisaaskit growth indexnow --project my-app --env production --urls https://my-app.example/ --dry-run --json
-aisaaskit qa seo --json`
+aisaaskit growth keyword-expand --project my-app --env production --json
+aisaaskit growth seo-matrix --project my-app --env production --json
+aisaaskit growth indexnow --project my-app --env production --urls https://my-app.example/ --dry-run --json`
 
 export const quick = install + '\n' + init + '\ncd my-app\npnpm install\npnpm dev'
 export const mount = baseline + '\naisaaskit project add agent --json\n' + verify
@@ -123,7 +124,7 @@ export const examples: ReadonlyArray<readonly [string, string, string]> = [
   [
     'Equip Coding Agent',
     equip,
-    'Install the CLI, equip all 9 official skills, print MCP config, authorize via OAuth and list your AISaaS Console workspaces.',
+    'Install the CLI, equip all 14 official skills, print MCP config, authorize via OAuth and list your AISaaS Console workspaces.',
   ],
   [
     'Agent + Sandbox (SDK)',
@@ -141,9 +142,9 @@ export const examples: ReadonlyArray<readonly [string, string, string]> = [
     'Validate demand before building, scaffold with create-aisaaskit and start the local development server.',
   ],
   [
-    'Growth & Distribute (CLI)',
+    'Growth & 2026 GEO (CLI)',
     growthCli,
-    'Check analytics freshness, run 8-dimension diagnosis, log distribution launches, submit IndexNow URLs and audit SEO/GEO guards.',
+    'Audit any live URL in 10s, check analytics freshness, run 8D diagnosis, expand non-cannibalizing keywords, probe the SEO/GEO matrix and push IndexNow URLs.',
   ],
 ]
 

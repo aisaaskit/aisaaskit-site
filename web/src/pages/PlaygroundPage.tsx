@@ -312,7 +312,7 @@ export function PlaygroundPage() {
               </p>
               <Code
                 code={
-                  'aisaaskit skill install --agent codex --only aisaas-dev --dry-run --json\naisaaskit project graph diff --json\naisaaskit project add agent --update-ui --json\naisaaskit project logs --env sandbox --failures --json'
+                  'aisaaskit skill install --agent codex --only aisaaskit-dev --dry-run --json\naisaaskit project graph diff --json\naisaaskit project add agent --update-ui --json\naisaaskit project logs --env sandbox --failures --json'
                 }
               />
               <p>

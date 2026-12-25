@@ -28,9 +28,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   '/docs/workflows': {
     path: '/docs/workflows',
-    title: 'Agent Workflows & 9 Skills — AISaaS Kit Docs',
+    title: 'Agent Workflows & 14 Skills — AISaaS Kit Docs',
     description:
-      'Seven copy-paste coding-agent workflows, approval guardrails and 9 L1–L4 skills for building, testing and operating Cloudflare Workers + D1 AI SaaS apps.',
+      'Seven copy-paste coding-agent workflows, approval guardrails and 14 L1–L4 skills for building, testing and growing Cloudflare Workers + D1 AI SaaS apps.',
     breadcrumbLabel: 'Agent workflows',
   },
   '/docs/cli': {
@@ -70,9 +70,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   '/packages': {
     path: '/packages',
-    title: 'npm Packages & Coding-Agent Skills — AISaaS Kit',
+    title: 'npm Packages & 14 Agent Skills — AISaaS Kit',
     description:
-      'Install aisaaskit, create-aisaaskit, @aisaaskit/kit, @aisaaskit/core, sandbox-runner and extractors plus 9 coding-agent skills for Cloudflare SaaS.',
+      'Install aisaaskit, create-aisaaskit, @aisaaskit/kit, @aisaaskit/core, sandbox-runner and extractors plus 14 coding-agent skills for Cloudflare SaaS.',
     breadcrumbLabel: 'Packages',
   },
   '/playground': {
@@ -153,6 +153,7 @@ export function renderRouteHeadHtml(pathname: string): string {
       'Coding-agent-first TypeScript SDK, CLI and multi-tenant Control Plane for building, verifying and evolving AI SaaS applications on Cloudflare Workers, D1 and R2.',
     email: 'support@aisaaskit.app',
     sameAs: [
+      'https://github.com/aisaaskit/aisaas',
       'https://github.com/aisaaskit',
       'https://www.npmjs.com/package/aisaaskit',
       'https://console.aisaaskit.app',
@@ -249,7 +250,7 @@ export function renderRouteHeadHtml(pathname: string): string {
                     'Dynamic multi-gateway AI routing with per-run USD cost guardrails (maxCostUsd) and E2B/Cloudflare Containers sandboxes',
                     'Built-in 15-rule SEO/GEO static audit CLI (aisaaskit qa seo), IndexNow submission and Playwright browser walkthroughs',
                     'First-party /e conversion funnel tracking and 4-layer AI unit economics (LLM + sandbox compute vs revenue) in AISaaS Console',
-                    'Coding-agent-first CLI with progressive JSON schemas, exit codes 0..9, AppGraph contract diffs and 9 L1–L4 workflow skills',
+                    'Coding-agent-first CLI with progressive JSON schemas, exit codes 0..9, AppGraph contract diffs and 14 L1–L4 workflow skills',
                   ],
                 },
               ]

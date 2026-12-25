@@ -7,75 +7,79 @@ import { ResponsivePicture } from '../../components/ResponsivePicture.js'
 
 const LOOPS = [
   {
-    metric: 'App Delivery & QA',
+    metric: 'App & SDK Delivery / QA',
     version: 'L1',
     purpose:
-      'aisaas-site-discovery, aisaas-dev and aisaas-app-walkthrough: discover demand, scaffold portable apps, wire agents, diff AppGraph contracts and run isolated desktop/mobile walkthroughs.',
+      'aisaaskit-site-discovery, aisaaskit-dev, aisaaskit-app-walkthrough, aisaaskit-intake-triage, aisaaskit-competitor-research, aisaaskit-topic-research, wf-saas-qa-repair & wf-sdk-cli-qa-repair: validate Wiki opportunities, ship apps, triage front-desk intake and run isolated browser & SDK repairs.',
   },
   {
-    metric: 'Quality, Games & ML',
+    metric: 'UI Craft, GEO, Games & ML',
     version: 'L2',
     purpose:
-      'seo-geo-component-guard, aisaas-sdk-audit, aisaas-game-release and aisaas-ml-loop: enforce 15 SEO/GEO guards, audit SDK/CLI contracts, release HTML5/mini-games and run 3–5B vertical small-model canary routing.',
+      'aisaaskit-ui-craft, seo-geo-component-guard, aisaaskit-game-release and aisaaskit-ml-loop: enforce architectural UI polish, 15+ SSR SEO/GEO guards, HTML5/mini-game asset budgets and 3–5B vertical small-model canary routing.',
   },
   {
-    metric: 'Growth & Distribution',
+    metric: 'Growth, FinOps & Outreach',
     version: 'L3',
     purpose:
-      'aisaas-growth-ops and growth promote: check analytics freshness, run 8-dimension diagnosis with blind-spot disclosure, log single-variable changes, evaluate experiments and track distribution ROI.',
+      'wf-saas-growth-conversion with growth seo-matrix, keyword-expand, geo-evolve, email & outreach: run 8D diagnostics, 4-layer Hybrid Credits FinOps, RFC 8058 lifecycle drips, AI-citation outreach and confound-protected experiments.',
   },
   {
     metric: 'Meta-Evolution',
     version: 'L4',
     purpose:
-      'aisaas-meta-evolution with Console LoopLogs & ai eval: diagnose recurring regressions, propose single-variable skill or workflow edits, verify via blind replay gates and promote only with human sign-off.',
+      'wf-meta-skill-workflow-evolve with Console LoopLogs & ai eval: diagnose recurring regressions, propose single-variable skill or workflow edits, verify via blind replay gates and promote only with A4 human sign-off.',
   },
 ] as const
 
 export function DocsGrowthPage() {
   return (
     <DocsLayout
-      heading="Growth, distribution & L4 evolution"
-      description="Diagnose multi-site funnels with blind-spot disclosure, run bounded experiments, attribute promotion channels and evolve workflows via blind replay."
+      heading="Growth, FinOps & L4 evolution"
+      description="Govern 4-layer AI unit economics and Hybrid Credits margins, automate RFC 8058 lifecycle email & GEO outreach, mine the Karpathy Opportunity Wiki and evolve workflows via blind replay."
       illustration={{
         src: '/img/closed-loop.webp',
         alt: 'Isometric illustration of a seven-node closed-loop data bus feeding telemetry back to a central control processor',
         caption:
-          'L1–L4 feedback loops: production telemetry, experiments and blind replays continuously sharpen skills and routes.',
+          'L1–L4 feedback loops: Hybrid Credits FinOps, 2026 GEO matrices, lifecycle drips and blind replays compound every release.',
       }}
     >
       <AnswerCard
         id="growth-short-answer"
         variant="capsule"
-        eyebrow="Short answer · Telemetry & GEO"
-        heading="Track 4-layer AI unit economics, funnels and SEO/GEO"
+        eyebrow="Short answer · FinOps, Lifecycle & 2026 GEO"
+        heading="Unify 4-layer AI unit economics, lifecycle email and 2026 GEO"
         leadLabel="Short answer:"
-        summary="AISaaS Console (console.aisaaskit.app) and aisaaskit growth combine same-origin /e conversion funnels (automatically excluding ?utm_source=qa and bot traffic) with 4-layer AI unit economics — LLM inference + per-second sandbox compute + edge storage/distribution spend vs. Paddle/Stripe/ad revenue — plus 15-rule SEO/GEO static audits (qa seo), Playwright browser walkthroughs and IndexNow submission."
+        summary="AISaaS Console (console.aisaaskit.app) and aisaaskit growth combine QA-isolated /e conversion funnels with 4-layer AI unit economics and Hybrid Credits FinOps (@aisaaskit/kit/credits 2-phase reserve/commit/release, 14-day introCredits & anti-underpricing gates), multi-driver Stripe + Paddle + ?via= affiliate attribution, RFC 8058 lifecycle email & AI-citation outreach (@aisaaskit/kit/email, aisaaskit mail, growth email/outreach), plus the Karpathy Opportunity Wiki (wiki + wiki eval) and 2026 GEO Matrix (keyword-expand, seo-matrix, geo-evolve)."
       />
-      <h2>1. Fleet audit, 8-dimension diagnosis &amp; 4-layer economics</h2>
+      <h2>1. Fleet audit, 8D diagnosis &amp; Hybrid Credits FinOps</h2>
       <p>
-        Before reading metrics or proposing changes, verify Control Plane data
+        Before reading metrics or proposing experiments, verify Control Plane data
         freshness with <code>growth sync status</code>. Every diagnosis discloses
         missing sources (blind spots) instead of extrapolating silently, and
-        excludes <code>?utm_source=qa</code> and <code>X-AISaaS-QA: 1</code>{' '}
-        walkthrough traffic automatically.
+        automatically excludes <code>?utm_source=qa</code> and{' '}
+        <code>X-AISaaS-QA: 1</code> walkthrough sessions.
       </p>
       <Code
-        label="Audit & diagnose"
+        label="Audit, 4-layer unit economics & billing gates"
         code={`aisaaskit growth sync status --env production --json
 aisaaskit growth audit --env production --json
 aisaaskit growth diagnose --project my-app --days 7 --env production --json
-aisaaskit growth breakdown --project my-app --by source --days 7 --env production --json
 aisaaskit growth funnel --project my-app --days 7 --env production --json
 aisaaskit growth economics --project my-app --days 7 --env production --json
-aisaaskit ai sandbox costs --project my-app --env production --json`}
+aisaaskit ai sandbox costs --project my-app --env production --json
+aisaaskit qa billing --dir . --json
+aisaaskit qa pricing-parity --project my-app --json`}
       />
       <p>
-        <code>growth economics</code> unifies four layers — LLM inference &amp;
-        Sandbox compute cost (split separately in Console <code>/economics</code>),
-        edge storage, distribution spend and realized SaaS or ad revenue — from{' '}
-        <a href="https://console.aisaaskit.app">console.aisaaskit.app</a> (or from
-        your local AI usage ledger with <code>--env local</code>).
+        <code>growth economics</code> unifies four cost and revenue layers — LLM
+        inference, per-second sandbox compute, edge storage/distribution spend, and
+        realized Stripe, Paddle (including <code>?via=</code> affiliate attribution)
+        or ad revenue. Paired with <code>@aisaaskit/kit/credits</code> (FIFO
+        expiring subscription grants + permanent top-up packs, 14-day refund-window{' '}
+        <code>introCredits</code> and <code>credits-governance</code> monotonic
+        pricing-ladder gates), Console alerts operators immediately if any plan or
+        heavy subscriber slips toward negative gross margin.
       </p>
 
       <h2>2. Single-variable change log &amp; observation-window experiments</h2>
@@ -93,54 +97,70 @@ aisaaskit ai sandbox costs --project my-app --env production --json`}
         </p>
       </div>
       <p>
-        Avoid shipping multiple unmeasured changes at once. Record each hypothesis
+        Avoid shipping multiple confounded edits at once. Record each hypothesis
         with its Git commit and release lineage, bind it to a minimum sample size
         and observation window, and evaluate against native first-party conversion
         events before declaring a winner.
       </p>
       <Code
         label="Change log & experiments"
-        code={`aisaaskit growth change log --project my-app --env production --summary "Clarify hero quickstart" --hypothesis "Clearer agent setup lifts first value rate" --expected-metric first_value_rate --json
-aisaaskit growth experiment create --project my-app --env production --change-id chg-01 --name "Hero quickstart" --hypothesis "Higher tool starts" --primary-metric first_value_rate --window-days 14 --min-sample-size 200 --json
-aisaaskit growth experiment evaluate --project my-app --env production --json
-aisaaskit growth experiment stop --help`}
+        code={`aisaaskit growth change log --project my-app --env production --summary "Add 10s GEO audit wedge" --hypothesis "Interactive URL audit lifts first_value_rate" --expected-metric first_value_rate --json
+aisaaskit growth experiment create --project my-app --env production --change-id chg-01 --name "10s GEO wedge" --hypothesis "Higher tool starts" --primary-metric first_value_rate --window-days 14 --min-sample-size 200 --json
+aisaaskit growth experiment evaluate --project my-app --env production --json`}
       />
 
-      <h2 id="distribution">3. Promotion, distribution &amp; SEO/GEO/IndexNow</h2>
+      <h2 id="distribution">
+        3. Lifecycle Email Engine, GEO Outreach &amp; Encrypted Vault
+      </h2>
       <p>
-        Track every launch post, directory listing, store submission, newsletter
-        mention, GitHub PR or backlink in the Control Plane distribution ledger so
-        traffic and revenue can be attributed back to specific campaigns and UTM
-        tags. Use <code>growth distribution sync-prs</code> to reconcile live GitHub
-        PR states (open, merged, closed) and blocking review comments back to
-        Console.
+        Combine in-app <code>@aisaaskit/kit/email</code> (RFC 8058 one-click
+        unsubscribe headers, CAN-SPAM templates and 4 idempotent drip sequences:{' '}
+        <code>welcome</code>, <code>activation_nudge</code>,{' '}
+        <code>export_delivery</code>, <code>winback</code>) with Console Encrypted
+        Vault Gmail/Resend automation (<code>aisaaskit mail</code>,{' '}
+        <code>growth email</code>, <code>growth outreach</code> and{' '}
+        <code>growth cred</code>) to activate signups and earn authoritative AI
+        search citations without exposing plaintext API keys to agent shells.
       </p>
       <Code
-        label="Distribution & promotion"
-        code={`aisaaskit growth distribution add --project my-app --env production --channel directory --target-name "AI Tools Directory" --submitted-url https://my-app.example --status submitted --utm-campaign launch-v1 --json
-aisaaskit growth distribution list --project my-app --env production --json
-aisaaskit growth distribution sync-prs --project my-app --env production --json
-aisaaskit growth promote kit --help
-aisaaskit growth promote gap --help
-aisaaskit growth promote radar --help
-aisaaskit growth promote roi --help`}
-      />
-      <p>
-        Close the organic and AI-search discovery loop after every content release:
-        run <code>qa seo</code> to verify all 15 static SEO/GEO guards (SSR HTML
-        first paint, canonical tags, FAQ JSON-LD parity, CLS{' '}
-        <code>ResultSpacer</code>, native anchors and <code>llms.txt</code>{' '}
-        visibility), inspect Search Console coverage with <code>growth seo</code>,
-        and push updated URLs to Bing, ChatGPT Search and Yandex via IndexNow.
-      </p>
-      <Code
-        label="SEO/GEO & IndexNow"
-        code={`aisaaskit qa seo --json
-aisaaskit growth seo --project my-app --env production --json
-aisaaskit growth indexnow --project my-app --env production --urls https://my-app.example/,https://my-app.example/docs --dry-run --json`}
+        label="Lifecycle email, AI-citation outreach & Encrypted Vault"
+        code={`aisaaskit growth email subscribers --project my-app --json
+aisaaskit growth email templates --kind activation_nudge --project my-app --name MyApp --url https://my-app.example --json
+aisaaskit growth email campaign --project my-app --kind welcome --to user@example.com --dry-run --json
+aisaaskit growth outreach targets --project my-app --env production --json
+aisaaskit growth outreach draft --project my-app --angle geo_citation --target-url https://directory.example --json
+aisaaskit growth outreach status --project my-app --sync-replies --json
+aisaaskit mail profile --json
+aisaaskit growth cred list --env production --json
+aisaaskit growth distribution sync-prs --project my-app --env production --json`}
       />
 
-      <h2 id="evolution">4. L1 → L4 closed-loop self-evolution</h2>
+      <h2 id="geo-matrix">
+        4. Karpathy Opportunity Wiki &amp; 2026 GEO Matrix
+      </h2>
+      <p>
+        Compound organic and answer-engine acquisition across ChatGPT, Claude,
+        Perplexity and Google AI Overviews: curate market intelligence in the
+        Karpathy Opportunity Wiki (<code>aisaaskit wiki</code> +{' '}
+        <code>wiki eval</code> Train/Holdout benchmarks), expand non-cannibalizing
+        intents with <code>growth keyword-expand</code>, audit live SSR/schema/crawler
+        posture via <code>qa seo</code> and <code>growth seo-matrix</code>, push
+        IndexNow updates and auto-queue deduplicated GEO work orders via{' '}
+        <code>growth geo-evolve</code>.
+      </p>
+      <Code
+        label="Opportunity Wiki & 2026 GEO Matrix"
+        code={`aisaaskit wiki query "ai compliance scanner" --json
+aisaaskit wiki lint --json
+aisaaskit wiki eval run --split all --json
+npx aisaaskit qa seo https://my-app.example
+aisaaskit growth keyword-expand --project my-app --env production --with-volume --budget-cap-usd 0.50 --json
+aisaaskit growth seo-matrix --project my-app --env production --json
+aisaaskit growth geo-evolve --project my-app --env production --dry-run --json
+aisaaskit growth indexnow --project my-app --env production --urls https://my-app.example/ --dry-run --json`}
+      />
+
+      <h2 id="evolution">5. L1 → L4 closed-loop self-evolution</h2>
       <div className="art-frame doc-visual">
         <ResponsivePicture
           src="/img/loop-l4-evolve.webp"
@@ -151,19 +171,19 @@ aisaaskit growth indexnow --project my-app --env production --urls https://my-ap
         />
         <p className="art-caption">
           L4 Meta-evolution · LoopLogs → single-variable proposal → blind replay
-          gate → human sign-off into aisaas.lock.
+          gate → A4 human sign-off into aisaas.lock.
         </p>
       </div>
       <p>
         Execution traces, eval scorecards, QA findings and growth verdicts stream
-        into Control Plane LoopLogs. Four nested feedback loops turn production
-        evidence into safer code, better models and sharper agent workflows without
-        relaxing human approval boundaries.
+        into Control Plane LoopLogs. Four nested feedback loops across 14 official
+        skills turn production evidence into safer code, healthier margins and
+        sharper agent workflows without relaxing human approval boundaries.
       </p>
       <ComparisonTable
         id="loop-levels"
         heading="Four feedback loops (L1–L4)"
-        caption="Each loop operates on verified telemetry and enforces explicit promotion gates."
+        caption="Each loop operates on verified telemetry and enforces explicit promotion gates across all 14 official skills."
         columns={['Loop', 'Level', 'Skills & closed-loop responsibility']}
         rows={LOOPS}
       />
@@ -176,14 +196,6 @@ aisaaskit ai eval run --env sandbox --push --json
 aisaaskit ai eval compare --help
 aisaaskit ai eval harvest --help`}
       />
-      <p>
-        In L4, an agent proposes a single-variable edit to a Skill, Workflow DAG or
-        routing policy based on LoopLog regressions and operational memory, runs{' '}
-        <code>ai eval run --push</code> and blind replay comparison (
-        <code>ai eval compare</code>) against protected golden suites, and waits
-        for explicit human authorization in Console before promoting to{' '}
-        <code>aisaas.lock</code> or rolling back.
-      </p>
     </DocsLayout>
   )
 }

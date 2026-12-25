@@ -108,7 +108,7 @@ const BENCHMARK_ROWS = [
   ],
   [
     'Coding-agent ops & closed loop',
-    'Progressive `schema --json`, exit codes 0..9, 9 L1–L4 Skills, Hosted /mcp and human-approved production release plans.',
+    'Progressive `schema --json`, exit codes 0..9, 14 L1–L4 Skills, Hosted /mcp and human-approved production release plans.',
     'Human-oriented README templates; no structured JSON CLI, canary eval gates or LoopLog evolution pipeline.',
     'Unstandardized repo scripts that increase coding-agent hallucination and accidental production changes.',
   ],

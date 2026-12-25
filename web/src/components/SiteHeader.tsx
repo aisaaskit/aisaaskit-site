@@ -94,6 +94,9 @@ export function SiteHeader({ onDrawerChange, scrimDismissSignal }: SiteHeaderPro
           <a className="dash-link" href="https://console.aisaaskit.app">
             Console ↗
           </a>
+          <a className="ext-link" href="https://github.com/aisaaskit/aisaas">
+            GitHub ↗
+          </a>
           <a className="npm" href="https://www.npmjs.com/org/aisaaskit">
             npm ↗
           </a>

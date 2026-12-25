@@ -7,21 +7,21 @@ import { version } from '../../data/landing.js'
 export function DocsKitPage() {
   return (
     <DocsLayout
-      description="Portable Web-Standard TypeScript runtime with swappable SQL, R2/S3 storage, AI routing, Hosted MCP, first-party tracking, React 19 UI primitives and edge SEO/GEO."
+      description="Portable Web-Standard TypeScript runtime with Hybrid Credits FinOps, multi-driver Stripe & Paddle commerce, RFC 8058 lifecycle email, AI routing, Hosted MCP, first-party tracking and edge SEO/GEO."
       illustration={{
         src: '/img/portable-runtime.webp',
         alt: 'Isometric illustration of a Web-Standard motherboard with swappable SQL, object storage, AI router and security modules',
         caption:
-          'Hot-swappable SQL, storage, AI router, Hosted MCP and identity adapters behind one portable Web-Standard runtime.',
+          'Hot-swappable SQL, storage, Hybrid Credits Ledger, Stripe/Paddle commerce, lifecycle email, AI router and Hosted MCP behind one Web-Standard runtime.',
       }}
     >
       <AnswerCard
         id="kit-short-answer"
         variant="capsule"
-        eyebrow="Short answer · TypeScript SDK"
+        eyebrow={`Short answer · TypeScript SDK v${version}`}
         heading="Portable Cloudflare Workers + D1 AI SaaS runtime"
         leadLabel="Short answer:"
-        summary="@aisaaskit/kit is a Web-Standard TypeScript SDK for building multi-tenant AI SaaS on Cloudflare Workers, D1 and R2 (plus swappable PostgreSQL, MySQL, Node SQLite and S3 adapters). It bundles verified Paddle & Stripe webhook billing, defineEntitlements quotas, dynamic multi-gateway AI routing with per-run maxCostUsd guardrails, Hosted MCP, first-party /e tracking and React 19 SSR edge SEO/GEO injection."
+        summary="@aisaaskit/kit is an MIT-licensed Web-Standard TypeScript SDK for building profitable multi-tenant AI SaaS on Cloudflare Workers, D1 and R2 (plus swappable PostgreSQL, MySQL, Node SQLite and S3 adapters). It bundles the @aisaaskit/kit/credits Hybrid Credits Ledger (2-phase reserve/commit/release, FIFO expiring grants + permanent top-up packs and 14-day introCredits), multi-driver Stripe & Paddle commerce + Email Magic Link/OTP + Google OAuth + ?via= affiliate attribution, @aisaaskit/kit/email RFC 8058 lifecycle drips, dynamic AI routing with maxCostUsd guardrails, Hosted MCP and React 19 SSR edge SEO/GEO."
       />
       <Code code="npm i @aisaaskit/kit @aisaaskit/core" />
       <p>
@@ -29,15 +29,212 @@ export function DocsKitPage() {
         <code>Request</code>/<code>Response</code> handlers and swappable storage
         adapters. Cloudflare Workers is the first-class built-in deployment adapter
         today, while the same application and agent code runs in Node.js or
-        containers and is structured so additional deployment adapters (such as
-        Vercel) can plug into the same contract without rewriting business logic.
+        containers and plugs into additional edge/serverless adapters without
+        rewriting business logic.
       </p>
+
+      <h2 id="credits">
+        Hybrid Credits Ledger &amp; FinOps Margin Governance (
+        <code>@aisaaskit/kit/credits</code>)
+      </h2>
+      <p>
+        AI inference costs vary per model and payload, making flat unlimited plans a
+        margin hazard. <code>@aisaaskit/kit/credits</code> provides a D1-native,
+        portable Hybrid Credits Ledger purpose-built for recurring subscription
+        grants plus permanent non-expiring credit packs:
+      </p>
+      <ul>
+        <li>
+          <strong>Two-phase atomic reservations:</strong>{' '}
+          <code>reserve</code> → <code>commit</code> (exact or partial settle) /{' '}
+          <code>release</code> prevents concurrent oversell on Workers/D1, while
+          hourly Cron maintenance (<code>ledger.runMaintenance()</code>) reclaims
+          orphaned TTL reservations and expires elapsed cycle grants.
+        </li>
+        <li>
+          <strong>FIFO bucketed grants + non-expiring top-ups:</strong> Monthly
+          expiring subscription grants (with optional <code>rolloverCap</code>) are
+          consumed FIFO before permanent <code>topup</code> credit packs, backed by
+          an append-only immutable <code>credit_ledger</code> audit trail.
+        </li>
+        <li>
+          <strong>14-day refund-window protection &amp; clawbacks:</strong> Set{' '}
+          <code>introCredits &lt; credits</code> (default{' '}
+          <code>introWindowDays: 14</code>) to cap heavy consumption during the
+          refund window and auto-unlock the remainder via{' '}
+          <code>ensureIntroCreditsUnlock</code>; full or partial refunds execute
+          idempotent pro-rata clawbacks via <code>createCommerceCreditsHooks</code>.
+        </li>
+        <li>
+          <strong>Anti-underpricing FinOps gates:</strong>{' '}
+          <code>calculateModelCredits</code> enforces per-model gross-margin floors,{' '}
+          <code>aisaaskit project verify</code> audits{' '}
+          <code>credits-governance</code> rules (
+          <code>billing.pricing_ladder_monotonic</code> so top-up{' '}
+          <code>$/credit &gt;=</code> subscription <code>$/credit</code>, plus{' '}
+          <code>credits.cron_maintenance_wired</code>), and{' '}
+          <code>aisaaskit qa billing</code> runs an isolated Miniflare D1 E2E suite.
+        </li>
+      </ul>
+      <Code
+        label="server/credits.ts"
+        code={`import {
+  createCreditsLedger,
+  createSqlCreditsLedgerStore,
+  createCommerceCreditsHooks,
+  calculateModelCredits,
+} from '@aisaaskit/kit/credits'
+import { createCloudflareD1Adapter } from '@aisaaskit/kit/adapters'
+
+export function makeLedger(db: D1Database) {
+  const ledger = createCreditsLedger({
+    store: createSqlCreditsLedgerStore(createCloudflareD1Adapter(db)),
+  })
+  return { ledger, hooks: createCommerceCreditsHooks({ ledger }) }
+}
+
+// Two-phase meter around variable-cost LLM / Sandbox execution:
+const costCr = calculateModelCredits({ model: 'anthropic/claude-sonnet-4', inputTokens: 4200, outputTokens: 1100 })
+const res = await ledger.reserve({ accountId, operationId: runId, feature: 'agent_turn', amount: costCr })
+try {
+  const out = await runInference()
+  await ledger.commit({ operationId: res.operationId, settledAmount: costCr })
+} catch (err) {
+  await ledger.release({ operationId: res.operationId, reason: 'inference_failed' })
+  throw err
+}`}
+      />
+
+      <h2 id="commerce">
+        Multi-Driver Commerce, Auth &amp; Affiliates (
+        <code>@aisaaskit/kit/commerce</code>)
+      </h2>
+      <p>
+        Mount <code>registerCommerce(app, config)</code> from{' '}
+        <code>@aisaaskit/kit/commerce</code> alongside{' '}
+        <code>@aisaaskit/kit/billing</code> and <code>@aisaaskit/kit/auth</code> to
+        ship global SaaS monetization without hand-rolled webhook state machines:
+      </p>
+      <ul>
+        <li>
+          <strong>Stripe + Paddle multi-driver checkout, webhooks &amp; portal:</strong>{' '}
+          Support Paddle (Merchant of Record global tax compliance) and Stripe
+          (Checkout, Customer Billing Portal &amp; Elements CSP) behind canonical
+          monotonic subscription transitions, idempotent webhook verification (
+          <code>verifyStripeWebhookSignature</code>,{' '}
+          <code>verifyPaddleWebhookSignature</code>) and repeatable one-time credit
+          top-up packs.
+        </li>
+        <li>
+          <strong>Email Magic Link / OTP + Google OAuth:</strong> Frictionless
+          passwordless Email Magic Link and 6-digit OTP verification paired with
+          one-click Google OAuth, zero-flash <code>&lt;AuthProvider&gt;</code> (
+          <code>mp_ui</code> cookie) and optional{' '}
+          <code>@aisaaskit/kit/auth-bridge</code> adapters for Better Auth, Clerk,
+          Supabase and JWTs.
+        </li>
+        <li>
+          <strong>
+            Built-in <code>?via=</code> affiliate attribution:
+          </strong>{' '}
+          First-touch <code>?via=&lt;partner&gt;</code> referral parameters persist
+          cleanly into checkout <code>custom_data</code> / metadata and paid webhook
+          facts so partner revenue is attributed automatically in AISaaS Console.
+        </li>
+      </ul>
+      <Code
+        label="server/commerce.ts"
+        code={`import { registerCommerce } from '@aisaaskit/kit/commerce'
+import { defineEntitlements } from '@aisaaskit/kit/entitlements'
+
+export const entitlements = defineEntitlements({
+  free: { monthlyRuns: 15, maxCostUsdPerRun: 0.04 },
+  pro_monthly: { monthlyRuns: 600, maxCostUsdPerRun: 0.25 },
+})
+
+registerCommerce(app, {
+  projectId: 'my-app',
+  plans: [
+    {
+      id: 'pro_monthly',
+      label: 'Pro Monthly',
+      mode: 'subscription',
+      interval: 'month',
+      amountCents: 2900,
+      credits: 1000,
+      introCredits: 250,
+      introWindowDays: 14,
+      rolloverCap: 500,
+      priceEnvKeys: ['STRIPE_PRO_PRICE_ID', 'PADDLE_PRO_PRICE_ID'],
+    },
+    {
+      id: 'pack_250',
+      label: '250 Credits Top-Up',
+      mode: 'one_time',
+      amountCents: 1000,
+      grantsPro: false,
+      repeatable: true,
+      credits: 250,
+      priceEnvKeys: ['STRIPE_PACK_PRICE_ID', 'PADDLE_PACK_PRICE_ID'],
+    },
+  ],
+  hooks,
+})`}
+      />
+
+      <h2 id="email">
+        Lifecycle Email Engine (<code>@aisaaskit/kit/email</code>)
+      </h2>
+      <p>
+        Turn anonymous tool visitors into retained subscribers with{' '}
+        <code>@aisaaskit/kit/email</code> on the server and{' '}
+        <code>aisaaskit mail</code> / <code>aisaaskit growth email</code> /{' '}
+        <code>aisaaskit growth outreach</code> in the CLI:
+      </p>
+      <ul>
+        <li>
+          <strong>RFC 8058 one-click unsubscribe &amp; CAN-SPAM compliance:</strong>{' '}
+          <code>generateUnsubscribeToken</code> signs stateless HMAC tokens powering{' '}
+          <code>List-Unsubscribe</code> and{' '}
+          <code>List-Unsubscribe-Post: List-Unsubscribe=One-Click</code> headers
+          required by Gmail and Yahoo bulk-sender policies, paired with physical
+          postal footer metadata in <code>buildLifecycleEmailTemplate</code>.
+        </li>
+        <li>
+          <strong>4 idempotent lifecycle drip sequences:</strong>{' '}
+          <code>createEmailCaptureHandler</code> stores double/single-opt-in D1
+          subscribers while <code>runLifecycleDripBatch</code> dispatches{' '}
+          <code>welcome</code>, <code>activation_nudge</code>,{' '}
+          <code>export_delivery</code> and <code>winback</code> drips via{' '}
+          <code>createEmailSender</code> (Resend or webhook drivers) with UTM
+          attribution and zero duplicate sends.
+        </li>
+      </ul>
+      <Code
+        label="server/email.ts"
+        code={`import {
+  createEmailCaptureHandler,
+  createEmailSender,
+  runLifecycleDripBatch,
+} from '@aisaaskit/kit/email'
+
+app.post('/api/email/subscribe', createEmailCaptureHandler({ projectId: 'my-app' }))
+
+// Inside Worker scheduled() Cron handler:
+await runLifecycleDripBatch({
+  db: env.DB,
+  sender: createEmailSender({ apiKey: env.RESEND_API_KEY, from: 'team@my-app.com' }),
+  sequences: ['welcome', 'activation_nudge', 'export_delivery', 'winback'],
+  unsubscribeBaseUrl: 'https://my-app.com/api/email/unsubscribe',
+  secret: env.EMAIL_UNSUBSCRIBE_SECRET,
+})`}
+      />
 
       <h2>SQL and key-value adapters</h2>
       <p>
         Import factories from <code>@aisaaskit/kit/adapters</code>. A{' '}
-        <code>SqlDatabaseAdapter</code> exposes query, first and run operations. A
-        Durable Object using SQLite needs a bridge to that interface.
+        <code>SqlDatabaseAdapter</code> exposes query, first, run and batch
+        operations across edge and server runtimes.
       </p>
       <dl>
         {(
@@ -74,7 +271,9 @@ export function sessions(db: D1DatabaseLike) {
         Use <code>createCloudflareR2Storage</code> or{' '}
         <code>createS3CompatibleStorage</code> from{' '}
         <code>@aisaaskit/kit/storage</code>. Derive the owner key from a verified
-        session. Check ownership before reading an object or issuing a signed token.
+        session and check ownership before reading an object or issuing a signed
+        token. For agent files, <code>createSqlWorkspaceFS</code> uses owner-scoped
+        SQL records and <code>readBytes</code> restores binary content cleanly.
       </p>
       <Code
         label="storage.ts"
@@ -87,19 +286,13 @@ export function reportKey(owner: string) {
   return key
 }`}
       />
-      <p>
-        For agent files, <code>createSqlWorkspaceFS</code> uses owner-scoped SQL
-        records and <code>readBytes</code> restores binary content without a column
-        migration. Choose the <a href="/playground">D1 SQL preset</a> to require a
-        database binding.
-      </p>
 
       <h2 id="routing">AI Router &amp; dynamic capabilities</h2>
       <p>
         Use <code>createDynamicAiRouter</code> from <code>@aisaaskit/kit/ai</code>{' '}
         and <code>createDynamicAgentCapabilities</code> from{' '}
         <code>@aisaaskit/kit/agent-skills</code> to resolve per-actor model routes,
-        Console-registered public Skills, external MCP servers (by{' '}
+        Console-registered public Skills, external MCP servers (strictly by{' '}
         <code>auth_secret_name</code>) and Sandbox pricing policies with 60s TTL
         caching and zero-throw local fallback.
       </p>
@@ -135,33 +328,21 @@ export const handleMcp = createHonoMcpRoute({
         <code>classifyTraffic</code> and <code>isQaSession</code> automatically
         isolate <code>?utm_source=qa</code>, <code>internal=1</code> and{' '}
         <code>X-AISaaS-QA: 1</code> traffic as <code>is_internal: true</code> so
-        browser walkthroughs never skew real funnel metrics.
+        Playwright walkthroughs never skew real funnel metrics.
       </p>
-      <Code
-        label="tracking.ts"
-        code={`import { createTrackingRoutes } from '@aisaaskit/kit/tracking'
-import { tracking } from '../shared/tracking'
-
-export function mountTracking(app: Hono) {
-  createTrackingRoutes(app, {
-    projectId: 'my-app',
-    events: tracking.events,
-  })
-}`}
-      />
 
       <h2 id="managed-modules">Managed Modules (zero-eject upgrades)</h2>
       <p>
-        Four high-risk platform subsystems can stay SDK-managed instead of being
-        copied into userland code: <code>commerce</code> (
+        Four high-risk platform subsystems stay SDK-managed instead of being copied
+        into userland code: <code>commerce</code> (
         <code>@aisaaskit/kit/commerce</code>), <code>tracking-server</code> (
         <code>@aisaaskit/kit/tracking</code>), <code>tracking-browser</code> (
         <code>@aisaaskit/kit/browser</code>) and <code>billing-ui</code> (
         <code>@aisaaskit/kit/billing-ui</code>). Keeping them managed lets{' '}
-        <code>aisaaskit project upgrade --apply --json</code> deliver security,
-        webhook and protocol fixes automatically.{' '}
-        <code>aisaaskit project verify --json</code> audits managed status and flags
-        shadowed primitives or ejected drift.
+        <code>aisaaskit project upgrade --apply --install --json</code> deliver
+        security, webhook and protocol fixes automatically while{' '}
+        <code>aisaaskit project verify --json</code> flags shadowed primitives or
+        ejected drift.
       </p>
       <Code
         label="Upgrade managed SDK modules"
@@ -170,82 +351,40 @@ aisaaskit project upgrade --apply --install --json
 aisaaskit project verify --json`}
       />
 
-      <h2 id="blocks">Built-in React 19 UI &amp; Worker edge SEO/GEO</h2>
+      <h2 id="blocks">Built-in React 19 UI, Extractors &amp; Worker edge SEO/GEO</h2>
       <p>
-        In v{version} (the v0.3 release line), all generated templates (
-        <code>tool-first</code>, <code>tool-first --minimal</code> and{' '}
-        <code>game-portal</code>) use a unified{' '}
+        In v{version}, all generated templates (<code>tool-first</code>,{' '}
+        <code>tool-first --minimal</code> and <code>game-portal</code>) ship on a
+        unified{' '}
         <strong>
-          React 19 + TypeScript + Vite + Tailwind CSS v4 + shadcn-style UI
+          React 19 + TypeScript + Vite 6 + Tailwind CSS v4 + shadcn-style UI
           primitives + Hono
         </strong>{' '}
-        stack with zero vanilla DOM shims:
+        stack:
       </p>
       <dl>
         <div>
           <dt>Agent, auth &amp; billing primitives</dt>
           <dd>
-            Native React <code>&lt;AgentChat /&gt;</code> (
-            <code>web/src/components/AgentChat.tsx</code> +{' '}
-            <code>CopilotPage.tsx</code>, refreshed in-place via{' '}
-            <code>aisaaskit project add agent --update-ui --json</code> without
-            touching <code>server/agent.ts</code>), zero-flash{' '}
-            <code>&lt;AuthProvider&gt;</code> backed by the <code>mp_ui</code>{' '}
-            cookie and <code>localStorage</code>, plus Tailwind v4 + shadcn-style
-            pricing, quota, upgrade dialog, job progress and feedback primitives.
+            Native React <code>&lt;AgentChat /&gt;</code> (refreshed in-place via{' '}
+            <code>aisaaskit project add agent --update-ui --json</code>), zero-flash{' '}
+            <code>&lt;AuthProvider&gt;</code>, and Tailwind v4 pricing, credit
+            balance, upgrade dialog, job progress and feedback primitives.
           </dd>
         </div>
         <div>
-          <dt>Worker edge SEO/GEO injection &amp; SSR prerendering</dt>
+          <dt>Worker edge SEO/GEO injection &amp; @aisaaskit/extractors v0.1.1</dt>
           <dd>
             Build-time React SSR prerendering and Hono edge middleware emit
-            canonical tags, Open Graph metadata and JSON-LD (including{' '}
-            <code>FAQPage</code> via <code>buildFaqPageJsonLd</code>,{' '}
-            <code>buildPageHeadMeta</code> and <code>renderPageHeadHtml</code>)
-            before the first byte reaches crawlers and answer engines.
+            canonical tags, Open Graph metadata and JSON-LD (
+            <code>buildFaqPageJsonLd</code>, <code>buildPageHeadMeta</code>,{' '}
+            <code>renderPageHeadHtml</code>) before the first byte reaches AI
+            crawlers. Pass <code>--with extractors</code> (or install{' '}
+            <code>@aisaaskit/extractors@0.1.1</code>) to ingest video, transcripts,
+            social comments and web pages.
           </dd>
         </div>
       </dl>
-
-      <h2 id="billing-guardrails">
-        Multi-tenant Paddle &amp; Stripe billing + AI cost guardrails
-      </h2>
-      <p>
-        Use <code>@aisaaskit/kit/auth</code> for session and API-key utilities or{' '}
-        <code>@aisaaskit/kit/auth-bridge</code> for verified Better Auth, Clerk,
-        Supabase and JWT identities. In <code>@aisaaskit/kit/billing</code> and{' '}
-        <code>@aisaaskit/kit/commerce</code>, verify Paddle or Stripe webhook
-        signatures idempotently into Cloudflare D1 (or PostgreSQL/MySQL) before
-        granting access, and enforce per-plan seat or usage quotas with{' '}
-        <code>defineEntitlements</code> from{' '}
-        <code>@aisaaskit/kit/entitlements</code>. Pair plan quotas with{' '}
-        <code>maxCostUsd</code> and <code>maxSteps</code> inside{' '}
-        <code>createAgentLoop</code> plus dynamic model routing in{' '}
-        <code>createDynamicAiRouter</code> so a single tenant cannot trigger
-        unbounded LLM or sandbox spend on Cloudflare Workers.
-      </p>
-      <Code
-        label="billing-guardrails.ts"
-        code={`import { defineEntitlements } from '@aisaaskit/kit/entitlements'
-import { createDynamicAiRouter } from '@aisaaskit/kit/ai'
-
-export const plans = defineEntitlements({
-  free: { monthlyRuns: 20, maxCostUsdPerRun: 0.05 },
-  pro: { monthlyRuns: 500, maxCostUsdPerRun: 0.25 },
-})
-
-export const router = createDynamicAiRouter({
-  projectId: 'my-app',
-  env: 'production',
-  fallbackModel: 'gpt-4o-mini',
-})`}
-      />
-      <p>
-        Pass <code>--with extractors</code> to <code>project init</code> (or install{' '}
-        <code>@aisaaskit/extractors</code>) to ingest video, transcripts, comments
-        and web pages, or pass <code>--template game-portal</code> for HTML5 portals
-        alongside <code>@aisaaskit/plugin-game</code>.
-      </p>
     </DocsLayout>
   )
 }

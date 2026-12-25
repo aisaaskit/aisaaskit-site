@@ -35,7 +35,7 @@ export function PackagesPage() {
             alt="Isometric illustration of seven modular AISaaS Kit npm packages wired together on a precision circuit grid"
           />
           <p className="art-caption">
-            Seven published npm modules &amp; nine official L1–L4 coding-agent
+            Seven published npm modules &amp; 14 official L1–L4 coding-agent
             skills
           </p>
         </div>
@@ -95,7 +95,7 @@ export function PackagesPage() {
             Add <code>--global</code> to install into user-level agent directories
             (supports <code>claude</code>, <code>codex</code>, <code>cursor</code>,{' '}
             <code>antigravity</code>, <code>windsurf</code> or <code>all</code>),
-            or add <code>--only aisaas-dev</code> to install one workflow. Generate
+            or add <code>--only aisaaskit-dev</code> to install one workflow. Generate
             read-only MCP client settings with{' '}
             <code>aisaaskit mcp config --client claude</code>. OpenCode uses its{' '}
             <a href="https://opencode.ai/docs/skills/">project skills directory</a>{' '}

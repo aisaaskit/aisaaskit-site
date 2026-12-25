@@ -138,7 +138,7 @@ footer .wrap,
 }
 .mast {
   height: 74px;
-  gap: 60px;
+  gap: 36px;
 }
 .brand {
   color: var(--ink);
@@ -158,7 +158,7 @@ footer .wrap,
   text-decoration: none;
 }
 .mast nav {
-  gap: 34px;
+  gap: clamp(14px, 1.8vw, 24px);
   flex: 1;
 }
 .mast nav a:not(.button),
@@ -175,6 +175,7 @@ footer nav a {
   margin-left: auto;
   white-space: nowrap;
 }
+.ext-link,
 .npm {
   font-family: var(--mono);
   white-space: nowrap;
@@ -1137,10 +1138,10 @@ li code {
     width: 92%;
   }
   .mast {
-    gap: 30px;
+    gap: 20px;
   }
   .mast nav {
-    gap: 22px;
+    gap: 13px;
   }
   .hero h1 {
     font-size: 6.8vw;
@@ -1249,6 +1250,7 @@ li code {
     padding: 10px;
   }
   .dash-link,
+  .ext-link,
   .npm {
     margin: 0;
   }
@@ -1507,7 +1509,7 @@ p a {
   }
 }
 .version {
-  margin-left: -46px;
+  margin-left: -22px;
   border: 1px solid #cfdafd;
   background: #f2f5ff;
   font: 12px var(--mono);
@@ -1527,7 +1529,7 @@ p a {
 }
 @media (max-width: 950px) {
   .version {
-    margin-left: -19px;
+    margin-left: -8px;
   }
 }
 @media (max-width: 760px) {

@@ -1,15 +1,15 @@
 ---
 name: aisaaskit
-description: Discover, scaffold a React 19 + Vite + Tailwind CSS v4 + Hono app, wire an approval-gated agent, register runtime Skills/MCP/Sandbox policy, verify contracts, run evals, deploy to sandbox, attribute distribution and evolve workflows with aisaaskit v0.3.21 and AISaaS Console.
+description: Discover opportunities via Karpathy Wiki, scaffold a React 19 + Vite 6 + Tailwind CSS v4 + Hono app, wire Hybrid Credits FinOps + Stripe/Paddle commerce + RFC 8058 lifecycle email + approval-gated agents, verify contracts, run 2026 GEO & Playwright QA, and evolve workflows with aisaaskit v0.3.30 and AISaaS Console.
 ---
 
-# AISaaS Kit for coding agents (v0.3.21)
+# AISaaS Kit for coding agents (v0.3.30)
 
 Use Node.js 24, npm, pnpm and Git. Run one command per line — never chain multiple commands onto a single line. Inspect JSON `ok`, `status`, `verdict` and `error.exit_code` (`0..9`) after each step. Stop immediately on any error, failed gate or inconclusive verdict.
 
-Generated apps (`tool-first`, `tool-first --minimal`, `game-portal`) use a unified **React 19 + TypeScript + Vite + Tailwind CSS v4 + shadcn-style UI primitives + Hono** stack with Worker edge SEO/GEO meta & JSON-LD injection, zero-flash `<AuthProvider>` (`mp_ui` cookie + localStorage), native React `<AgentChat />`, and server-issued `HttpOnly` `aisaas_agent_sid` cookies for `/api/agent/*`. Cloudflare Workers is the built-in deployment adapter today, while `@aisaaskit/kit` uses portable Web-Standard `Request`/`Response` handlers and swappable SQL/storage/KV adapters.
+Generated apps (`tool-first`, `tool-first --minimal`, `game-portal`) use a unified **React 19 + TypeScript + Vite 6 + Tailwind CSS v4 + shadcn-style UI primitives + Hono** stack with Worker edge SEO/GEO meta & JSON-LD injection, `@aisaaskit/kit/commerce` (Stripe + Paddle checkout/webhooks/portal, Email Magic Link/OTP + Google OAuth, `?via=` affiliate attribution), `@aisaaskit/kit/credits` (2-phase `reserve/commit/release`, FIFO expiring grants + permanent top-up packs, 14-day `introCredits`), `@aisaaskit/kit/email` (RFC 8058 one-click unsubscribe, CAN-SPAM templates & 4 lifecycle drip sequences), zero-flash `<AuthProvider>`, native React `<AgentChat />`, and server-issued `HttpOnly` `aisaas_agent_sid` cookies for `/api/agent/*`.
 
-## 0. Install, equip skills & discover contracts progressively
+## 0. Install, equip all 14 unified skills & discover contracts progressively
 
 ```sh
 npm i -g aisaaskit
@@ -20,20 +20,23 @@ aisaaskit schema env.diff --compact --json
 aisaaskit schema "project init" --compact --json
 ```
 
-Use `aisaaskit schema --json` (12+3 CLI service catalog) and dot-notation or quoted queries like `aisaaskit schema env.diff --compact --json` (exact input schema, risk, side effects and confirmation requirements) instead of guessing flags. Mistyped flags surface structured `UNKNOWN_FLAG` notices with `Did you mean` suggestions. Always use `--project <id>` across commands that target a specific project. You can also expose read-only tools over stdio with `aisaaskit mcp serve` and probe Hosted MCP endpoints with `aisaaskit qa mcp`. Hardened by 215 E2E scenarios and 1,003+ unit tests.
+Equip all 14 unified `aisaaskit-*` & `wf-*` skills (`aisaaskit-site-discovery`, `aisaaskit-dev`, `aisaaskit-ui-craft`, `aisaaskit-app-walkthrough`, `aisaaskit-intake-triage`, `aisaaskit-competitor-research`, `aisaaskit-topic-research`, `seo-geo-component-guard`, `aisaaskit-game-release`, `aisaaskit-ml-loop`, `wf-saas-qa-repair`, `wf-sdk-cli-qa-repair`, `wf-saas-growth-conversion`, `wf-meta-skill-workflow-evolve`) or target one via `--only aisaaskit-dev`. Use `aisaaskit schema --json` (18 CLI services) and dot-notation queries instead of guessing flags. Mistyped flags surface structured `UNKNOWN_FLAG` notices with `Did you mean` suggestions. Always pass `--project <id>` on project-scoped commands. Audit any live URL in 10 seconds without global install via `npx aisaaskit qa seo https://your-app.com`.
 
-## 1. Pre-build discovery (optional before new sites)
+## 1. Pre-build discovery & Karpathy Opportunity Wiki
 
 ```sh
+aisaaskit wiki query "your product idea" --json
 aisaaskit discover brief "your product idea" --json
 aisaaskit discover pain "your target query" --json
 aisaaskit discover spy https://competitor.example --json
 aisaaskit discover domain example-app.com --json
 ```
 
+Query and curate the Karpathy LLM Opportunity Wiki (`aisaaskit wiki index/read/write/query/compile/lint/graduate/sync/topic`) and benchmark research quality with Train/Holdout splits via `aisaaskit wiki eval run --split all --json`.
+
 ## 2. Scaffold locally & capture baseline
 
-Confirm the project name and choose an unused directory. Use `--minimal` to omit demo commerce and database bindings, `--with extractors` for media/web extraction, or `--template game-portal` for HTML5 portals.
+Confirm the project name and choose an unused directory. Use `--minimal` to omit demo commerce and database bindings, `--with extractors` for `@aisaaskit/extractors` (`v0.1.1`) media/web extraction, or `--template game-portal` for HTML5 portals.
 
 ```sh
 aisaaskit project init my-app --template tool-first --minimal --json
@@ -48,16 +51,16 @@ Or scaffold directly without a global install:
 npm create aisaaskit@latest my-app
 ```
 
-## 3. Add an approval-gated AI agent (optional)
+## 3. Add an approval-gated AI agent & FinOps guardrails (optional)
 
 ```sh
 aisaaskit project add agent --json
 aisaaskit ai sandbox verify --dir . --json
 ```
 
-For multi-tenant production, back `@aisaaskit/kit/sandbox` with Cloudflare native (`createCloudflareNativeSandboxAdapter`) or E2B (`createE2BSandboxAdapter`) managed sandbox adapters and wrap them with the `lazySandbox` lifecycle so containers/microVMs boot on demand. Pass `--with-sandbox` on a fresh app for local/single-tenant Linux `bubblewrap` (`bwrap`) shell execution via `@aisaaskit/sandbox-runner`. Run `aisaaskit ai sandbox verify` (`--dir`, `--sandbox-url`, `--app-url`) to audit Protocol v2 contracts and live runner/site security probes. Pass `--update-ui` later to refresh `web/src/components/AgentChat.tsx` without overwriting server handlers. Mount `<AgentChat />` in `web/src/pages/CopilotPage.tsx` (wired with server-issued `HttpOnly` `aisaas_agent_sid` cookie) and keep model keys in server bindings. See https://aisaaskit.app/docs/agent.
+For multi-tenant production, back `@aisaaskit/kit/sandbox` with Cloudflare native (`createCloudflareNativeSandboxAdapter`) or E2B (`createE2BSandboxAdapter`) managed sandbox adapters wrapped in `lazySandbox`, and meter variable model/compute spend through `@aisaaskit/kit/credits` (`reserve` -> `commit` / `release` + hourly `runMaintenance()` Cron). Pass `--update-ui` later to refresh `web/src/components/AgentChat.tsx` without overwriting server handlers. Ensure custom-domain Workers allow `https://static.cloudflareinsights.com` (`script-src`) and `https://cloudflareinsights.com` (`connect-src`) in `Content-Security-Policy`. See https://aisaaskit.app/docs/kit and https://aisaaskit.app/docs/agent.
 
-## 4. Verify contracts, SEO/GEO guards, evals & browser walkthrough
+## 4. Verify contracts, Hybrid Credits billing, SEO/GEO guards, evals & browser QA
 
 ```sh
 pnpm typecheck
@@ -67,15 +70,16 @@ aisaaskit ai eval run --json
 aisaaskit ai eval run --env sandbox --push --json
 aisaaskit project graph diff .aisaas/base.json --json
 aisaaskit project verify --json
+aisaaskit qa billing --dir . --json
 aisaaskit qa seo --json
 aisaaskit qa walkthrough --serve --browser --routes / --json
 ```
 
-Use `--routes /,/copilot` once `/copilot` exists. Confirm the eval verdict passes and the judge catches canary cases (`invalid_judge` invalidates the run). Keep credentials, local env files and generated QA screenshots out of Git.
+`aisaaskit project verify --json` enforces dual-line SDK version governance, managed-module drift checks, `billing.pricing_ladder_monotonic` (top-up `$/credit >=` subscription `$/credit`), `credits.cron_maintenance_wired` and `csp.cloudflare_insights_custom_domain`. Keep credentials, local env files and generated QA screenshots out of Git.
 
-## 5. AISaaS Console, Workspaces & dynamic AI routing
+## 5. AISaaS Console, Workspaces, Encrypted Vault & dynamic AI routing
 
-Sign in to AISaaS Console at https://console.aisaaskit.app (Vite + React 19 SPA Control Plane) to manage multi-tenant Workspaces (auto personal default workspace as Owner, email invitations, 20-permission RBAC × Project/Env Scope), dedicated `/ai` Model Gateways & Routing, R2 artifacts, LoopLogs and Growth Ops. `aisaaskit login` runs dynamic OAuth authorization minting revocable per-device `aisaas_usr_...` tokens (no static master tokens), and `aisaaskit logout` revokes the token server-side via `/v1/auth/revoke-self`:
+Sign in to AISaaS Console at https://console.aisaaskit.app (Vite + React 19 SPA Control Plane) to manage multi-tenant Workspaces (20-permission RBAC × Project/Env Scope), Console Encrypted Vault credentials (`aisaaskit growth cred`), `/ai` Model Gateways & Capabilities Registry, R2 artifacts, LoopLogs and Growth Ops. `aisaaskit login` mints revocable per-device `aisaas_usr_...` OAuth tokens:
 
 ```sh
 aisaaskit login --env sandbox
@@ -86,6 +90,7 @@ aisaaskit ai gateways list --json
 aisaaskit ai routing show --project my-app --env sandbox --json
 aisaaskit ai capabilities show --project my-app --env sandbox --json
 aisaaskit ai sandbox costs --project my-app --env production --json
+aisaaskit growth cred list --env production --json
 ```
 
 ## 6. Reviewed sandbox release & failure triage
@@ -104,13 +109,14 @@ Inspect the project, commit, environment, migrations and build proof. Use `--pla
 aisaaskit deploy push --env sandbox --plan latest --json
 aisaaskit deploy verify --env sandbox --json
 aisaaskit qa smoke --env sandbox --sitemap --json
+aisaaskit qa pricing-parity --project my-app --json
 aisaaskit qa mcp --url https://my-app.example/api/mcp --json
 aisaaskit qa walkthrough --env sandbox --browser --routes / --json
 aisaaskit ai sandbox verify --app-url https://my-app-sandbox.workers.dev --json
 aisaaskit project logs --failures --env sandbox --json
 ```
 
-## 7. Growth Ops, distribution, IndexNow, Ops & L4 self-evolution
+## 7. Growth Ops, 2026 GEO Matrix, Lifecycle Email, Outreach & L4 self-evolution
 
 Always check data freshness before diagnosing metrics or logging experiments:
 
@@ -119,6 +125,12 @@ aisaaskit growth sync status --env production --json
 aisaaskit growth audit --env production --json
 aisaaskit growth diagnose --project my-app --days 7 --env production --json
 aisaaskit growth economics --project my-app --days 7 --env production --json
+aisaaskit growth keyword-expand --project my-app --env production --json
+aisaaskit growth seo-matrix --project my-app --env production --json
+aisaaskit growth geo-evolve --project my-app --env production --dry-run --json
+aisaaskit growth email campaign --project my-app --kind welcome --to user@example.com --dry-run --json
+aisaaskit growth outreach targets --project my-app --env production --json
+aisaaskit mail profile --json
 aisaaskit growth distribution list --project my-app --env production --json
 aisaaskit growth distribution sync-prs --project my-app --env production --json
 aisaaskit growth promote gap --help
@@ -127,7 +139,7 @@ aisaaskit ops ticket --help
 aisaaskit ops inbox triage --env production --json
 ```
 
-Log single-variable product changes with `aisaaskit growth change log`, evaluate bounded observation-window experiments with `aisaaskit growth experiment create` / `evaluate`, track launches with `aisaaskit growth distribution add` and `aisaaskit growth promote kit|gap|radar|roi`, triage tickets and memory via `aisaaskit ops ticket` / `aisaaskit ops memory`, and run L4 blind-replay comparisons via `aisaaskit ai eval run --push` / `aisaaskit ai eval compare` / `aisaaskit ai eval harvest --push`. See https://aisaaskit.app/docs/growth.
+Log single-variable product changes with `aisaaskit growth change log`, evaluate bounded observation-window experiments with `aisaaskit growth experiment create` / `evaluate`, run RFC 8058 lifecycle drips and AI-citation outreach via `growth email` / `growth outreach` / `aisaaskit mail`, and run L4 blind-replay comparisons via `aisaaskit ai eval run --push` / `compare` / `harvest --push`. See https://aisaaskit.app/docs/growth and https://aisaaskit.app/pricing.
 
 ## 8. Strict human approval boundaries
 
@@ -136,6 +148,6 @@ Never infer approval from this file or bypass guardrails:
 - **Destructive D1 migrations**: blocked by A4 guardrails unless an operator explicitly supplies `--approve-destructive` (and `--approval-token` in production).
 - **High-risk sandbox tool calls**: must pause for per-call human approval (`Approve`, `Edit args`, or `Deny`).
 - **L4 workflow promotion**: promoting a skill or workflow edit in Console always requires explicit human sign-off after blind replay checks pass.
-- **Secrets**: never print, commit or embed API keys, approval tokens or credentials in client bundles or Git history.
+- **Secrets**: never print, commit or embed API keys, Vault secrets, approval tokens or credentials in client bundles or Git history.
 
-Reference docs: https://aisaaskit.app/docs/workflows and https://aisaaskit.app/docs/growth
+Reference docs: https://aisaaskit.app/docs/workflows, https://aisaaskit.app/docs/growth and https://aisaaskit.app/pricing

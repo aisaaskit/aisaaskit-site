@@ -337,7 +337,7 @@ try {
       }
       if (path === '/docs/workflows') {
         assert.equal(await p.locator('article section h3').count(), 7)
-        assert.equal(await p.locator('#skills-matrix + p + dl dt').count(), 9)
+        assert.equal(await p.locator('#skills-matrix + p + dl dt').count(), 14)
         for (const text of await p.locator('.snippet code').allTextContents()) {
           assert(!text.includes('&&'), 'Workflow snippet contains &&: ' + text)
         }

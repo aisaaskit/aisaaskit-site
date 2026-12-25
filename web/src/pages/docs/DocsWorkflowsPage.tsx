@@ -7,11 +7,12 @@ import { skills } from '../../data/landing.js'
 const RECIPES = [
   {
     id: 'discover',
-    title: '1. Discover & launch a new SaaS from scratch',
-    skills: 'aisaas-site-discovery → aisaas-dev',
+    title: '1. Discover & launch a new SaaS with Opportunity Wiki',
+    skills: 'aisaaskit-site-discovery → aisaaskit-dev',
     prompt:
-      'Use aisaaskit discover brief to validate "invoice extractor" and compare demand, SERP competitors, pain points and domain availability. Once I approve a direction, scaffold a React 19 + Vite + Tailwind + Hono tool-first app with aisaaskit project init, export an AppGraph baseline and run aisaaskit project verify --json.',
-    commands: `aisaaskit discover brief "invoice extractor" --json
+      'Query the Karpathy Opportunity Wiki first with aisaaskit wiki query "invoice extractor" --json to check existing teardowns, then run aisaaskit discover brief to compare demand, SERP competitors, pain points and domain availability. Once I approve a direction, scaffold a React 19 + Vite + Tailwind + Hono tool-first app, export an AppGraph baseline and run aisaaskit project verify --json.',
+    commands: `aisaaskit wiki query "invoice extractor" --json
+aisaaskit discover brief "invoice extractor" --json
 aisaaskit discover domain invoicepilot.app --json
 aisaaskit project init invoicepilot --template tool-first --json
 cd invoicepilot
@@ -21,11 +22,12 @@ aisaaskit project verify --json`,
   },
   {
     id: 'copilot',
-    title: '2. Add an approval-gated AI Copilot with isolated sandbox',
-    skills: 'aisaas-dev',
+    title: '2. Wire Hybrid Credits, Stripe/Paddle Commerce & Approval-Gated Agent',
+    skills: 'aisaaskit-dev · aisaaskit-ui-craft',
     prompt:
-      'Add an approval-gated agent copilot with sandbox support to this project using aisaaskit project add agent --with-sandbox --sandbox-provider e2b --json. Mount <AgentChat /> in CopilotPage.tsx on /copilot, keep shell execution behind per-call approval, run the scripted eval suite and verify the AppGraph diff.',
+      'Wire @aisaaskit/kit/commerce (Stripe + Paddle checkout/webhooks/portal, Email Magic Link/OTP + Google OAuth, and ?via= affiliate attribution) with @aisaaskit/kit/credits (2-phase reserve/commit/release, 14-day introCredits and non-expiring top-up packs), then add an approval-gated E2B sandbox copilot on /copilot and verify billing + AppGraph contracts.',
     commands: `aisaaskit project add agent --with-sandbox --sandbox-provider e2b --json
+aisaaskit qa billing --dir . --json
 aisaaskit ai eval run --json
 aisaaskit ai sandbox verify --dir . --json
 aisaaskit project graph diff .aisaas/base.json --json
@@ -33,56 +35,62 @@ aisaaskit project verify --json`,
   },
   {
     id: 'qa',
-    title: '3. Run targeted visual QA & self-repair',
-    skills: 'aisaas-app-walkthrough',
+    title: '3. Run targeted visual QA, intake triage & L1 self-repair',
+    skills: 'aisaaskit-app-walkthrough · aisaaskit-intake-triage · wf-saas-qa-repair',
     prompt:
-      'Walk through / and /copilot in a headless browser against sandbox with QA isolation enabled, check desktop (1280px) and mobile (390px) overflow, inspect grouped failures from sandbox logs and fix any broken routes before re-verifying.',
+      'Walk through / and /copilot in a headless browser against sandbox with QA isolation enabled, check desktop (1280px) and mobile (390px) overflow, audit pricing claim parity across /pricing, inspect grouped failures from sandbox logs and repair any broken routes in an isolated worktree before re-verifying.',
     commands: `aisaaskit qa walkthrough --env sandbox --browser --routes /,/copilot --json
+aisaaskit qa pricing-parity --project my-app --json
 aisaaskit project logs --failures --env sandbox --json
-aisaaskit qa smoke --env sandbox --json`,
+aisaaskit qa smoke --env sandbox --sitemap --json`,
   },
   {
     id: 'routing',
-    title: '4. Configure dynamic AI routing, Skills/MCP & Sandbox policy in Console',
-    skills: 'console.aisaaskit.app · ai gateways, routing & capabilities',
+    title: '4. Configure dynamic AI routing, Encrypted Vault & Sandbox policy',
+    skills: 'console.aisaaskit.app · ai gateways, routing, capabilities & growth cred',
     prompt:
-      'Inspect the shared Model Gateway Catalog, current sandbox routing and registered Skills/MCP/Sandbox policy for my-app via aisaaskit. Apply updated routing and capabilities JSON to sandbox (using auth_secret_name only, never raw keys) and verify.',
+      'Inspect the shared Model Gateway Catalog, registered Skills/MCP/Sandbox policy and Console Encrypted Vault credentials for my-app via aisaaskit. Apply updated routing and capabilities JSON to sandbox (strictly using auth_secret_name and zero plaintext keys) and verify.',
     commands: `aisaaskit ai gateways list --json
 aisaaskit ai routing show --project my-app --env sandbox --json
 aisaaskit ai routing set --project my-app --env sandbox --file routing.json --json
 aisaaskit ai capabilities show --project my-app --env sandbox --json
-aisaaskit ai capabilities set --project my-app --env sandbox --file capabilities.json --json`,
+aisaaskit growth cred list --env production --json`,
   },
   {
     id: 'growth',
-    title: '5. Run multi-site growth audit & controlled experiments',
-    skills: 'aisaas-growth-ops',
+    title: '5. Multi-site growth audit, 2026 GEO matrix & competitor research',
+    skills: 'wf-saas-growth-conversion · aisaaskit-competitor-research · aisaaskit-topic-research',
     prompt:
-      'Check Control Plane analytics freshness first, run a cross-site growth audit, 8-dimension diagnosis and sandbox compute cost breakdown for my-app over the last 7 days with blind-spot disclosure, then log a single-variable growth change and create a bounded observation-window experiment.',
+      'Check Control Plane analytics freshness first, run a cross-site growth audit, 8-dimension diagnosis, 4-layer unit economics and live 2026 SEO/GEO matrix probe for my-app, expand non-cannibalizing keywords via growth keyword-expand and queue deduplicated GEO evolution work orders.',
     commands: `aisaaskit growth sync status --env production --json
 aisaaskit growth audit --env production --json
 aisaaskit growth diagnose --project my-app --days 7 --env production --json
 aisaaskit growth economics --project my-app --days 7 --env production --json
-aisaaskit ai sandbox costs --project my-app --env production --json`,
+aisaaskit growth keyword-expand --project my-app --env production --json
+aisaaskit growth seo-matrix --project my-app --env production --json
+aisaaskit growth geo-evolve --project my-app --env production --dry-run --json`,
   },
   {
     id: 'distribution',
-    title: '6. Track promotion launches, SEO guards & IndexNow',
-    skills: 'aisaas-growth-ops · growth promote · seo-geo-component-guard',
+    title: '6. Lifecycle email drips, GEO citation outreach & IndexNow',
+    skills: 'wf-saas-growth-conversion · growth email · growth outreach · seo-geo-component-guard',
     prompt:
-      'Audit all 15 static SEO/GEO guards with aisaaskit qa seo --json, register our launch directory and newsletter submissions via aisaaskit growth distribution add, check directory gaps with aisaaskit growth promote gap and preview IndexNow URL submission.',
+      'Audit all static SEO/GEO guards with aisaaskit qa seo --json, preview our RFC 8058 + CAN-SPAM lifecycle welcome drip via growth email campaign --dry-run, fetch ranked AI-citation outreach targets via growth outreach targets, inspect Console Vault Gmail status with aisaaskit mail profile and preview IndexNow URL submission.',
     commands: `aisaaskit qa seo --json
-aisaaskit growth distribution add --project my-app --env production --channel directory --target-name "AI Tools Directory" --submitted-url https://my-app.example --status submitted --json
-aisaaskit growth promote gap --help
+aisaaskit growth email templates --kind welcome --project my-app --name MyApp --url https://my-app.example --json
+aisaaskit growth email campaign --project my-app --kind welcome --to user@example.com --dry-run --json
+aisaaskit growth outreach targets --project my-app --env production --json
+aisaaskit mail profile --json
 aisaaskit growth indexnow --project my-app --env production --urls https://my-app.example/ --dry-run --json`,
   },
   {
     id: 'release',
-    title: '7. Reviewed production release',
-    skills: 'aisaas-dev',
+    title: '7. SDK contract audit, L4 blind replay & reviewed production release',
+    skills: 'aisaaskit-dev · wf-sdk-cli-qa-repair · wf-meta-skill-workflow-evolve',
     prompt:
-      'Verify sandbox is green, generate a production deployment plan with aisaaskit deploy plan --env production --json, summarize the commit, migrations and build proof, and STOP to wait for my explicit production approval token before pushing.',
-    commands: `aisaaskit env check --env production --json
+      'Verify dual-line SDK compliance and sandbox checks are green, generate a production deployment plan with aisaaskit deploy plan --env production --json, summarize the commit, migrations and build proof, and STOP to wait for my explicit production approval token before pushing.',
+    commands: `aisaaskit doctor --project my-app --json
+aisaaskit env check --env production --json
 aisaaskit deploy plan --env production --json
 # Stop and inspect the plan. Push only with an explicit human approval token:
 aisaaskit deploy push --env production --plan "$PLAN_ID" --approval-token "$APPROVAL_TOKEN" --json
@@ -92,10 +100,10 @@ aisaaskit deploy verify --env production --json`,
 
 const GUARDRAILS = [
   {
-    metric: 'Discovery, scaffold & local checks',
+    metric: 'Discovery, Wiki, scaffold & local QA',
     version: 'Autonomous',
     purpose:
-      'Run discover, project init, typecheck, unit tests, local ai eval and AppGraph diff without blocking.',
+      'Run discover, wiki query, project init, typecheck, unit tests, qa billing, local ai eval and AppGraph diff without blocking.',
   },
   {
     metric: 'Sandbox deploy & QA walkthrough',
@@ -104,10 +112,10 @@ const GUARDRAILS = [
       'After sandbox access is configured, agents can plan, push to sandbox, run qa smoke/walkthrough and triage project logs --failures.',
   },
   {
-    metric: 'High-risk sandbox tool calls',
+    metric: 'High-risk sandbox tool calls & outreach sends',
     version: 'Human review',
     purpose:
-      'Protocol v2 pauses with tool_approval_requested; the user approves once, edits arguments or denies.',
+      'Protocol v2 pauses with tool_approval_requested; email/outreach sends support --dry-run previews and daily send caps.',
   },
   {
     metric: 'Destructive D1 migrations',
@@ -133,23 +141,24 @@ export function DocsWorkflowsPage() {
   return (
     <DocsLayout
       heading="Agent workflows"
-      description="Seven ready-to-copy prompt recipes, human-vs-agent approval guardrails and all nine official skills for building and operating AI SaaS with a coding agent."
+      description="Seven ready-to-copy prompt recipes, human-vs-agent approval guardrails and all 14 unified official skills for building, monetizing and growing AI SaaS with a coding agent."
       illustration={{
         src: '/img/agent-workflows.webp',
         alt: 'Isometric illustration of coding-agent skill cards feeding a CLI console and scanned release capsule',
         caption:
-          'Nine L1–L4 skills orchestrating autonomous local/sandbox steps under explicit human production guardrails.',
+          '14 unified L1–L4 skills (aisaaskit-* & wf-*) orchestrating autonomous local/sandbox loops under explicit human production guardrails.',
       }}
     >
       <p>
         Equip your agent once with{' '}
         <code>aisaaskit skill install --global --agent claude</code> and{' '}
         <code>aisaaskit mcp config --client claude</code> (or use <code>codex</code>
-        , <code>cursor</code>, <code>antigravity</code> or <code>all</code>), sign
-        in to{' '}
+        , <code>cursor</code>, <code>antigravity</code>, <code>windsurf</code> or{' '}
+        <code>all</code>), sign in to{' '}
         <a href="https://console.aisaaskit.app">console.aisaaskit.app</a>, then
-        paste any recipe below. For deep dives on funnels, distribution and L4
-        evolution, see <a href="/docs/growth">Growth &amp; evolution →</a>.
+        paste any recipe below. For deep dives on Hybrid Credits FinOps, lifecycle
+        email, Opportunity Wiki and L4 evolution, see{' '}
+        <a href="/docs/growth">Growth &amp; evolution →</a>.
       </p>
 
       <h2>Seven prompt recipes</h2>
@@ -173,11 +182,11 @@ export function DocsWorkflowsPage() {
         rows={GUARDRAILS}
       />
 
-      <h2 id="skills-matrix">Official skills matrix (9 skills)</h2>
+      <h2 id="skills-matrix">Official skills matrix (14 skills)</h2>
       <p>
-        Install all nine skills globally with{' '}
-        <code>aisaaskit skill install --global --agent all</code>, or target a
-        single workflow with <code>--only aisaas-dev</code>.
+        Install all 14 unified <code>aisaaskit-*</code> and <code>wf-*</code> skills
+        globally with <code>aisaaskit skill install --global --agent all</code>, or
+        target a single workflow with <code>--only aisaaskit-dev</code>.
       </p>
       <dl>
         {skills.map(([name, level, summary]) => (

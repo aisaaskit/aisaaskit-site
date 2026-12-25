@@ -13,13 +13,13 @@ export interface RelatedLinkItem {
   description: string
 }
 
-export const version = '0.3.21'
+export const version = '0.3.30'
 
 export const packages: ComparisonRow[] = [
   [
     'aisaaskit',
     version,
-    'Global CLI entry point for scaffolding, contracts, QA and releases.',
+    'Global CLI entry point for discovery, scaffolding, Hybrid Credits/GEO QA, Wiki and releases.',
   ],
   [
     'create-aisaaskit',
@@ -34,22 +34,22 @@ export const packages: ComparisonRow[] = [
   [
     '@aisaaskit/kit',
     version,
-    'Compose AI routing, agent sessions, hosted MCP, storage, identity and billing.',
+    'Portable runtime: Hybrid Credits Ledger, Stripe & Paddle commerce, lifecycle email, AI routing, Agent v2, MCP & SEO.',
   ],
   [
     '@aisaaskit/core',
     version,
-    'Share schema types, CLI contracts and exit codes.',
+    'Share schema types, CLI contracts and deterministic exit codes 0..9.',
   ],
   [
     '@aisaaskit/sandbox-runner',
     version,
-    'Host the HTTP execution and file service on a Linux machine.',
+    'Host the isolated HTTP shell execution and file service on a Linux machine.',
   ],
   [
     '@aisaaskit/extractors',
-    '0.1.0',
-    'Extract video, transcripts, comments and web pages for analysis.',
+    '0.1.1',
+    'Extract video, transcripts, social comments and web pages for structured AI analysis.',
   ],
 ].map(([metric, version, purpose]) => ({
   metric,
@@ -62,115 +62,142 @@ export const links: RelatedLinkItem[] = [
   [
     '/docs/workflows',
     'Agent workflows',
-    'Seven prompt recipes, approval guardrails and all 9 skills.',
+    'Seven prompt recipes, approval guardrails and all 14 skills.',
   ],
-  ['/docs/cli', 'CLI reference', 'Inspect commands and handle failures.'],
+  ['/docs/cli', 'CLI reference', 'Inspect 18 services, Wiki, Vault, GEO matrix and exit codes 0..9.'],
   [
     '/docs/kit',
     'Kit runtime',
-    'Portable SQL, storage, AI, Hosted MCP, tracking, managed modules and React 19 UI.',
+    'Hybrid Credits Ledger, Stripe & Paddle commerce, lifecycle email, AI routing, MCP and React 19 UI.',
   ],
   ['/docs/agent', 'Agents & sandbox', 'Stream runs, approve tools, hot-reload capabilities and bill compute.'],
   ['/docs/evals', 'Evals & delivery', 'Canary evals, Console scorecards, Golden Cases and releases.'],
   [
     '/docs/growth',
     'Growth & evolution',
-    '8D diagnosis, experiments, distribution, SEO/IndexNow and L1–L4 loops.',
+    '4-layer FinOps, lifecycle email/outreach, Opportunity Wiki, 2026 GEO matrix and L1–L4 loops.',
   ],
-  ['/packages', 'Packages', 'Browse npm modules and coding skills.'],
+  ['/packages', 'Packages', 'Browse npm modules and 14 coding-agent skills.'],
   ['/playground', 'Playground', 'Configure an agent in your browser.'],
 ].map(([href, title, description]) => ({ href, title, description }))
 
 export const skills = [
   [
-    'aisaas-site-discovery',
+    'aisaaskit-site-discovery',
     'L1',
-    'Validate demand, keywords, SERP competitors, pain points and domains before project init.',
+    'Validate demand, keywords, SERP competitors, pain points, domains and Opportunity Wiki entries before project init.',
   ],
   [
-    'aisaas-dev',
+    'aisaaskit-dev',
     'L1',
-    'Initialize, adopt, wire capabilities, enforce SDK version policy, check AppGraph contracts and plan releases.',
+    'Initialize, adopt, wire capabilities, enforce dual-line SDK governance, check AppGraph contracts and plan releases.',
   ],
   [
-    'aisaas-app-walkthrough',
+    'aisaaskit-app-walkthrough',
     'L1',
-    'Run AppGraph-targeted (--affected-by latest) QA-isolated browser journeys and triage tickets.',
+    'Run AppGraph-targeted (--affected-by latest) QA-isolated Playwright browser journeys and triage tickets.',
   ],
   [
-    'aisaas-sdk-audit',
+    'aisaaskit-intake-triage',
+    'L1',
+    'Route Console, Feishu and CLI front-desk requests into direct data answers, clarifications or dispatched tickets.',
+  ],
+  [
+    'aisaaskit-competitor-research',
+    'L1',
+    'Run read-only competitor teardowns across positioning, pricing/paywall, UX funnel, SEO/GEO visibility and counter-moves.',
+  ],
+  [
+    'aisaaskit-topic-research',
+    'L1',
+    'Synthesize multi-source market, pricing, technical or policy research into comparison matrices and Go/No-Go briefs.',
+  ],
+  [
+    'wf-saas-qa-repair',
+    'L1',
+    'Orchestrate Closed-Loop 1: single-site walkthrough, defect triage, isolated worktree repair, sandbox verify and governed release.',
+  ],
+  [
+    'wf-sdk-cli-qa-repair',
+    'L1',
+    'Orchestrate Closed-Loop 2: @aisaaskit/core, @aisaaskit/kit, CLI, template and plugin contract audits with 4-gate canary rollout.',
+  ],
+  [
+    'aisaaskit-ui-craft',
     'L2',
-    'Audit CLI schemas, exit codes 0..9, dual-line SDK policy, plugin isolation and starter templates.',
+    'Enforce architectural UI archetypes, anti-AI-slop design discipline, bespoke WebP/OG asset generation and multimodal visual critique.',
   ],
   [
     'seo-geo-component-guard',
     'L2',
-    'Audit SSR first paint, canonical/hreflang tags, FAQ JSON-LD parity and GSC/IndexNow signals.',
+    'Enforce 15+ SSR SEO/GEO guards: first paint, canonical/hreflang, AnswerCard, FAQ JSON-LD parity and GSC/IndexNow signals.',
   ],
   [
-    'aisaas-game-release',
+    'aisaaskit-game-release',
     'L2',
     'Verify HTML5 portal and mini-game asset budgets, gameplay walkthroughs and ad hygiene (@aisaaskit/plugin-game).',
   ],
   [
-    'aisaas-ml-loop',
+    'aisaaskit-ml-loop',
     'L2',
     'Curate PII-redacted datasets, train and quantize 3–5B vertical models and run 4-tier canary routing (@aisaaskit/plugin-ml).',
   ],
   [
-    'aisaas-growth-ops',
+    'wf-saas-growth-conversion',
     'L3',
-    'Run multi-site growth audits, 8-dimension site diagnosis, 4-layer economics, distribution and experiments.',
+    'Orchestrate Closed-Loop 3: multi-site 8D growth audits, D1 non-QA funnel forensics, 4-layer unit economics and bounded experiments.',
   ],
   [
-    'aisaas-meta-evolution',
+    'wf-meta-skill-workflow-evolve',
     'L4',
-    'Diagnose LoopLog regressions, replay single-variable workflow edits and require human promotion.',
+    'Orchestrate Closed-Loop 4: consume LoopLog × AppGraph telemetry, verify single-variable edits via blind replay and gate on A4 sign-off.',
   ],
 ] as const
 
 export const faq: FaqItem[] = [
   {
-    question: 'Do I need an API key to get started?',
+    question: 'Do I need an API key to get started or audit an existing site?',
     answer:
-      'No. You can scaffold an app, use the command builder and run the generated scripted evaluation without a model key. Live inference needs a configured gateway and credentials.',
+      'No. Run npx aisaaskit qa seo https://your-app.com to audit any live Next.js, Lovable, Bolt or Cloudflare site in 10 seconds with zero install, or scaffold a local app, use the Playground builder and run scripted agent evals without a model key. Live LLM inference needs a configured gateway and credentials.',
   },
   {
-    question: 'Can I use Kit outside Cloudflare Workers?',
+    question: 'Can I use @aisaaskit/kit outside Cloudflare Workers?',
     answer:
-      'Yes. Cloudflare Workers is the first-class built-in deploy adapter today, while @aisaaskit/kit is built on portable Web-Standard Request/Response handlers and swappable adapters (D1, Node SQLite, PostgreSQL, MySQL, R2/S3 and KV/Redis). You can run Kit in Node.js or containers today, and future deploy adapters such as Vercel plug into the same contract without rewriting app or agent logic.',
-  },
-  {
-    question: 'When do I need the sandbox runner?',
-    answer:
-      'Use it when an agent needs to run shell commands. File tools can use WorkspaceFS directly. For public multi-tenant production, prefer microVM isolation via Cloudflare Containers or E2B with lazySandbox; for local dev or single-tenant hosts, configure Linux bubblewrap and disable networking on sandbox-runner.',
-  },
-  {
-    question: 'Can a coding agent deploy to production on its own?',
-    answer:
-      'Production push requires a release plan and an explicit approval token. The --yes flag alone cannot authorize it. Review the commit and build proof before approving a plan.',
-  },
-  {
-    question: 'What happens if an evaluation judge misses a canary?',
-    answer:
-      'A surviving canary invalidates the judge. Inspect the assertion and the deliberately failing case before treating the scorecard as release evidence.',
+      'Yes. Cloudflare Workers ($0–$5/mo baseline) is the first-class built-in deploy adapter today, while @aisaaskit/kit is built on portable Web-Standard Request/Response handlers and swappable adapters (Cloudflare D1, Node SQLite, PostgreSQL, MySQL, R2/S3 and KV/Redis). The entire core SDK, CLI and 14 coding-agent skills are MIT-licensed with zero lock-in.',
   },
   {
     question:
-      'How does AISaaS Kit handle multi-tenant Paddle or Stripe billing and AI cost guardrails on Cloudflare Workers?',
+      'How does the Hybrid Credits Ledger (@aisaaskit/kit/credits) protect AI SaaS margins?',
     answer:
-      'The managed @aisaaskit/kit/commerce and @aisaaskit/kit/billing modules verify Paddle and Stripe webhooks idempotently into Cloudflare D1 (or Postgres/MySQL) and enforce plan quotas via defineEntitlements. For AI spend, createDynamicAiRouter and createAgentLoop enforce per-run maxCostUsd and maxSteps ceilings, 60-second hot-reloaded gateway routing, per-second E2B/Cloudflare Containers sandbox compute billing, and negative-margin subscriber alerts in console.aisaaskit.app.',
+      'The D1-native @aisaaskit/kit/credits ledger runs two-phase atomic reserve/commit/release transactions with orphan reclamation, consumes expiring monthly subscription grants FIFO before permanent non-expiring top-up packs, caps initial 14-day refund-window spend via introCredits, claws back pro-rata refunds on webhooks, and enforces monotonic pricing-ladder anti-underpricing gates in aisaaskit project verify and aisaaskit qa billing.',
   },
   {
     question:
-      'Does AISaaS Kit include built-in SEO/GEO audits and a Playwright browser walkthrough CLI?',
+      'What payment, authentication and affiliate drivers ship in @aisaaskit/kit/commerce?',
     answer:
-      'Yes. Run aisaaskit qa seo --json to enforce 15 static SEO and GEO guards (SSR first paint, canonical URLs, JSON-LD parity, CLS ResultSpacer and llms.txt), aisaaskit qa smoke --sitemap to validate every published URL, and aisaaskit qa walkthrough --browser to test desktop (1280px) and mobile (390px) journeys in headless Playwright/Chromium with automatic ?utm_source=qa and X-AISaaS-QA: 1 traffic isolation.',
+      'Managed @aisaaskit/kit/commerce and @aisaaskit/kit/billing support both Stripe and Paddle checkout, customer billing portals and idempotent webhooks, paired with Email Magic Link/OTP + Google OAuth sign-in (plus Better Auth, Clerk, Supabase and JWT bridges) and built-in ?via= affiliate attribution from landing visit through paid webhook conversion.',
   },
   {
     question:
-      'How do I track AI unit economics and conversion funnels in the AISaaS Control Plane?',
+      'Does AISaaS Kit include transactional & lifecycle email and GEO outreach tooling?',
     answer:
-      'Mount createTrackingRoutes from @aisaaskit/kit/tracking to ingest same-origin /e funnel events with automatic QA and bot filtering, while LLM and sandbox runs emit structured usage records to usage-costs/batch. AISaaS Console (console.aisaaskit.app) and aisaaskit growth economics unify four cost/revenue layers — LLM inference, sandbox compute, edge storage/distribution spend, and Paddle/Stripe/ad revenue — alongside 8-dimension funnel diagnostics with explicit blind-spot disclosure.',
+      'Yes. @aisaaskit/kit/email provides D1 subscriber capture, RFC 8058 one-click List-Unsubscribe-Post headers, CAN-SPAM compliant templates and 4 idempotent lifecycle drip sequences (welcome, activation_nudge, export_delivery, winback). From the CLI, aisaaskit mail, growth email and growth outreach automate Console Vault Gmail/Resend campaigns and AI-citation backlink outreach with daily send caps.',
+  },
+  {
+    question: 'When do I need the sandbox runner, and can an agent deploy to production alone?',
+    answer:
+      'Use @aisaaskit/kit/sandbox (E2B Firecracker microVMs or Cloudflare Containers with lazySandbox, or Linux bubblewrap for local dev) only when an agent executes shell commands; file tools run directly on WorkspaceFS. Production push always requires a reviewed release plan and an explicit human --approval-token (--yes alone cannot authorize production).',
+  },
+  {
+    question:
+      'How do the Karpathy Opportunity Wiki and 2026 GEO Matrix work?',
+    answer:
+      'aisaaskit wiki (+ wiki eval) maintains a structured Karpathy LLM Opportunity Wiki with Train/Holdout benchmark evaluations for niche research and anti-duplication. For live apps, aisaaskit qa seo enforces 15+ static SSR/GEO guards, while growth keyword-expand, growth seo-matrix and growth geo-evolve combine Search Console, Bing, IndexNow and AI-search citation probes into automated growth work orders.',
+  },
+  {
+    question:
+      'How do I track 4-layer AI unit economics and conversion funnels in AISaaS Console?',
+    answer:
+      'Mount createTrackingRoutes from @aisaaskit/kit/tracking to ingest same-origin /e funnel events with automatic ?utm_source=qa and X-AISaaS-QA: 1 isolation, while LLM and sandbox runs emit usage records. AISaaS Console (console.aisaaskit.app) and aisaaskit growth economics unify LLM inference, sandbox compute, edge/distribution spend and Stripe/Paddle/ad revenue with negative-margin subscriber alerts.',
   },
 ]

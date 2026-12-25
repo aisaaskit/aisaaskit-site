@@ -113,7 +113,7 @@ describe('CLI builder', () => {
 })
 describe('published contracts', () => {
   it('uses the public package set and exit codes', () => {
-    expect(version).toBe('0.3.21')
+    expect(version).toBe('0.3.30')
     for (const name of ['core', 'kit']) {
       const installed = JSON.parse(
         readFileSync(
@@ -121,14 +121,33 @@ describe('published contracts', () => {
           'utf8',
         ),
       )
-      expect(installed.version).toMatch(/^\d+\.\d+\.\d+/)
+      expect(installed.version).toBe('0.3.30')
     }
     const names = packages.map((p) => p.metric)
     expect(names).toHaveLength(7)
     expect(names).toContain('aisaaskit')
     expect(names).toContain('create-aisaaskit')
     expect(names).toContain('@aisaaskit/cli')
-    expect(skills).toHaveLength(9)
+    expect(
+      packages.find((p) => p.metric === '@aisaaskit/extractors')?.version,
+    ).toBe('0.1.1')
+    expect(skills).toHaveLength(14)
+    expect(skills.map(([name]) => name)).toEqual([
+      'aisaaskit-site-discovery',
+      'aisaaskit-dev',
+      'aisaaskit-app-walkthrough',
+      'aisaaskit-intake-triage',
+      'aisaaskit-competitor-research',
+      'aisaaskit-topic-research',
+      'wf-saas-qa-repair',
+      'wf-sdk-cli-qa-repair',
+      'aisaaskit-ui-craft',
+      'seo-geo-component-guard',
+      'aisaaskit-game-release',
+      'aisaaskit-ml-loop',
+      'wf-saas-growth-conversion',
+      'wf-meta-skill-workflow-evolve',
+    ])
     expect(Object.values(EXIT_CODES)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
   })
   it('lists every canonical page once including /docs/workflows and /docs/growth', () => {
@@ -150,7 +169,13 @@ describe('published contracts', () => {
     expect(skillDoc).toContain('aisaaskit project init')
     expect(skillDoc).toContain('aisaaskit ai eval run --json')
     expect(skillDoc).toContain('--project my-app')
-    expect(skillDoc).toContain('v0.3.21')
+    expect(skillDoc).toContain('v0.3.30')
+    expect(skillDoc).toContain('aisaaskit-dev')
+    expect(skillDoc).toContain('@aisaaskit/kit/credits')
+    expect(skillDoc).toContain('@aisaaskit/kit/commerce')
+    expect(skillDoc).toContain('@aisaaskit/kit/email')
+    expect(skillDoc).toContain('aisaaskit wiki query')
+    expect(skillDoc).toContain('aisaaskit growth cred')
     expect(skillDoc).toContain('aisaaskit ai capabilities show')
     expect(skillDoc).toContain('aisaaskit ai sandbox costs')
     expect(skillDoc).toContain('aisaaskit schema env.diff --compact --json')
@@ -162,9 +187,19 @@ describe('published contracts', () => {
     expect(skillDoc).not.toMatch(/aisaaskit (app|agent|control|context|ticket|promote) /)
     expect(skillDoc).not.toContain('--app ')
     expect(skillDoc).not.toContain('AgentChat.astro')
+    expect(skillDoc).not.toContain('--only aisaas-dev')
     expect(skillDoc).not.toMatch(/```sh[\s\S]*?&&[\s\S]*?```/)
     const llmsDoc = readFileSync('public/llms.txt', 'utf8')
-    expect(llmsDoc).toContain('v0.3.21')
+    expect(llmsDoc).toContain('v0.3.30')
+    expect(llmsDoc).toContain('@aisaaskit/extractors')
+    expect(llmsDoc).toContain('v0.1.1')
+    expect(llmsDoc).toContain('@aisaaskit/kit/credits')
+    expect(llmsDoc).toContain('@aisaaskit/kit/commerce')
+    expect(llmsDoc).toContain('@aisaaskit/kit/email')
+    expect(llmsDoc).toContain('aisaaskit wiki')
+    expect(llmsDoc).toContain('growth keyword-expand')
+    expect(llmsDoc).toContain('growth seo-matrix')
+    expect(llmsDoc).toContain('growth geo-evolve')
     expect(llmsDoc).toContain('ai sandbox verify')
     expect(llmsDoc).toContain('ai capabilities show/set')
     expect(llmsDoc).toContain('ai sandbox costs')
@@ -173,6 +208,13 @@ describe('published contracts', () => {
     expect(llmsDoc).toContain('React 19')
     expect(llmsDoc).not.toContain('Astro UI blocks')
     expect(llmsDoc).not.toContain('AgentChat.astro')
+    const readmeDoc = readFileSync('README.md', 'utf8')
+    const agentsDoc = readFileSync('AGENTS.md', 'utf8')
+    expect(readmeDoc).not.toMatch(/astro/i)
+    expect(readmeDoc).not.toContain('convee')
+    expect(readmeDoc).toContain('https://github.com/aisaaskit/aisaas')
+    expect(agentsDoc).not.toMatch(/astro/i)
+    expect(agentsDoc).not.toContain('convee')
   })
   it('keeps FAQ markup in sync', () => {
     expect(faq.length).toBeGreaterThanOrEqual(8)
@@ -285,8 +327,12 @@ describe('published contracts', () => {
           : null,
       )
       expect(page.headers.get('Cache-Control')).toContain('no-transform')
-      expect(page.headers.get('Content-Security-Policy')).toContain(
-        "script-src 'self';",
+      const csp = page.headers.get('Content-Security-Policy') ?? ''
+      expect(csp).toContain(
+        "script-src 'self' https://static.cloudflareinsights.com;",
+      )
+      expect(csp).toContain(
+        "connect-src 'self' https://cloudflareinsights.com;",
       )
       if (ENVIRONMENT === 'production') {
         const httpRes = await app.request('http://aisaaskit.app/docs', {}, env)
@@ -324,7 +370,7 @@ describe('published contracts', () => {
       )
       expect(
         await (await app.request('/api/health', {}, env)).json(),
-      ).toMatchObject({ ok: true, env: ENVIRONMENT, version: '0.3.21' })
+      ).toMatchObject({ ok: true, env: ENVIRONMENT, version: '0.3.30' })
     },
   )
 
@@ -390,7 +436,70 @@ describe('published contracts', () => {
       result: { serverInfo: { name: string; version: string } }
     }
     expect(initJson.result.serverInfo.name).toBe('aisaaskit-docs')
-    expect(initJson.result.serverInfo.version).toBe('0.3.21')
+    expect(initJson.result.serverInfo.version).toBe('0.3.30')
+
+    const pkgCallRes = await app.request(
+      'https://aisaaskit.app/mcp',
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          accept: 'application/json, text/event-stream',
+          'mcp-protocol-version': '2025-06-18',
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 20,
+          method: 'tools/call',
+          params: { name: 'list_packages', arguments: {} },
+        }),
+      },
+      env,
+    )
+    expect(pkgCallRes.status).toBe(200)
+    const pkgCallJson = (await pkgCallRes.json()) as {
+      result: {
+        structuredContent: {
+          version: string
+          packages: Array<{ metric: string; version: string }>
+          skills: Array<{ name: string }>
+        }
+      }
+    }
+    expect(pkgCallJson.result.structuredContent.version).toBe('0.3.30')
+    expect(pkgCallJson.result.structuredContent.skills).toHaveLength(14)
+
+    const searchCallRes = await app.request(
+      'https://aisaaskit.app/mcp',
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          accept: 'application/json, text/event-stream',
+          'mcp-protocol-version': '2025-06-18',
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 21,
+          method: 'tools/call',
+          params: {
+            name: 'search_docs',
+            arguments: { query: 'credits stripe rfc 8058 wiki geo-evolve' },
+          },
+        }),
+      },
+      env,
+    )
+    expect(searchCallRes.status).toBe(200)
+    const searchCallJson = (await searchCallRes.json()) as {
+      result: {
+        structuredContent: {
+          count: number
+          results: Array<{ title: string; url: string }>
+        }
+      }
+    }
+    expect(searchCallJson.result.structuredContent.count).toBeGreaterThanOrEqual(4)
 
     const listRes = await app.request(
       'https://aisaaskit.app/mcp',

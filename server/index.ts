@@ -16,13 +16,13 @@ export interface EnvBindings {
   ASSETS?: { fetch(request: Request): Promise<Response> }
 }
 
-const SITE_CSP = [
+export const SITE_CSP = [
   "default-src 'self'",
-  "script-src 'self'",
+  "script-src 'self' https://static.cloudflareinsights.com",
   "style-src 'self'",
   "img-src 'self' data: https:",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  "connect-src 'self' https://cloudflareinsights.com",
   "object-src 'none'",
   "base-uri 'none'",
   "frame-ancestors 'none'",
