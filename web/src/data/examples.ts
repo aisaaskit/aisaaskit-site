@@ -106,7 +106,7 @@ export function makeRuntime(env: Env) {
   return { db, router, capabilities }
 }`
 
-export const growthCli = `npx aisaaskit qa seo https://your-app.com
+export const growthCli = `npx aisaaskit qa seo --url https://your-app.com
 aisaaskit growth sync status --env production --json
 aisaaskit growth diagnose --project my-app --days 7 --env production --json
 aisaaskit growth keyword-expand --project my-app --env production --json

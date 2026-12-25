@@ -1,4 +1,5 @@
 import React from 'react'
+import { version } from '../data/landing.js'
 import { ResponsivePicture } from './ResponsivePicture.js'
 
 const COLUMNS = [
@@ -84,7 +85,7 @@ const BENCHMARK_ROWS = [
   ],
   [
     '2026 AI Search / GEO & Opportunity Wiki',
-    'Zero-install `npx aisaaskit qa seo <url>`, 15+ SSR/JSON-LD/llms.txt guards, Karpathy Opportunity Wiki (`wiki`), `seo-matrix`, `geo-evolve` & IndexNow.',
+    'Zero-install `npx aisaaskit qa seo --url <url>`, 15+ SSR/JSON-LD/llms.txt guards, Karpathy Opportunity Wiki (`wiki`), `seo-matrix`, `geo-evolve` & IndexNow.',
     'SSR supported, but AnswerCard extraction, visible <details> ↔ FAQPage JSON-LD parity and AI crawler policies are manual.',
     'No automated GEO readiness audit, keyword anti-cannibalization clustering or multi-LLM citation tracking.',
   ],
@@ -129,7 +130,7 @@ export function Comparison() {
         </p>
         <table>
           <caption>
-            Engineering and commercial benchmark comparing AISaaS Kit (v0.3.30) on
+            Engineering and commercial benchmark comparing AISaaS Kit (v{version}) on
             Cloudflare Workers + D1 against traditional Next.js/Vercel/Supabase
             boilerplates and hand-rolled stacks (2026 baseline pricing).
           </caption>
@@ -334,7 +335,7 @@ export function Comparison() {
             </div>
             <div className="showcase-body">
               <div className="kicker">
-                LIVE · v0.3.30 Dogfood / React 19 SSR + MCP <span>↗</span>
+                LIVE · v{version} Dogfood / React 19 SSR + MCP <span>↗</span>
               </div>
               <h3>This developer portal</h3>
               <p>

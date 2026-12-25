@@ -191,7 +191,7 @@ export const PRICING_FAQ: readonly FaqItem[] = [
   {
     question: 'What is included in Vertical Production Blueprints ($149–$299)?',
     answer:
-      'Blueprints are one-time, full-source production repositories built on @aisaaskit/kit v0.3.30 for proven profitable SaaS archetypes (Compliance Scanner, Video/Transcript Insight + MCP, Multi-Model Agent Workbench). Each ships pre-wired with Stripe & Paddle checkout, Hybrid Credits (14-day introCredits + monotonic top-up packs), RFC 8058 lifecycle drips and passing Miniflare qa billing E2E suites.',
+      `Blueprints are one-time, full-source production repositories built on @aisaaskit/kit v${version} for proven profitable SaaS archetypes (Compliance Scanner, Video/Transcript Insight + MCP, Multi-Model Agent Workbench). Each ships pre-wired with Stripe & Paddle checkout, Hybrid Credits (14-day introCredits + monotonic top-up packs), RFC 8058 lifecycle drips and passing Miniflare qa billing E2E suites.`,
   },
 ]
 
@@ -239,7 +239,7 @@ export function PricingPage() {
                 <a className="button dark" href="/docs">
                   Quickstart <span>→</span>
                 </a>
-                <a className="button" href="https://github.com/aisaaskit/aisaas">
+                <a className="button" href="https://github.com/aisaaskit/kit">
                   GitHub ↗
                 </a>
               </div>
@@ -282,7 +282,7 @@ export function PricingPage() {
           </ul>
           <Code
             label="Audit any live URL in 10s or scaffold locally — $0 forever"
-            code={`npx aisaaskit qa seo https://your-app.com\nnpm create aisaaskit@latest my-app`}
+            code={`npx aisaaskit qa seo --url https://your-app.com\nnpm create aisaaskit@latest my-app`}
           />
         </section>
 

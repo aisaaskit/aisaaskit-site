@@ -35,7 +35,7 @@ export function DocsCliPage() {
         eyebrow={`Short answer · Agent-first CLI v${version}`}
         heading="Structured JSON CLI with FinOps, Wiki, 2026 GEO & Playwright QA"
         leadLabel="Short answer:"
-        summary="The aisaaskit CLI exposes 18 command domains with progressive schema discovery (schema --json), deterministic exit codes 0..9, zero-install 15-rule GEO/SSR auditing (npx aisaaskit qa seo https://your-app.com), Miniflare Hybrid Credits & Paddle/Stripe billing E2E checks (qa billing, qa pricing-parity), Karpathy Opportunity Wiki (wiki + wiki eval), Console Encrypted Vault execution (growth cred), lifecycle email/outreach (mail, growth email, growth outreach) and headless Playwright walkthroughs."
+        summary="The aisaaskit CLI exposes 18 command domains with progressive schema discovery (schema --json), deterministic exit codes 0..9, zero-install 15-rule GEO/SSR auditing (npx aisaaskit qa seo --url https://your-app.com), Miniflare Hybrid Credits & Paddle/Stripe billing E2E checks (qa billing, qa pricing-parity), Karpathy Opportunity Wiki (wiki + wiki eval), Console Encrypted Vault execution (growth cred), lifecycle email/outreach (mail, growth email, growth outreach) and headless Playwright walkthroughs."
       />
       <h2>Discover a command or run a 10-second live URL audit</h2>
       <p>
@@ -47,7 +47,7 @@ export function DocsCliPage() {
       </p>
       <Code
         code={
-          'npx aisaaskit qa seo https://your-app.com\naisaaskit --help\naisaaskit schema --json\naisaaskit schema env.diff --compact --json\naisaaskit schema "growth geo-evolve" --compact --json'
+          'npx aisaaskit qa seo --url https://your-app.com\naisaaskit --help\naisaaskit schema --json\naisaaskit schema env.diff --compact --json\naisaaskit schema "growth geo-evolve" --compact --json'
         }
       />
       <p>

@@ -69,7 +69,7 @@ export function Layout({
                 </a>
               ))}
             <a href="https://console.aisaaskit.app">Console ↗</a>
-            <a href="https://github.com/aisaaskit/aisaas">GitHub ↗</a>
+            <a href="https://github.com/aisaaskit/kit">GitHub ↗</a>
             <a href="https://www.npmjs.com/org/aisaaskit">npm ↗</a>
             <a href="/mcp">MCP</a>
             <a href="/SKILL.md">SKILL.md</a>

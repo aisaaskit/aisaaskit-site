@@ -167,7 +167,7 @@ export function renderRouteHeadHtml(pathname: string): string {
       'Coding-agent-first TypeScript SDK, CLI and multi-tenant Control Plane for building, verifying and evolving AI SaaS applications on Cloudflare Workers, D1 and R2.',
     email: 'support@aisaaskit.app',
     sameAs: [
-      'https://github.com/aisaaskit/aisaas',
+      'https://github.com/aisaaskit/kit',
       'https://github.com/aisaaskit',
       'https://www.npmjs.com/package/aisaaskit',
       'https://console.aisaaskit.app',
@@ -218,6 +218,16 @@ export function renderRouteHeadHtml(pathname: string): string {
     {
       ogImage,
       ogType: article ? 'article' : 'website',
+      ...(!meta.noindex
+        ? {
+            primaryImageOfPage: {
+              url: ogImage,
+              width: 1200,
+              height: 630,
+              alt: 'AISaaS Kit — Ship Profitable AI SaaS on Cloudflare Workers',
+            },
+          }
+        : {}),
       jsonLd: [
         org,
         ...(webPage ? [webPage] : []),
