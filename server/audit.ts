@@ -1207,7 +1207,11 @@ export async function runLiveGeoAudit(
   options?: { fetcher?: typeof fetch },
 ): Promise<AuditReport> {
   const startedAt = Date.now()
-  const fetcher = options?.fetcher ?? globalThis.fetch
+  const rawFetcher = options?.fetcher
+  const fetcher: typeof fetch =
+    rawFetcher && rawFetcher !== globalThis.fetch
+      ? rawFetcher
+      : (input, init) => globalThis.fetch(input, init)
   const requestedUrlObj = normalizeAndValidateAuditUrl(rawUrl)
 
   const controller = new AbortController()
