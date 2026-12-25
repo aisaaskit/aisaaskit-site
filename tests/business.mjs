@@ -62,7 +62,14 @@ try {
     })
     p.on('requestfailed', (r) => {
       const err = r.failure()?.errorText ?? ''
-      if (offline && err === 'net::ERR_INTERNET_DISCONNECTED' && new URL(r.url()).pathname.startsWith('/img/')) {
+      const reqPath = new URL(r.url()).pathname
+      if (
+        offline &&
+        err === 'net::ERR_INTERNET_DISCONNECTED' &&
+        (reqPath.startsWith('/img/') ||
+          reqPath === '/favicon.png' ||
+          reqPath === '/favicon.ico')
+      ) {
         return
       }
       issues.push([r.url(), r.failure()])

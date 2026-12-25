@@ -2,12 +2,21 @@
   font-family: Inter;
   src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2');
   font-weight: 100 900;
-  font-display: swap;
+  font-display: optional;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica Neue');
+  font-display: optional;
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: Plex;
   src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2');
-  font-display: swap;
+  font-display: optional;
 }
 :root {
   --ink: #10131b;
@@ -18,6 +27,7 @@
   --mono: Plex, monospace;
   font:
     16px/1.6 Inter,
+    'Inter Fallback',
     Arial,
     sans-serif;
   color: var(--ink);

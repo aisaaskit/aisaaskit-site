@@ -341,8 +341,59 @@ describe('published contracts', () => {
         "script-src 'self' https://static.cloudflareinsights.com;",
       )
       expect(csp).toContain(
+        "style-src 'self' 'sha256-T5etJ0LbrPMZ7vRqv5EV9zs5poGPmZhBve9SuZn1PAc=';",
+      )
+      expect(csp).toContain(
         "connect-src 'self' https://cloudflareinsights.com;",
       )
+
+      const googleVerify = await app.request(
+        'https://aisaaskit.app/googledc34aa1bb7638284.html',
+        {},
+        env,
+      )
+      expect(googleVerify.status).toBe(200)
+      expect(googleVerify.headers.get('Content-Type')).toBe(
+        'text/html; charset=utf-8',
+      )
+      expect(await googleVerify.text()).toBe(
+        'google-site-verification: googledc34aa1bb7638284.html',
+      )
+
+      const xmlEnv = {
+        ENVIRONMENT,
+        ASSETS: {
+          fetch: async () =>
+            new Response('<urlset><url><loc>https://aisaaskit.app/</loc></url></urlset>', {
+              headers: { 'Content-Type': 'application/xml' },
+            }),
+        },
+      }
+      const sitemapRes = await app.request(
+        'https://aisaaskit.app/sitemap.xml',
+        {},
+        xmlEnv,
+      )
+      expect(sitemapRes.status).toBe(200)
+      expect(sitemapRes.headers.get('Content-Type')).toBe(
+        'application/xml; charset=utf-8',
+      )
+
+      const iconEnv = {
+        ENVIRONMENT,
+        ASSETS: {
+          fetch: async () =>
+            new Response('png', {
+              headers: { 'Content-Type': 'image/png' },
+            }),
+        },
+      }
+      const iconRes = await app.request(
+        'https://aisaaskit.app/favicon.png',
+        {},
+        iconEnv,
+      )
+      expect(iconRes.headers.get('Cache-Control')).toBe('public, max-age=86400')
       if (ENVIRONMENT === 'production') {
         const httpRes = await app.request('http://aisaaskit.app/docs', {}, env)
         expect(httpRes.status).toBe(301)

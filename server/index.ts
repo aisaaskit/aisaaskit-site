@@ -22,10 +22,15 @@ export interface EnvBindings {
   ASSETS?: { fetch(request: Request): Promise<Response> }
 }
 
+const GOOGLE_SITE_VERIFICATION_PATH = '/googledc34aa1bb7638284.html'
+const GOOGLE_SITE_VERIFICATION_BODY =
+  'google-site-verification: googledc34aa1bb7638284.html'
+
+// SHA-256 hash matches deterministic <style id="ssr-critical"> injected by scripts/prerender.mjs
 const SITE_CSP = [
   "default-src 'self'",
   "script-src 'self' https://static.cloudflareinsights.com",
-  "style-src 'self'",
+  "style-src 'self' 'sha256-T5etJ0LbrPMZ7vRqv5EV9zs5poGPmZhBve9SuZn1PAc='",
   "img-src 'self' data: https:",
   "font-src 'self' data:",
   "connect-src 'self' https://cloudflareinsights.com",
@@ -34,6 +39,43 @@ const SITE_CSP = [
   "frame-ancestors 'none'",
   "form-action 'self'",
 ].join('; ')
+
+function normalizeAssetContentType(rawCt: string | null, reqPath: string): string | null {
+  const ct = (rawCt ?? '').trim()
+  if (!ct) {
+    if (reqPath.endsWith('.xml')) return 'application/xml; charset=utf-8'
+    if (reqPath.endsWith('.md')) return 'text/markdown; charset=utf-8'
+    if (reqPath.endsWith('.txt')) return 'text/plain; charset=utf-8'
+    if (reqPath.endsWith('.json')) return 'application/json; charset=utf-8'
+    return null
+  }
+  if (/;\s*charset\s*=/i.test(ct)) return ct
+  const mediaType = ct.split(';')[0]?.trim().toLowerCase() ?? ''
+  if (
+    mediaType.startsWith('text/') ||
+    mediaType === 'application/xml' ||
+    mediaType === 'application/json' ||
+    mediaType === 'application/javascript' ||
+    mediaType === 'image/svg+xml'
+  ) {
+    return `${mediaType}; charset=utf-8`
+  }
+  return ct
+}
+
+function applySiteSecurityHeaders(headers: Headers, production: boolean): void {
+  if (production) {
+    headers.set(
+      'Strict-Transport-Security',
+      'max-age=31536000; includeSubDomains; preload',
+    )
+  } else {
+    headers.set('X-Robots-Tag', 'noindex, nofollow')
+  }
+  headers.set('Content-Security-Policy', SITE_CSP)
+  headers.set('X-Content-Type-Options', 'nosniff')
+  headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
+}
 
 const app = new Hono<{ Bindings: EnvBindings }>()
 
@@ -157,6 +199,16 @@ app.get('*', async (c) => {
     reqUrl.protocol = 'https:'
     return c.redirect(reqUrl.toString(), 301)
   }
+  // Serve Google Search Console verification file directly (HTTP 200) so Cloudflare Assets
+  // html_handling never issues a 307 clean-URL redirect to /googledc34aa1bb7638284.
+  if (c.req.path === GOOGLE_SITE_VERIFICATION_PATH) {
+    const headers = new Headers({
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'public, max-age=0, must-revalidate, no-transform',
+    })
+    applySiteSecurityHeaders(headers, production)
+    return new Response(GOOGLE_SITE_VERIFICATION_BODY, { status: 200, headers })
+  }
   if (!production && c.req.path === '/robots.txt') {
     return c.text('User-agent: *\nDisallow: /\n')
   }
@@ -183,24 +235,34 @@ app.get('*', async (c) => {
     statusText: asset.statusText,
     headers: new Headers(asset.headers),
   })
-  // Keep edge-injected scripts out of documents protected by the same-origin CSP.
-  if (asset.headers.get('Content-Type')?.includes('text/html')) {
+
+  const normalizedCt = normalizeAssetContentType(
+    response.headers.get('Content-Type'),
+    c.req.path,
+  )
+  if (normalizedCt) {
+    response.headers.set('Content-Type', normalizedCt)
+  }
+
+  const mediaType = (normalizedCt ?? '').split(';')[0]?.trim().toLowerCase() ?? ''
+  // Keep edge-injected scripts out of documents protected by the same-origin CSP,
+  // while caching static bundles, fonts and icons cleanly across offline navigations.
+  if (mediaType === 'text/html') {
     response.headers.set(
       'Cache-Control',
       'public, max-age=0, must-revalidate, no-transform',
     )
+  } else if (c.req.path.startsWith('/assets/')) {
+    response.headers.set('Cache-Control', 'public, max-age=31536000, immutable')
+  } else if (
+    mediaType.startsWith('image/') ||
+    mediaType.startsWith('font/') ||
+    /\.(?:png|ico|webp|woff2|svg)$/i.test(c.req.path)
+  ) {
+    response.headers.set('Cache-Control', 'public, max-age=86400')
   }
-  if (production) {
-    response.headers.set(
-      'Strict-Transport-Security',
-      'max-age=31536000; includeSubDomains; preload',
-    )
-  } else {
-    response.headers.set('X-Robots-Tag', 'noindex, nofollow')
-  }
-  response.headers.set('Content-Security-Policy', SITE_CSP)
-  response.headers.set('X-Content-Type-Options', 'nosniff')
-  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
+
+  applySiteSecurityHeaders(response.headers, production)
   return response
 })
 
