@@ -149,7 +149,27 @@ app.post('/api/audit', async (c) => {
   }
 
   try {
-    const report = await runLiveGeoAudit(body.url)
+    const selfOrigin = new URL(c.req.url).origin
+    const fetcher: typeof fetch = (input, init) => {
+      const targetStr =
+        typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url
+      const targetUrl = new URL(targetStr)
+      // Cloudflare Custom Domains return HTTP 522 when a Worker self-fetches its own origin.
+      // Route same-origin non-/api/ GETs directly through the in-process Worker handler instead.
+      if (targetUrl.origin === selfOrigin && !targetUrl.pathname.startsWith('/api/')) {
+        return Promise.resolve(
+          app.fetch(
+            new Request(targetUrl.toString(), {
+              method: 'GET',
+              headers: init?.headers,
+            }),
+            c.env,
+          ),
+        )
+      }
+      return globalThis.fetch(input, init)
+    }
+    const report = await runLiveGeoAudit(body.url, { fetcher })
     return c.json(report, 200, { 'Cache-Control': 'no-store' })
   } catch (err) {
     if (err instanceof AuditInputError) {
