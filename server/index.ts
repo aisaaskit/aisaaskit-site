@@ -22,7 +22,7 @@ export interface EnvBindings {
   ASSETS?: { fetch(request: Request): Promise<Response> }
 }
 
-export const SITE_CSP = [
+const SITE_CSP = [
   "default-src 'self'",
   "script-src 'self' https://static.cloudflareinsights.com",
   "style-src 'self'",
