@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@aisaaskit/core':
-        specifier: ^0.3.30
-        version: 0.3.30
+        specifier: ^0.3.33
+        version: 0.3.33
       '@aisaaskit/kit':
-        specifier: ^0.3.30
-        version: 0.3.30
+        specifier: ^0.3.33
+        version: 0.3.33
       '@fontsource-variable/inter':
         specifier: ^5.3.2
         version: 5.3.2
@@ -78,11 +78,11 @@ importers:
 
 packages:
 
-  '@aisaaskit/core@0.3.30':
-    resolution: {integrity: sha512-R1lVM4/rPLx8AUq05EikE3Y3nOi5JC6dFtVzw7DJXdxggNN+pCLYzy6t6bWHu0gIgr7dm3ntYIWybQxr73FOPw==}
+  '@aisaaskit/core@0.3.33':
+    resolution: {integrity: sha512-cw5gknHL9T86AC43QOd70OstrXSMEYB9kgPQz28ZpVyY18clYTE1a/vOPhimpeDU7MfPfTAD1CqC1/IgJ4DFVA==}
 
-  '@aisaaskit/kit@0.3.30':
-    resolution: {integrity: sha512-8hKh4fAKHqiW4ruoBbPoN/8myBLjBc3YTcd+pMc98SwnDdrhyGx47ZjmpJPF8mHUj/WHJ7TGc/zegEHMT0iT/w==}
+  '@aisaaskit/kit@0.3.33':
+    resolution: {integrity: sha512-C8L2sIZP9aQY2uSYKej2Qf4e0A82KDdbPj8g5XaPowo5ojvVpq/0wrZpk3U6qe66OBpYYMcFQEpruaHQewjwiQ==}
 
   '@axe-core/playwright@4.14.1':
     resolution: {integrity: sha512-cSN1ijrWLnlOof22sPN4RtWGSoPpt7GzOVyOKomyhnPsy1fPNoRdBiJAUziuCRs8KoK50kKufiMUFt7itAuwOg==}
@@ -1746,13 +1746,13 @@ packages:
 
 snapshots:
 
-  '@aisaaskit/core@0.3.30':
+  '@aisaaskit/core@0.3.33':
     dependencies:
       zod: 3.25.76
 
-  '@aisaaskit/kit@0.3.30':
+  '@aisaaskit/kit@0.3.33':
     dependencies:
-      '@aisaaskit/core': 0.3.30
+      '@aisaaskit/core': 0.3.33
       zod: 3.25.76
 
   '@axe-core/playwright@4.14.1(playwright-core@1.63.0)':

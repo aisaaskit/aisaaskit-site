@@ -229,8 +229,8 @@ describe('published contracts', () => {
     expect(readmeDoc).toContain('https://github.com/aisaaskit/kit')
     expect(agentsDoc).not.toMatch(/astro/i)
     expect(agentsDoc).not.toContain('convee')
-    expect(lockDoc).toContain('cli_version: 0.3.30')
-    expect(lockDoc).toContain('sdk_version: 0.3.30')
+    expect(lockDoc).toContain('cli_version: 0.3.33')
+    expect(lockDoc).toContain('sdk_version: 0.3.33')
   })
   it('keeps FAQ markup in sync', () => {
     expect(faq.length).toBeGreaterThanOrEqual(8)
