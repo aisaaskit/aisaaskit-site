@@ -1295,4 +1295,18 @@ describe('Live GEO & Edge SSR Auditor (/api/audit & /api/audit/badge.svg)', () =
       vi.unstubAllGlobals()
     }
   })
+
+  it('serves /.well-known/mcp-registry-auth when MCP_REGISTRY_PUBLIC_KEY is configured and 404 when absent', async () => {
+    const missingRes = await app.request('https://aisaaskit.app/.well-known/mcp-registry-auth')
+    expect(missingRes.status).toBe(404)
+
+    const pubKey = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='
+    const res = await app.request(
+      'https://aisaaskit.app/.well-known/mcp-registry-auth',
+      {},
+      { MCP_REGISTRY_PUBLIC_KEY: pubKey },
+    )
+    expect(res.status).toBe(200)
+    expect(await res.text()).toBe(`v=MCPv1; k=ed25519; p=${pubKey}`)
+  })
 })

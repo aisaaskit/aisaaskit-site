@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import type { ServiceBindingFetcher } from '@aisaaskit/kit/analytics'
+import { renderMcpRegistryAuth } from '@aisaaskit/kit/mcp-server'
 import { createTrackingRoutes, handleCollectEvents } from '@aisaaskit/kit/tracking'
 import {
   hasQaOrInternalPathParam,
@@ -22,6 +23,7 @@ export interface EnvBindings {
   AISAAS_DASHBOARD_URL?: string
   AISAAS_DASHBOARD_TOKEN?: string
   DASHBOARD_API_TOKEN?: string
+  MCP_REGISTRY_PUBLIC_KEY?: string
   DASHBOARD?: ServiceBindingFetcher
   ASSETS?: { fetch(request: Request): Promise<Response> }
 }
@@ -301,6 +303,17 @@ app.get('/.well-known/mcp/server-card.json', (c) =>
     'Access-Control-Allow-Origin': '*',
   }),
 )
+app.get('/.well-known/mcp-registry-auth', (c) => {
+  const pubKey = c.env?.MCP_REGISTRY_PUBLIC_KEY?.trim()
+  if (!pubKey) {
+    return c.text('MCP_REGISTRY_PUBLIC_KEY not configured', 404)
+  }
+  return c.text(renderMcpRegistryAuth(pubKey), 200, {
+    'Content-Type': 'text/plain; charset=utf-8',
+    'Cache-Control': 'public, max-age=300',
+    'Access-Control-Allow-Origin': '*',
+  })
+})
 
 app.get('*', async (c) => {
   const production = c.env?.ENVIRONMENT === 'production'
