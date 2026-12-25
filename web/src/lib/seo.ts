@@ -89,6 +89,13 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       'MIT open-core SDK & CLI ($0 forever) plus AISaaS Console Cloud tiers ($0–$399/mo), non-expiring Patrol & Eval credit packs and vertical blueprints.',
     breadcrumbLabel: 'Pricing',
   },
+  '/audit': {
+    path: '/audit',
+    title: '2026 GEO & Edge SSR Live Auditor — AISaaS Kit',
+    description:
+      'Audit any Next.js, Lovable, Bolt or Cloudflare site in 10 seconds across 15 empirical 2026 AI Search / GEO & Edge SSR checks and grab a README badge.',
+    breadcrumbLabel: 'GEO Auditor',
+  },
   '/404': {
     path: '/404',
     title: 'Page not found — AISaaS Kit',

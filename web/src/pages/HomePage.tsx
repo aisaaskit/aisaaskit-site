@@ -223,7 +223,8 @@ export function HomePage() {
                 </div>
                 <p className="agent-note">
                   Zero install · 10-second 2026 AI Search / GEO &amp; Edge SSR
-                  Readiness Audit for any Next.js, Lovable, Bolt or Cloudflare site.
+                  Readiness Audit for any Next.js, Lovable, Bolt or Cloudflare
+                  site — or <a href="/audit">run it live in the browser →</a>
                 </p>
               </div>
               <div className="agent-panel" data-panel="" hidden={audienceTab !== 1}>
@@ -323,10 +324,19 @@ export function HomePage() {
               </h2>
               <p>
                 Already running on Next.js, Lovable, Bolt, Vercel or Cloudflare?
-                Audit any public URL right from your terminal — zero signup, zero
-                API keys, zero repo changes — to see exactly what ChatGPT, Claude,
-                Perplexity and Google AI Overviews can extract on first paint.
+                Audit any public URL right from your browser or terminal — zero
+                signup, zero API keys, zero repo changes — to see exactly what
+                ChatGPT, Claude, Perplexity and Google AI Overviews can extract on
+                first paint.
               </p>
+              <div className="wedge-cta-row">
+                <a className="button blue" href="/audit">
+                  Launch Live Web Auditor <span>→</span>
+                </a>
+                <a className="button" href="/audit?url=https%3A%2F%2Fexample.com">
+                  Test Sample URL
+                </a>
+              </div>
             </div>
             <Code
               label="Run instant 15-rule GEO & Edge SSR audit"

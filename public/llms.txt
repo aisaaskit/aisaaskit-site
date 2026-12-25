@@ -10,7 +10,7 @@
 - **Karpathy Opportunity Wiki, Encrypted Vault & 2026 GEO Matrix**: `aisaaskit wiki` (+ `wiki eval` Train/Holdout benchmarks), Console Encrypted Vault (`growth cred`), non-cannibalizing `growth keyword-expand`, `growth seo-matrix`, `growth geo-evolve`, 15-rule `qa seo`, `qa smoke --sitemap`, `qa mcp`, Playwright `qa walkthrough --browser` (`?utm_source=qa` isolation) and IndexNow pushes.
 
 ## Install, Audit & Connect
-- Zero-install 10s GEO & Edge SSR Audit: `npx aisaaskit qa seo https://your-app.com`
+- Zero-install 10s GEO & Edge SSR Audit (Browser & CLI): https://aisaaskit.app/audit or `npx aisaaskit qa seo https://your-app.com`
 - Global CLI: `npm i -g aisaaskit`
 - Project scaffolder: `npm create aisaaskit@latest my-app`
 - Official skills (14 unified `aisaaskit-*` & `wf-*` workflows, L1–L4): `aisaaskit skill install --global --agent all`
@@ -34,3 +34,4 @@
 - [Packages](https://aisaaskit.app/packages): Published npm modules (`aisaaskit`, `create-aisaaskit`, `@aisaaskit/*` v0.3.30, `@aisaaskit/extractors` v0.1.1) and all 14 coding-agent skills.
 - [Playground](https://aisaaskit.app/playground): Generate v0.3.30 CLI commands and React/TypeScript edits locally in the browser with selectable sandbox providers (`auto`, `e2b`, `cloudflare`, `http`).
 - [Pricing](https://aisaaskit.app/pricing): MIT Open-Core SDK & CLI ($0 forever) plus AISaaS Console Cloud tiers (Hobby $0/mo, Pro Indie $29/mo, Studio Fleet $99/mo, Enterprise/Self-Hosted $399/mo), non-expiring Patrol & Eval Credit Packs ($10 / 250 cr) and Vertical Production Blueprints ($149–$299).
+- [2026 GEO & Edge SSR Live Auditor](https://aisaaskit.app/audit): Interactive zero-install browser & API auditor (`POST /api/audit` + shareable GitHub README badge `/api/audit/badge.svg`) evaluating 15 deterministic 2026 AI Search / GEO & Edge SSR readiness checks on any live URL.

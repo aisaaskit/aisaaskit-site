@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import app from '../server/index'
+import { resetAuditRateLimiter } from '../server/audit'
 import {
   build,
   install,
@@ -16,6 +17,7 @@ import {
 import { faq, links, packages, skills, version } from '../web/src/data/landing'
 import { examples } from '../web/src/data/examples'
 import { renderRoute } from '../web/src/entry-server'
+import { AUDIT_FAQ } from '../web/src/pages/AuditPage'
 import { PRICING_FAQ } from '../web/src/pages/PricingPage'
 import { PRERENDER_ROUTES, ROUTE_META, renderRouteHeadHtml } from '../web/src/lib/seo'
 import { buildFaqPageJsonLd, extractJsonLdBlocks } from '@aisaaskit/kit/seo'
@@ -152,13 +154,14 @@ describe('published contracts', () => {
     ])
     expect(Object.values(EXIT_CODES)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
   })
-  it('lists every canonical page once including /docs/workflows, /docs/growth and /pricing', () => {
+  it('lists every canonical page once including /docs/workflows, /docs/growth, /pricing and /audit', () => {
     const xml = readFileSync('public/sitemap.xml', 'utf8')
     const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])
-    expect(locs).toHaveLength(11)
+    expect(locs).toHaveLength(12)
     expect(locs).toContain('https://aisaaskit.app/docs/workflows')
     expect(locs).toContain('https://aisaaskit.app/docs/growth')
     expect(locs).toContain('https://aisaaskit.app/pricing')
+    expect(locs).toContain('https://aisaaskit.app/audit')
     expect(locs).toEqual(
       ['/', ...links.map((l) => l.href)].map(
         (p) => 'https://aisaaskit.app' + p,
@@ -298,9 +301,9 @@ describe('published contracts', () => {
     const imageTitles = [
       ...sitemap.matchAll(/<image:title>(.*?)<\/image:title>/g),
     ].map((m) => m[1])
-    expect(imageLocs).toHaveLength(11)
+    expect(imageLocs).toHaveLength(12)
     expect(imageLocs.every((u) => u === 'https://aisaaskit.app/og.png')).toBe(true)
-    expect(imageTitles).toHaveLength(11)
+    expect(imageTitles).toHaveLength(12)
     expect(imageTitles.every((t) => t.trim().length > 0)).toBe(true)
     expect(sitemap).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)/)
     expect(readFileSync('public/BingSiteAuth.xml', 'utf8')).toContain('<users>')
@@ -620,9 +623,10 @@ describe('published contracts', () => {
     expect(badJson.result.content[0]?.text).toContain('lowercase')
   })
 
-  it('prerenders all 12 routes with single h1, GitHub links, GTM wedge, commercial docs and /pricing FAQ JSON-LD parity', () => {
-    expect(PRERENDER_ROUTES).toHaveLength(12)
+  it('prerenders all 13 routes with single h1, GitHub links, GTM wedge, commercial docs and /pricing + /audit FAQ JSON-LD parity', () => {
+    expect(PRERENDER_ROUTES).toHaveLength(13)
     expect(PRERENDER_ROUTES).toContain('/pricing')
+    expect(PRERENDER_ROUTES).toContain('/audit')
 
     for (const route of PRERENDER_ROUTES) {
       const { html, head } = renderRoute(route)
@@ -690,5 +694,283 @@ describe('published contracts', () => {
     const playgroundHtml = renderRoute('/playground').html
     expect(pkgHtml).toContain('--only aisaaskit-dev')
     expect(playgroundHtml).toContain('--only aisaaskit-dev')
+
+    const auditHtml = renderRoute('/audit').html
+    expect(auditHtml).toContain('2026 AI Search / GEO &amp; Edge SSR Auditor')
+    expect(auditHtml).toContain('data-geo-block="answer-card"')
+    expect(auditHtml).toContain('/api/audit/badge.svg')
+    expect(auditHtml).toContain('Copy GitHub README Badge')
+    expect(auditHtml).toContain('Share on X')
+    const auditDetailsCount = (auditHtml.match(/<details[\s>]/g) ?? []).length
+    expect(auditDetailsCount).toBe(AUDIT_FAQ.length)
+    const auditJsonLd = extractJsonLdBlocks(auditHtml)
+    const auditFaqBlock = auditJsonLd.find((b) => b['@type'] === 'FAQPage') as
+      | { mainEntity?: unknown[] }
+      | undefined
+    expect(auditFaqBlock).toBeDefined()
+    expect(auditFaqBlock?.mainEntity).toEqual(buildFaqPageJsonLd(AUDIT_FAQ).mainEntity)
+  })
+})
+
+describe('Live GEO & Edge SSR Auditor (/api/audit & /api/audit/badge.svg)', () => {
+  it('sanitizes badge.svg parameters against XSS and clamps score/grade strictly', async () => {
+    const cleanRes = await app.request(
+      'https://aisaaskit.app/api/audit/badge.svg?score=96&grade=A%2B',
+    )
+    expect(cleanRes.status).toBe(200)
+    expect(cleanRes.headers.get('Content-Type')).toContain('image/svg+xml')
+    expect(cleanRes.headers.get('Cache-Control')).toBe('public, max-age=3600')
+    expect(cleanRes.headers.get('Content-Security-Policy')).toBe(
+      "default-src 'none'; style-src 'unsafe-inline'",
+    )
+    const cleanSvg = await cleanRes.text()
+    expect(cleanSvg).toContain('2026 GEO &amp; SSR')
+    expect(cleanSvg).toContain('96/100 (A+)')
+
+    const xssRes = await app.request(
+      'https://aisaaskit.app/api/audit/badge.svg?score=999"><script>alert(1)</script>&grade=<svg/onload=alert(1)>',
+    )
+    expect(xssRes.status).toBe(200)
+    const xssSvg = await xssRes.text()
+    expect(xssSvg).toContain('100/100 (A+)')
+    expect(xssSvg).not.toContain('<script')
+    expect(xssSvg).not.toContain('onload')
+    expect(xssSvg).not.toContain('alert(1)')
+  })
+
+  it('blocks SSRF targets across private IPv4, IPv6 mapped/NAT64/6to4/Teredo/ULA, localhost, credentials and malicious 302 redirects', async () => {
+    resetAuditRateLimiter()
+    const fetchSpy = vi.fn()
+    vi.stubGlobal('fetch', fetchSpy)
+
+    try {
+      const blockedUrls = [
+        'http://127.0.0.1/admin',
+        'http://2130706433/',
+        'http://localhost/',
+        'http://10.0.0.12/',
+        'http://172.16.4.2/',
+        'http://192.168.1.10/',
+        'http://169.254.169.254/latest/meta-data/',
+        'http://100.64.0.1/',
+        'http://0.0.0.0/',
+        'http://[::1]/',
+        'http://[fc00::1]/',
+        'http://[fd12:3456::1]/',
+        'http://[fe80::1]/',
+        'http://[::ffff:127.0.0.1]/',
+        'http://[64:ff9b::169.254.169.254]/',
+        'http://[2002:7f00:1::]/',
+        'http://[2001:0000:4136:e378:8000:63bf:3fff:fdd2]/',
+        'file:///etc/passwd',
+        'ftp://example.com/resource',
+        'https://admin:secret@example.com/',
+        'https://internal-db.local/',
+        'https://metadata.google.internal/',
+        'https://example.com:8080/',
+      ]
+
+      for (const badUrl of blockedUrls) {
+        resetAuditRateLimiter()
+        const res = await app.request('https://aisaaskit.app/api/audit', {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'cf-connecting-ip': '203.0.113.10',
+          },
+          body: JSON.stringify({ url: badUrl }),
+        })
+        expect(res.status, `SSRF block status for ${badUrl}`).toBe(400)
+        const json = (await res.json()) as { ok: boolean; error: { code: string } }
+        expect(json.ok).toBe(false)
+      }
+      expect(fetchSpy).not.toHaveBeenCalled()
+
+      // Public domain returning 302 redirect to AWS IMDS 169.254.169.254 must be blocked BEFORE hop 1
+      fetchSpy.mockResolvedValueOnce(
+        new Response('', {
+          status: 302,
+          headers: { Location: 'http://169.254.169.254/latest/meta-data/' },
+        }),
+      )
+      const redirectRes = await app.request('https://aisaaskit.app/api/audit', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'cf-connecting-ip': '203.0.113.11',
+        },
+        body: JSON.stringify({ url: 'https://public-redirect.example' }),
+      })
+      expect(redirectRes.status).toBe(400)
+      const redirectJson = (await redirectRes.json()) as {
+        ok: boolean
+        error: { code: string }
+      }
+      expect(redirectJson.ok).toBe(false)
+      expect(redirectJson.error.code).toBe('SSRF_BLOCKED')
+      expect(fetchSpy).toHaveBeenCalledTimes(1)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('scores a clean SSR + GEO site at 100/100 (A+) vs an empty <div id="root"></div> CSR SPA at F, and enforces per-IP rate limits', async () => {
+    resetAuditRateLimiter()
+    const words65 = Array.from(
+      { length: 70 },
+      (_, i) => `edgeword${i + 1}`,
+    ).join(' ')
+    const cleanHtml = `<!doctype html>
+<html lang="en">
+  <head>
+    <title>Clean Edge AI SaaS — Fast Cloudflare Workers Runtime</title>
+    <meta name="description" content="Ship a fast, zero-JS-first-paint AI SaaS on Cloudflare Workers with full JSON-LD, AnswerCard capsules and Markdown llms.txt." />
+    <link rel="canonical" href="https://clean-saas.example/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta property="og:image" content="https://clean-saas.example/og.png" />
+    <script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'Clean Edge AI SaaS',
+    })}</script>
+    <script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Does it render on the edge?',
+          acceptedAnswer: { '@type': 'Answer', text: 'Yes, via static SSR.' },
+        },
+      ],
+    })}</script>
+  </head>
+  <body>
+    <main>
+      <h1>Clean Edge AI SaaS</h1>
+      <section data-geo-block="answer-card" class="answer-capsule">
+        <p>Short answer: ${words65}</p>
+      </section>
+      <section data-geo-block="faq-accordion" id="faq">
+        <details><summary>Does it render on the edge?</summary><p>Yes, via static SSR.</p></details>
+      </section>
+    </main>
+  </body>
+</html>`
+
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const u = new URL(typeof input === 'string' ? input : input.toString())
+      if (u.hostname === 'clean-saas.example') {
+        if (u.pathname === '/robots.txt') {
+          return new Response(
+            'User-agent: *\nAllow: /\nUser-agent: GPTBot\nAllow: /\nSitemap: https://clean-saas.example/sitemap.xml\n',
+            { status: 200, headers: { 'Content-Type': 'text/plain' } },
+          )
+        }
+        if (u.pathname === '/llms.txt') {
+          return new Response(
+            '# Clean Edge AI SaaS\n\n> Short answer: Fast edge AI SaaS runtime.\n\n- [Docs](https://clean-saas.example/docs): Quickstart\n',
+            { status: 200, headers: { 'Content-Type': 'text/markdown' } },
+          )
+        }
+        if (u.pathname === '/sitemap.xml') {
+          return new Response(
+            '<?xml version="1.0" encoding="UTF-8"?><urlset><url><loc>https://clean-saas.example/</loc></url></urlset>',
+            { status: 200, headers: { 'Content-Type': 'application/xml' } },
+          )
+        }
+        return new Response(cleanHtml, {
+          status: 200,
+          headers: {
+            'Content-Type': 'text/html; charset=utf-8',
+            'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
+          },
+        })
+      }
+
+      // Empty CSR SPA (<div id="root"></div>) returning SPA HTML fallback on /llms.txt + blocking GPTBot
+      const emptySpaHtml =
+        '<!doctype html><html><head><title>App</title><meta property="og:image" content="/logo.svg" /></head><body><div id="root"></div><span data-x="undefined">[object Object]</span></body></html>'
+      if (u.pathname === '/robots.txt') {
+        return new Response('User-agent: GPTBot\nDisallow: /\n', {
+          status: 200,
+          headers: { 'Content-Type': 'text/plain' },
+        })
+      }
+      return new Response(emptySpaHtml, {
+        status: 200,
+        headers: { 'Content-Type': 'text/html' },
+      })
+    })
+
+    vi.stubGlobal('fetch', fetchMock)
+    try {
+      const goodRes = await app.request('https://aisaaskit.app/api/audit', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'cf-connecting-ip': '198.51.100.20',
+        },
+        body: JSON.stringify({ url: 'clean-saas.example' }),
+      })
+      expect(goodRes.status).toBe(200)
+      const goodReport = (await goodRes.json()) as {
+        ok: boolean
+        targetUrl: string
+        score: number
+        grade: string
+        checks: Array<{ id: string; passed: boolean }>
+      }
+      expect(goodReport.ok).toBe(true)
+      expect(goodReport.targetUrl).toBe('https://clean-saas.example/')
+      expect(goodReport.score).toBe(100)
+      expect(goodReport.grade).toBe('A+')
+      expect(goodReport.checks).toHaveLength(15)
+      expect(goodReport.checks.every((c) => c.passed)).toBe(true)
+
+      const spaRes = await app.request('https://aisaaskit.app/api/audit', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'cf-connecting-ip': '198.51.100.21',
+        },
+        body: JSON.stringify({ url: 'https://empty-spa.example' }),
+      })
+      expect(spaRes.status).toBe(200)
+      const spaReport = (await spaRes.json()) as {
+        ok: boolean
+        score: number
+        grade: string
+        checks: Array<{ id: string; passed: boolean; detail: string }>
+      }
+      expect(spaReport.ok).toBe(true)
+      expect(spaReport.grade).toBe('F')
+      expect(spaReport.score).toBeLessThan(25)
+      const byId = Object.fromEntries(spaReport.checks.map((c) => [c.id, c]))
+      expect(byId.ssr_word_count?.passed).toBe(false)
+      expect(byId.ssr_word_count?.detail).toContain('SPA')
+      expect(byId.llms_txt?.passed).toBe(false)
+      expect(byId.ai_crawlers_allowed?.passed).toBe(false)
+      expect(byId.og_social_card?.passed).toBe(false)
+      expect(byId.zero_template_leak?.passed).toBe(false)
+
+      // Rate limit enforcement after 20 requests from the same IP
+      let lastStatus = 200
+      for (let i = 0; i < 21; i++) {
+        const rlRes = await app.request('https://aisaaskit.app/api/audit', {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'cf-connecting-ip': '198.51.100.99',
+          },
+          body: JSON.stringify({ url: 'clean-saas.example' }),
+        })
+        lastStatus = rlRes.status
+      }
+      expect(lastStatus).toBe(429)
+    } finally {
+      resetAuditRateLimiter()
+      vi.unstubAllGlobals()
+    }
   })
 })

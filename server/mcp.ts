@@ -11,6 +11,7 @@ import {
 import { classifyTraffic, normalizeRuntimeEnv } from '@aisaaskit/kit/tracking'
 import { build } from '../shared/builder.js'
 import { faq, links, packages, skills, version } from '../web/src/data/landing.js'
+import { AUDIT_FAQ } from '../web/src/pages/AuditPage.js'
 import { PRICING_FAQ } from '../web/src/pages/PricingPage.js'
 
 export interface McpEnvBindings {
@@ -82,6 +83,12 @@ const DOC_INDEX = [
   ...PRICING_FAQ.map((item) => ({
     title: item.question,
     url: 'https://aisaaskit.app/pricing#pricing-faq',
+    summary: item.answer,
+    kind: 'faq' as const,
+  })),
+  ...AUDIT_FAQ.map((item) => ({
+    title: item.question,
+    url: 'https://aisaaskit.app/audit#audit-faq',
     summary: item.answer,
     kind: 'faq' as const,
   })),

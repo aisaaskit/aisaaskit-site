@@ -3,6 +3,12 @@ import type { ServiceBindingFetcher } from '@aisaaskit/kit/analytics'
 import { createTrackingRoutes } from '@aisaaskit/kit/tracking'
 import { tracking } from '../shared/tracking.js'
 import { version } from '../web/src/data/landing.js'
+import {
+  AuditInputError,
+  checkAuditRateLimit,
+  renderAuditBadgeSvg,
+  runLiveGeoAudit,
+} from './audit.js'
 import { getMcpServerCard, handleMcpRequest } from './mcp.js'
 
 export interface EnvBindings {
@@ -39,6 +45,89 @@ app.get('/api/health', (c) =>
     version,
   }),
 )
+
+app.get('/api/audit/badge.svg', (c) => {
+  const svg = renderAuditBadgeSvg(
+    c.req.query('score'),
+    c.req.query('grade'),
+  )
+  return new Response(svg, {
+    status: 200,
+    headers: {
+      'Content-Type': 'image/svg+xml; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600',
+      'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'",
+      'X-Content-Type-Options': 'nosniff',
+      'Access-Control-Allow-Origin': '*',
+    },
+  })
+})
+
+app.post('/api/audit', async (c) => {
+  const clientIp =
+    c.req.header('cf-connecting-ip') ??
+    c.req.header('x-forwarded-for')?.split(',')[0]?.trim() ??
+    'anon'
+  const rate = checkAuditRateLimit(clientIp)
+  if (!rate.allowed) {
+    return c.json(
+      {
+        ok: false,
+        error: {
+          code: 'RATE_LIMITED',
+          message: `Too many live audits from this IP. Retry in ${rate.retryAfterSec}s or run npx aisaaskit qa seo locally.`,
+        },
+      },
+      429,
+      { 'Retry-After': String(rate.retryAfterSec) },
+    )
+  }
+
+  let body: { url?: unknown }
+  try {
+    body = (await c.req.json()) as { url?: unknown }
+  } catch {
+    return c.json(
+      {
+        ok: false,
+        error: { code: 'INVALID_JSON', message: 'Expected JSON body { "url": "https://..." }.' },
+      },
+      400,
+    )
+  }
+
+  if (typeof body?.url !== 'string') {
+    return c.json(
+      {
+        ok: false,
+        error: { code: 'INVALID_URL', message: 'Provide a string "url" property to audit.' },
+      },
+      400,
+    )
+  }
+
+  try {
+    const report = await runLiveGeoAudit(body.url)
+    return c.json(report, 200, { 'Cache-Control': 'no-store' })
+  } catch (err) {
+    if (err instanceof AuditInputError) {
+      return c.json(
+        { ok: false, error: { code: err.code, message: err.message } },
+        err.status,
+      )
+    }
+    return c.json(
+      {
+        ok: false,
+        error: {
+          code: 'AUDIT_FAILED',
+          message: 'Unexpected error while auditing target URL.',
+        },
+      },
+      502,
+    )
+  }
+})
 
 // First-party managed event collector (POST /e & POST /api/events) with automatic QA isolation
 createTrackingRoutes(app, {

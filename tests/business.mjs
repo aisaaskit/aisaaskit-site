@@ -30,6 +30,7 @@ const pages = [
   '/packages',
   '/playground',
   '/pricing',
+  '/audit',
 ]
 const issues = []
 const folder = '.aisaas/screenshots-' + url.hostname
@@ -76,6 +77,7 @@ try {
           '/packages',
           '/playground',
           '/pricing',
+          '/audit',
         ]) {
       const res = await p.goto(new URL(path + '?utm_source=qa', url).href)
       assert.equal(res.status(), 200, path)
@@ -463,10 +465,11 @@ try {
         )
         await setOfflineMode(false)
       }
-      if (path === '/pricing') {
+      if (path === '/pricing' || path === '/audit') {
         assert(types.includes('FAQPage'))
+        const faqSelector = path === '/pricing' ? '#pricing-faq details' : '#audit-faq details'
         assert(
-          await p.evaluate(() => {
+          await p.evaluate((sel) => {
             const schema = [
               ...document.querySelectorAll(
                 'script[type="application/ld+json"]',
@@ -474,7 +477,7 @@ try {
             ]
               .map((n) => JSON.parse(n.textContent))
               .find((x) => x['@type'] === 'FAQPage')
-            const visible = [...document.querySelectorAll('#pricing-faq details')]
+            const visible = [...document.querySelectorAll(sel)]
             return (
               visible.length === schema.mainEntity.length &&
               visible.every(
@@ -485,7 +488,7 @@ try {
                     schema.mainEntity[i].acceptedAnswer.text,
               )
             )
-          }),
+          }, faqSelector),
         )
       }
       pass(width + path.replaceAll('/', '-'))

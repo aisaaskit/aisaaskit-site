@@ -60,6 +60,7 @@ export function Layout({
                   '/packages',
                   '/playground',
                   '/pricing',
+                  '/audit',
                 ].includes(item.href),
               )
               .map((item) => (

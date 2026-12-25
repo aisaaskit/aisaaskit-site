@@ -79,6 +79,7 @@ export function SiteHeader({ onDrawerChange, scrimDismissSignal }: SiteHeaderPro
           {(
             [
               ['/docs', 'Docs'],
+              ['/audit', 'Audit'],
               ['/packages', 'Packages'],
               ['/playground', 'Playground'],
               ['/pricing', 'Pricing'],

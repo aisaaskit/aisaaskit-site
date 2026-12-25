@@ -89,4 +89,12 @@
       <image:title>Pricing &amp; Open-Core Cloud — AISaaS Kit</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://aisaaskit.app/audit</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image>
+      <image:loc>https://aisaaskit.app/og.png</image:loc>
+      <image:title>2026 GEO &amp; Edge SSR Live Auditor — AISaaS Kit</image:title>
+    </image:image>
+  </url>
 </urlset>

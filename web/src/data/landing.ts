@@ -84,6 +84,11 @@ export const links: RelatedLinkItem[] = [
     'Pricing',
     'MIT open-core SDK ($0 forever), Console Cloud tiers, credit packs and blueprints.',
   ],
+  [
+    '/audit',
+    'GEO Auditor',
+    'Run a live 15-rule 2026 AI Search / GEO & Edge SSR readiness audit on any URL.',
+  ],
 ].map(([href, title, description]) => ({ href, title, description }))
 
 export const skills = [

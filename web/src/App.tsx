@@ -1,5 +1,6 @@
 import React from 'react'
 import { RouterProvider, usePathname } from './lib/router.js'
+import { AuditPage } from './pages/AuditPage.js'
 import { DocsAgentPage } from './pages/docs/DocsAgentPage.js'
 import { DocsCliPage } from './pages/docs/DocsCliPage.js'
 import { DocsEvalsPage } from './pages/docs/DocsEvalsPage.js'
@@ -38,6 +39,8 @@ function PageSwitch() {
       return <PlaygroundPage />
     case '/pricing':
       return <PricingPage />
+    case '/audit':
+      return <AuditPage />
     default:
       return <NotFoundPage />
   }
