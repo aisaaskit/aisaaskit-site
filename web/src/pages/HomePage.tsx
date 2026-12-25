@@ -12,102 +12,123 @@ import { RelatedLinks } from '../components/RelatedLinks.js'
 import { ResponsivePicture } from '../components/ResponsivePicture.js'
 import { TurnDemo } from '../components/TurnDemo.js'
 import { examples } from '../data/examples.js'
-import { faq, links, packages } from '../data/landing.js'
+import { faq, links, packages, version } from '../data/landing.js'
 import { trackSiteEvent } from '../lib/tracker.js'
+
+const wedgeCmd = 'npx aisaaskit qa seo https://your-app.com'
 
 const agentSetup = `${install}
 aisaaskit skill install --global --agent claude
 aisaaskit mcp config --client claude`
 
 const agentPrompt =
-  'Read https://aisaaskit.app/SKILL.md and use aisaaskit to build an AI SaaS app with an approval-gated agent copilot, verify contracts, run evals, and walk through sandbox.'
+  'Read https://aisaaskit.app/SKILL.md and use aisaaskit to build an AI SaaS app with Stripe/Paddle + Hybrid Credits billing and an approval-gated agent copilot, verify contracts, run evals, and walk through sandbox.'
+
+const WEDGE_PILLARS = [
+  [
+    'SSR First-Paint & Metadata',
+    'Verifies zero-login-wall HTML, single <h1>, <=60-char <title>, canonical & 1200×630 OG previews.',
+  ],
+  [
+    'AI Crawler & llms.txt Policy',
+    'Checks GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot & Google-Extended access plus /llms.txt.',
+  ],
+  [
+    'AnswerCard & JSON-LD Parity',
+    'Audits extractable GEO answer capsules, semantic tables and visible <details> ↔ FAQPage JSON-LD parity.',
+  ],
+  [
+    'Core Web Vitals & Edge Hygiene',
+    'Flags missing font-display, ResponsivePicture dimensions, ResultSpacer CLS guards and template leaks.',
+  ],
+] as const
 
 const synergy = [
   [
-    'CLI · aisaaskit',
-    'Execution hands',
-    'Structured JSON envelopes, exit codes 0..9, AppGraph contract diffs, plan-gated deploy and headless browser QA.',
-    '/docs/cli',
-  ],
-  [
     'SDK · @aisaaskit/kit',
-    'Portable runtime & UI',
-    'Web-Standard handlers, D1/PG/MySQL/R2/S3 adapters, dynamic AI router & capabilities, Protocol v2 Agent, Hosted MCP, /e tracking and React 19 + Tailwind v4 UI.',
+    'Monetize & run at $5/mo',
+    'Stripe & Paddle commerce, Hybrid Credits Ledger (2-phase reserve/commit/release + 14-day introCredits), RFC 8058 lifecycle email, Agent v2, Hosted MCP and D1/PG/MySQL/R2/S3 adapters.',
     '/docs/kit',
   ],
   [
+    'CLI · aisaaskit',
+    'Verify, audit & ship',
+    '18 JSON command domains, exit codes 0..9, zero-install 15-rule GEO audit (qa seo), Miniflare billing E2E (qa billing), Karpathy Wiki and 24/7 Playwright QA.',
+    '/docs/cli',
+  ],
+  [
     'Skills · 14 SOPs',
-    'Domain playbook',
-    'L1–L4 workflows teaching Claude Code, Codex, Cursor and Antigravity when to discover, verify, audit, experiment, distribute and evolve.',
+    'Autonomous agent playbooks',
+    '14 unified aisaaskit-* & wf-* workflows teaching Claude Code, Codex, Cursor and Antigravity how to discover, build, craft UI, repair, grow and evolve.',
     '/docs/workflows',
   ],
   [
-    'AISaaS Console',
-    'Live eyes & ledger',
-    'console.aisaaskit.app Vite + React 19 SPA for multi-tenant Workspaces, 20-permission RBAC, /ai Model Gateways, Skills/MCP/Sandbox Registry, Agent Eval scorecards, Golden Cases and LLM/Sandbox economics.',
-    'https://console.aisaaskit.app',
+    'Console Cloud',
+    'FinOps, QA & GEO Radar',
+    'console.aisaaskit.app Control Plane for 4-layer AI unit economics, negative-margin alerts, daily cloud Playwright QA, weekly 25-prompt GEO tracking and Encrypted Vault.',
+    '/pricing',
   ],
 ] as const
 
 const loopStages = [
-  ['01', 'Discover', 'Demand, SERP & domains', '/docs/cli#discover'],
-  ['02', 'Build', 'Portable SDK & Agent', '/docs/kit'],
-  ['03', 'Deploy & QA', 'Plans & browser walks', '/docs/agent'],
-  ['04', 'Self-Repair', 'Evals & LoopLogs', '/docs/evals'],
-  ['05', 'Growth', '8D diagnose & experiments', '/docs/growth'],
-  ['06', 'Distribute', 'SEO, IndexNow & channels', '/docs/growth#distribution'],
-  ['07', 'L4 Evolve', 'Blind replay → Skills', '/docs/growth#evolution'],
+  ['01', 'Discover', 'Wiki, SERP & domains', '/docs/cli#discover'],
+  ['02', 'Build & Bill', 'Credits, Stripe & Paddle', '/docs/kit'],
+  ['03', 'Deploy & QA', 'Plans & Playwright walks', '/docs/agent'],
+  ['04', 'Self-Repair', 'Canary evals & LoopLogs', '/docs/evals'],
+  ['05', 'FinOps & Growth', '4-layer margin & tests', '/docs/growth'],
+  ['06', 'GEO & Email', 'RFC 8058 drips & matrix', '/docs/growth#distribution'],
+  ['07', 'L4 Evolve', 'Blind replay → 14 Skills', '/docs/growth#evolution'],
 ] as const
 
 const features = [
   [
     '01',
-    'Discover before building',
-    'Validate demand before project init with discover brief, Google Autocomplete expansion, SERP composition probes, HN/GitHub/Reddit pain mining, competitor spy and RDAP domain checks.',
+    'Karpathy Opportunity Wiki & market discovery',
+    'Validate demand before writing code with aisaaskit wiki (+ wiki eval Train/Holdout benchmarks), discover brief, autocomplete expansion, SERP probes, HN/GitHub/Reddit pain mining and RDAP domain checks.',
     '/docs/cli#discover',
-    'aisaaskit discover · aisaaskit-site-discovery',
+    'aisaaskit wiki · discover · aisaaskit-site-discovery',
   ],
   [
     '02',
-    'Scaffold & portable runtime',
-    'Scaffold React 19 + TypeScript + Vite + Tailwind CSS v4 + shadcn + Hono apps (tool-first, --minimal, game-portal). Compose portable Web-Standard handlers, SQL adapters (D1, Node SQLite, PostgreSQL, MySQL), tenant-isolated R2/S3 storage, Hosted MCP, /e tracking, zero-flash AuthProvider, Worker edge SEO/GEO injection and @aisaaskit/extractors.',
-    '/docs/kit',
-    'create-aisaaskit · @aisaaskit/kit · extractors',
+    'Hybrid Credits Ledger & FinOps margin governance',
+    'Protect AI gross margins with @aisaaskit/kit/credits: 2-phase atomic reserve/commit/release on D1, FIFO expiring subscription grants + permanent top-up packs, 14-day refund-window introCredits, pro-rata refund clawbacks and monotonic pricing-ladder gates.',
+    '/docs/kit#credits',
+    '@aisaaskit/kit/credits · qa billing',
   ],
   [
     '03',
-    'Agent Protocol v2, dynamic capabilities & sandbox billing',
-    'Stream resumable SSE (id:<runId>:<seq>, Last-Event-ID, cancel), Human-in-the-Loop approvals, binary-safe WorkspaceFS (R2 + SQL), native React AgentChat.tsx, E2B & Cloudflare Containers adapters with lazySandbox lifecycle, 60s dynamic capabilities hot-reload (Skills/MCP/Sandbox policy) and per-second compute billing.',
-    '/docs/agent',
-    '@aisaaskit/kit/agent · ai capabilities & sandbox',
+    'Multi-driver Stripe & Paddle commerce + Magic Link/OAuth',
+    'Mount @aisaaskit/kit/commerce for Stripe + Paddle checkout, customer portals and idempotent webhooks, Email Magic Link/OTP + Google OAuth sign-in, Better Auth/Clerk/Supabase bridges and ?via= affiliate attribution.',
+    '/docs/kit#commerce',
+    '@aisaaskit/kit/commerce · ?via= affiliates',
   ],
   [
     '04',
-    'Contracts, MCP & browser QA',
-    'Diff AppGraph contracts and pairwise env diff --from/--to, probe Hosted MCP endpoints with qa mcp, run qa smoke --sitemap across every published URL, enforce 15 static SEO/GEO guards and walk desktop + mobile routes in headless Chromium.',
-    '/docs/cli',
-    'env diff · qa mcp · qa smoke --sitemap',
+    'Lifecycle Email Engine & GEO citation outreach',
+    'Convert and retain users via @aisaaskit/kit/email (RFC 8058 one-click unsubscribe, CAN-SPAM templates and 4 lifecycle drip sequences) paired with zero-secret Console Vault Gmail CLI (aisaaskit mail, growth email, growth outreach).',
+    '/docs/kit#email',
+    '@aisaaskit/kit/email · mail · growth outreach',
   ],
   [
     '05',
-    'Agent evals, canary gates & Golden Cases',
-    'Run deterministic assertions and LLM judges in isolated processes, verify judges catch deliberately broken canary cases, push scorecards & R2 JSON traces to Console /quality, harvest redacted failed sessions into Golden Cases and export accepted NDJSON datasets.',
-    '/docs/evals',
-    'aisaaskit ai eval · Console /quality',
+    '15-rule 2026 GEO SSR & 24/7 Playwright QA',
+    'Ship zero-JS-first-paint React 19 + Vite 6 + Tailwind v4 + Hono SSR pages, audit any URL with npx aisaaskit qa seo, expand non-cannibalizing keywords (growth keyword-expand, seo-matrix, geo-evolve) and run ?utm_source=qa isolated Chromium patrols.',
+    '/docs/growth#geo-matrix',
+    'qa seo · seo-matrix · geo-evolve · Playwright',
   ],
   [
     '06',
-    'AISaaS Console, routing & unit economics',
-    'Sign in via dynamic OAuth (revocable per-device aisaas_usr_ tokens) to console.aisaaskit.app for multi-tenant Workspaces, 20-permission RBAC, /ai Model Gateways & Capabilities Registry, /economics LLM vs. Sandbox cost splits, R2 artifacts and LoopLogs.',
-    'https://console.aisaaskit.app',
-    'console.aisaaskit.app · /ai & /economics',
+    'Approval-gated agents, Hosted MCP & microVM sandboxes',
+    'Stream resumable Protocol v2 SSE (<AgentChat />), pause high-risk tools for human review, expose Streamable HTTP /mcp endpoints and run untrusted shell tasks in lazy E2B Firecracker or Cloudflare Containers with per-second billing.',
+    '/docs/agent',
+    '@aisaaskit/kit/agent · mcp-server · sandbox',
   ],
   [
     '07',
-    'Growth, Distribution & L1–L4 evolution',
-    'Run multi-site growth audit, 8-dimension growth diagnose, 4-layer economics, observation-window experiments, growth distribution sync-prs, growth promote & IndexNow attribution, ops ticket/memory triage and L4 blind-replay evolution across 14 official Skills, MCP, @aisaaskit/plugin-game and @aisaaskit/plugin-ml.',
+    '4-layer AI unit economics & L1–L4 closed-loop evolution',
+    'Unify LLM inference, sandbox compute, edge/distribution spend and Stripe/Paddle net revenue in AISaaS Console with negative-margin alerts, statistical observation-window experiments and A4-gated blind-replay skill evolution.',
     '/docs/growth',
-    'growth · sync-prs · ops · 14 skills',
+    'console.aisaaskit.app · 14 skills · L1–L4',
   ],
 ] as const
 
@@ -140,26 +161,26 @@ export function HomePage() {
       <div className="wrap">
         <section className="hero">
           <div className="lead">
-            <a className="release" href="#architecture">
-              <span>L1–L4 Closed Loop</span> See how releases self-optimize <b>↓</b>
+            <a className="release" href="/pricing">
+              <span>MIT Open-Core · v{version}</span> $0 forever SDK &amp; CLI · Cloud
+              from $0/mo <b>→</b>
             </a>
-            <h1>
-              Build AI SaaS
-              <br />
-              at the <em>edge.</em>
+            <h1 className="outcome-title">
+              Ship &amp; Autonomously Grow <em>Profitable AI SaaS</em> on
+              Cloudflare Workers.
             </h1>
             <p>
-              A coding-agent-first TypeScript SDK, CLI and Control Plane for
-              Cloudflare Workers, D1 and R2 — combining Paddle/Stripe billing, AI
-              cost guardrails, 15-rule SEO/GEO audits, Playwright walkthroughs and
-              L1–L4 closed-loop evolution.
+              $5/mo edge runtime, Stripe &amp; Paddle + Hybrid Credits FinOps,
+              15-rule GEO SSR, and 24/7 Playwright QA — an MIT open-core TypeScript
+              SDK, CLI and Control Plane built for coding agents and product
+              engineers.
             </p>
             <div className="actions">
               <a className="button blue" href="/docs">
-                Quickstart <span>→</span>
+                Start Building Free <span>→</span>
               </a>
-              <a className="button" href="/docs/workflows">
-                Agent workflows
+              <a className="button" href="/pricing">
+                Open-Core &amp; Pricing
               </a>
               <a
                 href="#cli-demo"
@@ -171,7 +192,14 @@ export function HomePage() {
             </div>
             <div data-switch="" className="audience">
               <div className="choices" role="group" aria-label="Quickstart mode">
-                {(['For Coding Agents', 'Install CLI', 'Create App'] as const).map((tab, i) => (
+                {(
+                  [
+                    '10s GEO Audit',
+                    'For Coding Agents',
+                    'Install CLI',
+                    'Create App',
+                  ] as const
+                ).map((tab, i) => (
                   <button
                     key={tab}
                     type="button"
@@ -184,6 +212,21 @@ export function HomePage() {
                 ))}
               </div>
               <div className="agent-panel" data-panel="" hidden={audienceTab !== 0}>
+                <div className="install">
+                  <span aria-hidden="true">$</span>
+                  <code>{wedgeCmd}</code>
+                  <CopyButton
+                    text={wedgeCmd}
+                    ariaLabel="Copy 10-second GEO and Edge SSR audit command"
+                    trackLabel="hero_geo_wedge"
+                  />
+                </div>
+                <p className="agent-note">
+                  Zero install · 10-second 2026 AI Search / GEO &amp; Edge SSR
+                  Readiness Audit for any Next.js, Lovable, Bolt or Cloudflare site.
+                </p>
+              </div>
+              <div className="agent-panel" data-panel="" hidden={audienceTab !== 1}>
                 <div className="install">
                   <span aria-hidden="true">01</span>
                   <pre tabIndex={0}>
@@ -205,12 +248,12 @@ export function HomePage() {
                   />
                 </div>
                 <p className="agent-note">
-                  Swap <code>claude</code> for <code>codex</code>,{' '}
-                  <code>cursor</code> or <code>all</code> ·{' '}
-                  <a href="/docs/workflows">7 prompt recipes →</a>
+                  Equips all 14 unified skills · Swap <code>claude</code> for{' '}
+                  <code>codex</code>, <code>cursor</code>, <code>antigravity</code>{' '}
+                  or <code>all</code> · <a href="/docs/workflows">7 prompt recipes →</a>
                 </p>
               </div>
-              <div className="install" data-panel="" hidden={audienceTab !== 1}>
+              <div className="install" data-panel="" hidden={audienceTab !== 2}>
                 <span aria-hidden="true">$</span>
                 <code>
                   {install.split(' ').map((word, i) => (
@@ -226,7 +269,7 @@ export function HomePage() {
                   trackLabel="hero_install"
                 />
               </div>
-              <div className="install" data-panel="" hidden={audienceTab !== 2}>
+              <div className="install" data-panel="" hidden={audienceTab !== 3}>
                 <span aria-hidden="true">$</span>
                 <code>
                   {createCmd.split(' ').map((word, i) => (
@@ -253,15 +296,50 @@ export function HomePage() {
               priority
               alt="Exploded view of three stacked computing layers"
             />
-            <a href="/docs/agent" className="pin p1">
-              Agent
+            <a href="/docs/kit#credits" className="pin p1">
+              FinOps &amp; Kit
             </a>
-            <a href="/docs/kit" className="pin p2">
-              Runtime
+            <a href="/docs/agent" className="pin p2">
+              Agent &amp; MCP
             </a>
             <a href="#architecture" className="pin p3">
-              Closed Loop
+              Growth Loop
             </a>
+          </div>
+        </section>
+
+        <section
+          className="wedge-banner"
+          id="geo-audit"
+          aria-labelledby="geo-audit-heading"
+        >
+          <div className="wedge-main">
+            <div>
+              <div className="eyebrow">
+                Zero-install diagnostic · Works on any live site
+              </div>
+              <h2 id="geo-audit-heading">
+                10-second 2026 AI Search / GEO &amp; Edge SSR Readiness Audit
+              </h2>
+              <p>
+                Already running on Next.js, Lovable, Bolt, Vercel or Cloudflare?
+                Audit any public URL right from your terminal — zero signup, zero
+                API keys, zero repo changes — to see exactly what ChatGPT, Claude,
+                Perplexity and Google AI Overviews can extract on first paint.
+              </p>
+            </div>
+            <Code
+              label="Run instant 15-rule GEO & Edge SSR audit"
+              code={wedgeCmd}
+            />
+          </div>
+          <div className="wedge-pillars">
+            {WEDGE_PILLARS.map(([title, desc]) => (
+              <div key={title} className="wedge-pillar">
+                <strong>{title}</strong>
+                <p>{desc}</p>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -269,24 +347,24 @@ export function HomePage() {
           <AnswerCard
             id="short-answer-heading"
             variant="capsule"
-            eyebrow="Entity definition · v0.3.30"
+            eyebrow={`Entity definition · v${version}`}
             heading="What is AISaaS Kit?"
             leadLabel="Short answer:"
-            summary="AISaaS Kit is a coding-agent-first TypeScript AI SaaS framework composed of @aisaaskit/core (schemas and 0..9 exit codes), @aisaaskit/kit (portable Web-Standard runtime and React 19 + Hono UI), the aisaaskit CLI and the console.aisaaskit.app Control Plane. It ships natively to Cloudflare Workers, D1 and R2 with sub-50ms global edge latency and a $0–$5/mo early-stage infra baseline, while bundling multi-tenant Auth, Paddle/Stripe billing, per-run AI cost guardrails, first-party /e funnels and autonomous SEO/GEO + Playwright QA loops."
+            summary="AISaaS Kit is an MIT open-core TypeScript AI SaaS stack (@aisaaskit/core, @aisaaskit/kit, the aisaaskit CLI, 14 unified coding-agent skills and console.aisaaskit.app) for shipping and autonomously growing profitable AI SaaS on Cloudflare Workers, D1 and R2 at a $0–$5/mo edge baseline. It unifies multi-driver Stripe & Paddle billing, a D1-native Hybrid Credits FinOps ledger, RFC 8058 lifecycle email drips, 15-rule GEO SSR prerendering, 24/7 Playwright browser QA and 4-layer AI unit economics."
             highlights={[
-              'Edge stack & portability: Cloudflare Workers (<10ms V8 cold start), D1 SQL and R2 object storage out of the box, plus swappable Node SQLite, PostgreSQL, MySQL and S3 adapters.',
-              'Multi-tenant billing & AI cost guardrails: Managed Paddle & Stripe webhooks with defineEntitlements quotas, dynamic multi-gateway AI routing, per-run maxCostUsd/maxSteps ceilings and per-second E2B/Cloudflare Containers sandbox billing.',
-              'Built-in SEO/GEO & Playwright CLI: 15 static SEO/GEO guards (aisaaskit qa seo), sitemap smoke checks (qa smoke --sitemap), Hosted MCP verification (qa mcp) and headless Playwright desktop/mobile walkthroughs (qa walkthrough --browser) with ?utm_source=qa isolation.',
-              '4-layer AI unit economics & closed-loop ops: First-party /e conversion funnels, LLM + sandbox compute vs. revenue attribution, negative-margin subscriber alerts and L1–L4 LoopLog self-evolution.',
+              '$5/mo edge runtime & full portability: Cloudflare Workers (<10ms V8 cold start), D1 SQL and R2 storage out of the box, plus swappable Node SQLite, PostgreSQL, MySQL and S3 Web-Standard adapters with zero lock-in.',
+              'Stripe & Paddle + Hybrid Credits FinOps: Managed @aisaaskit/kit/commerce (Stripe + Paddle checkout/webhooks/portal, Email Magic Link/OTP + Google OAuth, ?via= affiliates) paired with @aisaaskit/kit/credits (2-phase reserve/commit/release, FIFO expiring grants + permanent top-ups, 14-day introCredits & anti-underpricing gates).',
+              'Lifecycle Email, Opportunity Wiki & 2026 GEO SSR: @aisaaskit/kit/email RFC 8058 one-click unsubscribe + 4 CAN-SPAM drip sequences, Karpathy Opportunity Wiki (aisaaskit wiki), 15-rule GEO audits (npx aisaaskit qa seo) and autonomous geo-evolve matrices.',
+              '24/7 Playwright QA & 4-layer AI unit economics: Headless desktop/mobile browser walkthroughs (?utm_source=qa isolated), LLM + sandbox compute vs. net revenue attribution, negative-margin alerts and L1–L4 self-repair/evolution loops.',
             ]}
           />
         </section>
 
         <section className="section synergy-wrap" aria-labelledby="synergy-heading">
-          <div className="eyebrow">Four-layer synergy</div>
+          <div className="eyebrow">Commercial &amp; engineering stack</div>
           <div className="section-head">
-            <h2 id="synergy-heading">Skills × CLI × SDK × Control Plane</h2>
-            <a href="/docs/workflows">How agents use the stack →</a>
+            <h2 id="synergy-heading">Runtime × CLI × 14 Skills × Growth Cloud</h2>
+            <a href="/pricing">Compare MIT Open-Core vs. Console Cloud →</a>
           </div>
           <div className="synergy">
             {synergy.map(([layer, role, copy, href]) => (
@@ -306,12 +384,35 @@ export function HomePage() {
         <CliDemo restartSignal={cliRestart} />
 
         <section className="section">
-          <div className="eyebrow">Capabilities · 7 lifecycle stages</div>
+          <div className="eyebrow">Capabilities · From niche validation to positive unit margin</div>
           <div className="section-head">
-            <h2>From discovery to self-evolution</h2>
-            <a href="/docs/growth">Growth &amp; L4 loops →</a>
+            <h2>Everything required to ship, charge &amp; compound</h2>
+            <a href="/docs/kit">Explore @aisaaskit/kit modules →</a>
           </div>
           <div className="visual-grid">
+            <a className="visual-card" href="/docs/kit#credits">
+              <div className="art-frame">
+                <ResponsivePicture
+                  src="/img/portable-runtime.webp"
+                  webpSrc="/img/portable-runtime.webp"
+                  width={1280}
+                  height={720}
+                  alt="Isometric illustration of a Web-Standard motherboard with hot-swappable SQL, storage, AI router and identity cartridges"
+                />
+              </div>
+              <div className="visual-card-body">
+                <div className="kicker">
+                  @aisaaskit/kit · FinOps &amp; Commerce <span>↗</span>
+                </div>
+                <h3>Stripe, Paddle, Hybrid Credits &amp; RFC 8058 Email</h3>
+                <p>
+                  Combine recurring subscriptions, 14-day refund-window{' '}
+                  <code>introCredits</code>, non-expiring top-up packs, Magic
+                  Link/Google OAuth, <code>?via=</code> affiliates and 4 lifecycle
+                  drips on D1, Postgres or MySQL.
+                </p>
+              </div>
+            </a>
             <a className="visual-card" href="/docs/agent">
               <div className="art-frame">
                 <ResponsivePicture
@@ -324,34 +425,13 @@ export function HomePage() {
               </div>
               <div className="visual-card-body">
                 <div className="kicker">
-                  Protocol v2 · Sandbox <span>↗</span>
+                  Protocol v2 · Sandbox &amp; MCP <span>↗</span>
                 </div>
-                <h3>Approval-gated agent &amp; microVM isolation</h3>
+                <h3>Approval-gated agents &amp; lazy microVMs</h3>
                 <p>
-                  Pause sensitive tool calls for human review and execute untrusted
-                  shell tasks in E2B Firecracker, Cloudflare Containers or Linux bwrap
-                  with per-second compute billing.
-                </p>
-              </div>
-            </a>
-            <a className="visual-card" href="/docs/kit">
-              <div className="art-frame">
-                <ResponsivePicture
-                  src="/img/portable-runtime.webp"
-                  webpSrc="/img/portable-runtime.webp"
-                  width={1280}
-                  height={720}
-                  alt="Isometric illustration of a Web-Standard motherboard with hot-swappable SQL, storage, AI router and identity cartridges"
-                />
-              </div>
-              <div className="visual-card-body">
-                <div className="kicker">
-                  @aisaaskit/kit · Portable <span>↗</span>
-                </div>
-                <h3>Swappable SQL, storage, MCP &amp; AI routing</h3>
-                <p>
-                  Plug Cloudflare D1, Node SQLite, PostgreSQL, MySQL, R2/S3, Hosted
-                  MCP and multi-gateway AI routing into one Web-Standard contract.
+                  Pause sensitive tool calls for human review, host Streamable HTTP{' '}
+                  <code>/mcp</code> servers and execute untrusted shell tasks in E2B
+                  Firecracker or Cloudflare Containers with per-second billing.
                 </p>
               </div>
             </a>
@@ -367,13 +447,14 @@ export function HomePage() {
               </div>
               <div className="visual-card-body">
                 <div className="kicker">
-                  Canary Evals · Golden Cases <span>↗</span>
+                  24/7 Playwright QA · Canary Evals <span>↗</span>
                 </div>
-                <h3>Self-verifying judges &amp; Console scorecards</h3>
+                <h3>Zero-pollution browser patrols &amp; billing E2E</h3>
                 <p>
-                  Ensure LLM judges reject deliberate canary defects, review R2 JSON
-                  traces &amp; Golden Cases in Console /quality and verify desktop +
-                  mobile journeys in Chromium.
+                  Verify desktop (1280px) &amp; mobile (390px) journeys with{' '}
+                  <code>?utm_source=qa</code> isolation, run Miniflare{' '}
+                  <code>qa billing</code> clawback tests and gate releases on
+                  self-verifying canary judges.
                 </p>
               </div>
             </a>
@@ -389,12 +470,13 @@ export function HomePage() {
               </div>
               <div className="visual-card-body">
                 <div className="kicker">
-                  14 Official Skills · MCP <span>↗</span>
+                  14 Official Skills · Encrypted Vault <span>↗</span>
                 </div>
-                <h3>Coding-agent playbooks &amp; guardrails</h3>
+                <h3>Coding-agent playbooks &amp; A4 release gates</h3>
                 <p>
-                  Equip Claude Code, Codex, Cursor or Antigravity with L1–L4
-                  workflows, progressive schema discovery and explicit release gates.
+                  Equip Claude Code, Codex, Cursor or Antigravity with 14 unified{' '}
+                  <code>aisaaskit-*</code> &amp; <code>wf-*</code> workflows,
+                  progressive JSON schemas and zero-plaintext Vault credentials.
                 </p>
               </div>
             </a>
@@ -438,11 +520,11 @@ export function HomePage() {
         </section>
 
         <section className="section" id="architecture">
-          <div className="eyebrow">Closed-loop architecture</div>
+          <div className="eyebrow">Progressive architecture proof · AppGraph &amp; L1–L4 Loops</div>
           <AnswerCard
             id="architecture-answer-heading"
-            heading="End-to-end closed loop & portable runtime"
-            summary="Every release feeds telemetry, screenshots and eval scorecards back into Control Plane LoopLogs. Cloudflare Workers is the built-in deploy adapter today; the Web-Standard runtime and adapters are portable so future targets like Vercel plug into the same contract."
+            heading="How AppGraph contracts & L1–L4 closed loops compound quality"
+            summary="Underneath the $5/mo edge runtime, AISaaS Kit models routes, funnels, capabilities and billing gates as a deterministic AppGraph. Every release feeds QA-isolated telemetry, Playwright screenshots, 4-layer margin facts and eval scorecards back into Control Plane LoopLogs so L1 repair, L2 UI/GEO/SDK guards, L3 statistical growth experiments and L4 blind-replay skill updates compound without relaxing human production approval."
           />
           <div className="art-frame home-visual">
             <ResponsivePicture
@@ -453,8 +535,8 @@ export function HomePage() {
               alt="Isometric illustration of a seven-node closed-loop hardware bus orbiting a central cobalt-blue control processor"
             />
             <p className="art-caption">
-              7-stage closed loop · Discover → Build → Deploy &amp; QA → Self-Repair
-              → Growth → Distribute → L4 Evolve
+              7-stage closed loop · Discover → Build &amp; Bill → Deploy &amp; QA →
+              Self-Repair → FinOps &amp; Growth → GEO &amp; Email → L4 Evolve
             </p>
           </div>
           <div className="topology">
@@ -469,25 +551,25 @@ export function HomePage() {
             </div>
             <div className="branches runtime-bar">
               <a className="core-branch" href="/docs/kit">
-                App Runtime
-                <small>Web Standards · Cloudflare adapter today, extensible to Vercel &amp; Node</small>
+                Edge &amp; Portable Runtime
+                <small>Cloudflare Workers ($5/mo) · Node · Web Standards</small>
               </a>
-              <a href="/docs/kit#storage">
-                SQL &amp; Storage
-                <small>D1 · Node SQLite · PG · MySQL · R2 / S3</small>
+              <a href="/docs/kit#credits">
+                Commerce &amp; Hybrid Credits
+                <small>Stripe · Paddle · D1/PG/MySQL · RFC 8058 Email</small>
               </a>
               <a href="/docs/evals#control-plane">
-                Model &amp; Capabilities Registry
-                <small>Dynamic routing, Skills/MCP &amp; cost caps</small>
+                Gateways, Vault &amp; Registry
+                <small>Dynamic routing, Encrypted Vault &amp; cost caps</small>
               </a>
               <a href="/docs/agent#runner">
                 E2B · CF Containers · bwrap
-                <small>Lazy microVMs &amp; per-second billing</small>
+                <small>Lazy microVMs &amp; per-second compute billing</small>
               </a>
             </div>
             <div className="return">
               ↶ &nbsp; Feeds back into the next cycle &nbsp; / &nbsp; LoopLogs &amp;
-              blind replays sharpen the next build, experiment and skill version
+              blind replays sharpen margins, GEO citations and agent skills
             </div>
           </div>
           <LoopShowcase />
@@ -496,7 +578,7 @@ export function HomePage() {
         <Comparison />
 
         <div className="section">
-          <div className="eyebrow">Ecosystem</div>
+          <div className="eyebrow">MIT Open-Core Ecosystem</div>
           <div className="art-frame home-visual">
             <ResponsivePicture
               src="/img/ecosystem-packages.webp"
@@ -506,13 +588,13 @@ export function HomePage() {
               alt="Isometric illustration of seven modular AISaaS Kit packages connected on a precision circuit grid"
             />
             <p className="art-caption">
-              Modular npm ecosystem · CLI, scaffolder, portable Kit runtime, core
-              contracts, sandbox runner and extractors
+              Modular MIT npm ecosystem · CLI, scaffolder, portable Kit runtime,
+              core contracts, sandbox runner and extractors (v0.1.1)
             </p>
           </div>
           <ComparisonTable
             heading="Packages"
-            caption="Published npm modules"
+            caption="Published MIT npm modules"
             columns={['Package', 'Version', 'Responsibility']}
             rows={packages}
           />
@@ -526,7 +608,7 @@ export function HomePage() {
         <div className="section">
           <RelatedLinks
             heading="Explore the kit"
-            links={[links[1], links[3], links[6]]}
+            links={[links[9] ?? links[0], links[3], links[6]]}
           />
         </div>
       </div>

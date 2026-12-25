@@ -13,9 +13,9 @@ export interface RouteMeta {
 export const ROUTE_META: Record<string, RouteMeta> = {
   '/': {
     path: '/',
-    title: 'AISaaS Kit — TypeScript AI SaaS Kit for Cloudflare Workers',
+    title: 'AISaaS Kit — Ship Profitable AI SaaS on Cloudflare Workers',
     description:
-      'Coding-agent-first TypeScript SDK, CLI and Control Plane for Cloudflare Workers + D1: Paddle billing, AI cost guardrails, SEO/GEO and Playwright QA.',
+      'Ship & grow profitable AI SaaS on Cloudflare Workers: $5/mo edge runtime, Stripe & Paddle + Hybrid Credits FinOps, 15-rule GEO SSR and 24/7 Playwright QA.',
     breadcrumbLabel: 'Home',
     canonicalUrl: 'https://aisaaskit.app/',
   },
@@ -81,6 +81,13 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description:
       'Configure a Cloudflare Workers + D1/R2 AI SaaS agent, set USD cost guardrails and copy generated CLI commands and TypeScript code. No API key.',
     breadcrumbLabel: 'Playground',
+  },
+  '/pricing': {
+    path: '/pricing',
+    title: 'Pricing & Open-Core Cloud — AISaaS Kit',
+    description:
+      'MIT open-core SDK & CLI ($0 forever) plus AISaaS Console Cloud tiers ($0–$399/mo), non-expiring Patrol & Eval credit packs and vertical blueprints.',
+    breadcrumbLabel: 'Pricing',
   },
   '/404': {
     path: '/404',
@@ -217,7 +224,7 @@ export function renderRouteHeadHtml(pathname: string): string {
                 description: meta.description,
                 url: canonicalUrl,
                 mainEntityOfPage: canonicalUrl,
-                dateModified: '2026-12-24',
+                dateModified: '2026-12-25',
                 author: org,
                 publisher: org,
               },
@@ -245,12 +252,12 @@ export function renderRouteHeadHtml(pathname: string): string {
                     description: 'MIT-licensed TypeScript SDK and CLI packages on npm',
                   },
                   featureList: [
-                    'Cloudflare Workers, D1, R2 and portable PostgreSQL/MySQL/S3 Web-Standard adapters',
-                    'Multi-tenant Paddle and Stripe webhook billing with entitlement limits and Better Auth/Clerk/Supabase/JWT bridges',
-                    'Dynamic multi-gateway AI routing with per-run USD cost guardrails (maxCostUsd) and E2B/Cloudflare Containers sandboxes',
-                    'Built-in 15-rule SEO/GEO static audit CLI (aisaaskit qa seo), IndexNow submission and Playwright browser walkthroughs',
-                    'First-party /e conversion funnel tracking and 4-layer AI unit economics (LLM + sandbox compute vs revenue) in AISaaS Console',
-                    'Coding-agent-first CLI with progressive JSON schemas, exit codes 0..9, AppGraph contract diffs and 14 L1–L4 workflow skills',
+                    '$0–$5/mo Cloudflare Workers, D1 and R2 edge runtime plus portable PostgreSQL, MySQL, Node SQLite and S3 Web-Standard adapters',
+                    'Multi-driver Stripe and Paddle checkout, billing portals and webhooks with Email Magic Link/OTP + Google OAuth and ?via= affiliate attribution',
+                    'D1-native Hybrid Credits Ledger (@aisaaskit/kit/credits) with 2-phase reserve/commit/release, FIFO expiring grants + permanent top-ups and 14-day introCredits',
+                    'RFC 8058 one-click unsubscribe + CAN-SPAM lifecycle email engine (@aisaaskit/kit/email) with 4 drip sequences and Console Vault outreach',
+                    'Zero-install 10-second 2026 GEO & Edge SSR audit (npx aisaaskit qa seo), Karpathy Opportunity Wiki, IndexNow and 24/7 Playwright QA',
+                    'First-party /e conversion funnels, 4-layer AI unit economics with negative-margin alerts and 14 unified L1–L4 coding-agent skills',
                   ],
                 },
               ]

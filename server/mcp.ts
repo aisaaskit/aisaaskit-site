@@ -11,6 +11,7 @@ import {
 import { classifyTraffic, normalizeRuntimeEnv } from '@aisaaskit/kit/tracking'
 import { build } from '../shared/builder.js'
 import { faq, links, packages, skills, version } from '../web/src/data/landing.js'
+import { PRICING_FAQ } from '../web/src/pages/PricingPage.js'
 
 export interface McpEnvBindings {
   ENVIRONMENT?: string
@@ -49,6 +50,13 @@ const CAPABILITY_INDEX = [
       'aisaaskit wiki (+ wiki eval Train/Holdout benchmarks), Console Encrypted Vault (growth cred), non-cannibalizing keyword clustering (growth keyword-expand), live HTTP + GSC/OpenSEO matrix (growth seo-matrix), autonomous growth geo-evolve and zero-install npx aisaaskit qa seo.',
     kind: 'page' as const,
   },
+  {
+    title: 'Open-Core SDK ($0 forever) & AISaaS Console Cloud Pricing',
+    url: 'https://aisaaskit.app/pricing',
+    summary:
+      'MIT Open-Core SDK, CLI & 14 skills ($0 forever) plus Console Cloud tiers: Hobby ($0/mo, 2 apps, 50k events), Pro Indie ($29/mo, 5 apps, 500k events, 4-layer FinOps, daily Playwright QA & weekly 25-prompt GEO — 70% less than standalone GEO tools), Studio Fleet ($99/mo, 25 apps, 5 seats RBAC, autonomous L1 repair PRs, statistical experiments & Karpathy Opportunity Radar), Enterprise/Self-Hosted ($399/mo), Patrol & Eval Credit Packs ($10 / 250 cr, never expire) and Vertical Production Blueprints ($149–$299).',
+    kind: 'page' as const,
+  },
 ]
 
 const DOC_INDEX = [
@@ -68,6 +76,12 @@ const DOC_INDEX = [
   ...faq.map((item) => ({
     title: item.question,
     url: 'https://aisaaskit.app/#faq',
+    summary: item.answer,
+    kind: 'faq' as const,
+  })),
+  ...PRICING_FAQ.map((item) => ({
+    title: item.question,
+    url: 'https://aisaaskit.app/pricing#pricing-faq',
     summary: item.answer,
     kind: 'faq' as const,
   })),

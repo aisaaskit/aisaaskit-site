@@ -81,6 +81,7 @@ export function SiteHeader({ onDrawerChange, scrimDismissSignal }: SiteHeaderPro
               ['/docs', 'Docs'],
               ['/packages', 'Packages'],
               ['/playground', 'Playground'],
+              ['/pricing', 'Pricing'],
             ] as const
           ).map(([href, title]) => (
             <a

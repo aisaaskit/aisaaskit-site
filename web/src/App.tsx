@@ -11,6 +11,7 @@ import { HomePage } from './pages/HomePage.js'
 import { NotFoundPage } from './pages/NotFoundPage.js'
 import { PackagesPage } from './pages/PackagesPage.js'
 import { PlaygroundPage } from './pages/PlaygroundPage.js'
+import { PricingPage } from './pages/PricingPage.js'
 
 function PageSwitch() {
   const path = usePathname()
@@ -35,6 +36,8 @@ function PageSwitch() {
       return <PackagesPage />
     case '/playground':
       return <PlaygroundPage />
+    case '/pricing':
+      return <PricingPage />
     default:
       return <NotFoundPage />
   }

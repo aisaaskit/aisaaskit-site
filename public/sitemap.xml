@@ -3,15 +3,15 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://aisaaskit.app/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image>
       <image:loc>https://aisaaskit.app/og.png</image:loc>
-      <image:title>AISaaS Kit — TypeScript AI SaaS Kit for Cloudflare Workers</image:title>
+      <image:title>AISaaS Kit — Ship Profitable AI SaaS on Cloudflare Workers</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://aisaaskit.app/docs</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image>
       <image:loc>https://aisaaskit.app/og.png</image:loc>
       <image:title>Quickstart — Cloudflare Workers AI SaaS Kit Docs</image:title>
@@ -19,7 +19,7 @@
   </url>
   <url>
     <loc>https://aisaaskit.app/docs/workflows</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image>
       <image:loc>https://aisaaskit.app/og.png</image:loc>
       <image:title>Agent Workflows &amp; 14 Skills — AISaaS Kit Docs</image:title>
@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://aisaaskit.app/docs/cli</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image>
       <image:loc>https://aisaaskit.app/og.png</image:loc>
       <image:title>CLI Reference &amp; Playwright QA — AISaaS Kit Docs</image:title>
@@ -35,7 +35,7 @@
   </url>
   <url>
     <loc>https://aisaaskit.app/docs/kit</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image>
       <image:loc>https://aisaaskit.app/og.png</image:loc>
       <image:title>Kit SDK: D1, Paddle &amp; AI Guardrails — AISaaS Kit</image:title>
@@ -43,7 +43,7 @@
   </url>
   <url>
     <loc>https://aisaaskit.app/docs/agent</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image>
       <image:loc>https://aisaaskit.app/og.png</image:loc>
       <image:title>Agents, Approval &amp; Sandbox — AISaaS Kit Docs</image:title>
@@ -51,7 +51,7 @@
   </url>
   <url>
     <loc>https://aisaaskit.app/docs/evals</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image>
       <image:loc>https://aisaaskit.app/og.png</image:loc>
       <image:title>Evals, Playwright QA &amp; Console — AISaaS Kit Docs</image:title>
@@ -59,7 +59,7 @@
   </url>
   <url>
     <loc>https://aisaaskit.app/docs/growth</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image>
       <image:loc>https://aisaaskit.app/og.png</image:loc>
       <image:title>AI Unit Economics &amp; GEO Growth — AISaaS Kit Docs</image:title>
@@ -67,18 +67,26 @@
   </url>
   <url>
     <loc>https://aisaaskit.app/packages</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image>
       <image:loc>https://aisaaskit.app/og.png</image:loc>
-      <image:title>npm Packages &amp; Coding-Agent Skills — AISaaS Kit</image:title>
+      <image:title>npm Packages &amp; 14 Agent Skills — AISaaS Kit</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://aisaaskit.app/playground</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image>
       <image:loc>https://aisaaskit.app/og.png</image:loc>
       <image:title>Cloudflare Workers AI SaaS Playground — AISaaS Kit</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aisaaskit.app/pricing</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image>
+      <image:loc>https://aisaaskit.app/og.png</image:loc>
+      <image:title>Pricing &amp; Open-Core Cloud — AISaaS Kit</image:title>
     </image:image>
   </url>
 </urlset>

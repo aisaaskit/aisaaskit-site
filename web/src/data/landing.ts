@@ -79,6 +79,11 @@ export const links: RelatedLinkItem[] = [
   ],
   ['/packages', 'Packages', 'Browse npm modules and 14 coding-agent skills.'],
   ['/playground', 'Playground', 'Configure an agent in your browser.'],
+  [
+    '/pricing',
+    'Pricing',
+    'MIT open-core SDK ($0 forever), Console Cloud tiers, credit packs and blueprints.',
+  ],
 ].map(([href, title, description]) => ({ href, title, description }))
 
 export const skills = [

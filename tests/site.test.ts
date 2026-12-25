@@ -15,6 +15,8 @@ import {
 } from '../shared/builder.js'
 import { faq, links, packages, skills, version } from '../web/src/data/landing'
 import { examples } from '../web/src/data/examples'
+import { renderRoute } from '../web/src/entry-server'
+import { PRICING_FAQ } from '../web/src/pages/PricingPage'
 import { PRERENDER_ROUTES, ROUTE_META, renderRouteHeadHtml } from '../web/src/lib/seo'
 import { buildFaqPageJsonLd, extractJsonLdBlocks } from '@aisaaskit/kit/seo'
 import { EXIT_CODES } from '@aisaaskit/core/contracts'
@@ -150,12 +152,13 @@ describe('published contracts', () => {
     ])
     expect(Object.values(EXIT_CODES)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
   })
-  it('lists every canonical page once including /docs/workflows and /docs/growth', () => {
+  it('lists every canonical page once including /docs/workflows, /docs/growth and /pricing', () => {
     const xml = readFileSync('public/sitemap.xml', 'utf8')
     const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])
-    expect(locs).toHaveLength(10)
+    expect(locs).toHaveLength(11)
     expect(locs).toContain('https://aisaaskit.app/docs/workflows')
     expect(locs).toContain('https://aisaaskit.app/docs/growth')
+    expect(locs).toContain('https://aisaaskit.app/pricing')
     expect(locs).toEqual(
       ['/', ...links.map((l) => l.href)].map(
         (p) => 'https://aisaaskit.app' + p,
@@ -210,11 +213,14 @@ describe('published contracts', () => {
     expect(llmsDoc).not.toContain('AgentChat.astro')
     const readmeDoc = readFileSync('README.md', 'utf8')
     const agentsDoc = readFileSync('AGENTS.md', 'utf8')
+    const lockDoc = readFileSync('aisaas.lock', 'utf8')
     expect(readmeDoc).not.toMatch(/astro/i)
     expect(readmeDoc).not.toContain('convee')
     expect(readmeDoc).toContain('https://github.com/aisaaskit/aisaas')
     expect(agentsDoc).not.toMatch(/astro/i)
     expect(agentsDoc).not.toContain('convee')
+    expect(lockDoc).toContain('cli_version: 0.3.30')
+    expect(lockDoc).toContain('sdk_version: 0.3.30')
   })
   it('keeps FAQ markup in sync', () => {
     expect(faq.length).toBeGreaterThanOrEqual(8)
@@ -282,7 +288,7 @@ describe('published contracts', () => {
       expect(robots).toContain(`User-agent: ${bot}`)
     }
     const sitemap = readFileSync('public/sitemap.xml', 'utf8')
-    expect(sitemap).toContain('<lastmod>2026-12-24</lastmod>')
+    expect(sitemap).toContain('<lastmod>2026-12-25</lastmod>')
     expect(sitemap).toContain(
       'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"',
     )
@@ -292,9 +298,9 @@ describe('published contracts', () => {
     const imageTitles = [
       ...sitemap.matchAll(/<image:title>(.*?)<\/image:title>/g),
     ].map((m) => m[1])
-    expect(imageLocs).toHaveLength(10)
+    expect(imageLocs).toHaveLength(11)
     expect(imageLocs.every((u) => u === 'https://aisaaskit.app/og.png')).toBe(true)
-    expect(imageTitles).toHaveLength(10)
+    expect(imageTitles).toHaveLength(11)
     expect(imageTitles.every((t) => t.trim().length > 0)).toBe(true)
     expect(sitemap).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)/)
     expect(readFileSync('public/BingSiteAuth.xml', 'utf8')).toContain('<users>')
@@ -501,6 +507,42 @@ describe('published contracts', () => {
     }
     expect(searchCallJson.result.structuredContent.count).toBeGreaterThanOrEqual(4)
 
+    const pricingSearchRes = await app.request(
+      'https://aisaaskit.app/mcp',
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          accept: 'application/json, text/event-stream',
+          'mcp-protocol-version': '2025-06-18',
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 22,
+          method: 'tools/call',
+          params: {
+            name: 'search_docs',
+            arguments: { query: 'Pro Indie $29 Studio Fleet $99 Blueprints' },
+          },
+        }),
+      },
+      env,
+    )
+    expect(pricingSearchRes.status).toBe(200)
+    const pricingSearchJson = (await pricingSearchRes.json()) as {
+      result: {
+        structuredContent: {
+          count: number
+          results: Array<{ title: string; url: string }>
+        }
+      }
+    }
+    expect(
+      pricingSearchJson.result.structuredContent.results.some((r) =>
+        r.url.startsWith('https://aisaaskit.app/pricing'),
+      ),
+    ).toBe(true)
+
     const listRes = await app.request(
       'https://aisaaskit.app/mcp',
       {
@@ -576,5 +618,77 @@ describe('published contracts', () => {
     const badJson = (await badRes.json()) as { result: { isError?: boolean; content: Array<{ text: string }> } }
     expect(badJson.result.isError).toBe(true)
     expect(badJson.result.content[0]?.text).toContain('lowercase')
+  })
+
+  it('prerenders all 12 routes with single h1, GitHub links, GTM wedge, commercial docs and /pricing FAQ JSON-LD parity', () => {
+    expect(PRERENDER_ROUTES).toHaveLength(12)
+    expect(PRERENDER_ROUTES).toContain('/pricing')
+
+    for (const route of PRERENDER_ROUTES) {
+      const { html, head } = renderRoute(route)
+      const h1Matches = html.match(/<h1[\s>]/g) ?? []
+      expect(h1Matches, `${route} single h1`).toHaveLength(1)
+      expect(html, `${route} GitHub trust link`).toContain(
+        'https://github.com/aisaaskit/aisaas',
+      )
+      expect(html, `${route} no stale --only aisaas-dev`).not.toContain(
+        '--only aisaas-dev',
+      )
+      expect(head.length).toBeGreaterThan(100)
+    }
+
+    const homeHtml = renderRoute('/').html
+    expect(homeHtml).toContain('Ship &amp; Autonomously Grow')
+    expect(homeHtml).toContain('Profitable AI SaaS')
+    expect(homeHtml).toContain('$5/mo edge runtime')
+    expect(homeHtml).toContain('npx aisaaskit qa seo https://your-app.com')
+
+    const pricingHtml = renderRoute('/pricing').html
+    expect(pricingHtml).toContain('data-geo-block="answer-card"')
+    expect(pricingHtml).toContain('$0')
+    expect(pricingHtml).toContain('Hobby')
+    expect(pricingHtml).toContain('Pro Indie')
+    expect(pricingHtml).toContain('$29')
+    expect(pricingHtml).toContain('70%')
+    expect(pricingHtml).toContain('Studio Fleet')
+    expect(pricingHtml).toContain('$99')
+    expect(pricingHtml).toContain('Enterprise / Self-Hosted')
+    expect(pricingHtml).toContain('$399')
+    expect(pricingHtml).toContain('Patrol &amp; Eval Credit Packs')
+    expect(pricingHtml).toContain('$10')
+    expect(pricingHtml).toContain('250 credits')
+    expect(pricingHtml).toContain('Vertical Production Blueprints')
+    expect(pricingHtml).toContain('$149–$299')
+
+    const detailsCount = (pricingHtml.match(/<details[\s>]/g) ?? []).length
+    expect(detailsCount).toBe(PRICING_FAQ.length)
+    const pricingJsonLd = extractJsonLdBlocks(pricingHtml)
+    const faqBlock = pricingJsonLd.find((b) => b['@type'] === 'FAQPage') as
+      | { mainEntity?: unknown[] }
+      | undefined
+    expect(faqBlock).toBeDefined()
+    expect(faqBlock?.mainEntity).toEqual(buildFaqPageJsonLd(PRICING_FAQ).mainEntity)
+
+    const kitHtml = renderRoute('/docs/kit').html
+    expect(kitHtml).toContain('@aisaaskit/kit/credits')
+    expect(kitHtml).toContain('introCredits')
+    expect(kitHtml).toContain('@aisaaskit/kit/commerce')
+    expect(kitHtml).toContain('?via=')
+    expect(kitHtml).toContain('@aisaaskit/kit/email')
+    expect(kitHtml).toContain('RFC 8058')
+
+    const cliHtml = renderRoute('/docs/cli').html
+    expect(cliHtml).toContain('aisaaskit wiki')
+    expect(cliHtml).toContain('wiki eval')
+    expect(cliHtml).toContain('growth keyword-expand')
+    expect(cliHtml).toContain('growth seo-matrix')
+    expect(cliHtml).toContain('growth geo-evolve')
+    expect(cliHtml).toContain('growth cred')
+    expect(cliHtml).toContain('aisaaskit mail')
+
+    const pkgHtml = renderRoute('/packages').html
+    const playgroundHtml = renderRoute('/playground').html
+    expect(pkgHtml).toContain('--only aisaaskit-dev')
+    expect(playgroundHtml).toContain('--only aisaaskit-dev')
   })
 })

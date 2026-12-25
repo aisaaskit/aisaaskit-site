@@ -4,7 +4,7 @@ sdk_version: 0.3.30
 cli_api: 2.0.0
 template: tool-first
 project_id: aisaaskit
-graph_digest: 6fc7fffbd19169eee472c3ef421d6cad5f0d8ac191c89516b99f19fe9d932819
-integrity: 9da23fa6a71d6f79e61bdce8431f96788f483b66a7f89731e9443c6baf2d052b
+graph_digest: 9b8668a43ce7fe12bcbb4882b3b6169b37f111447ba315f25bd4846faee41242
+integrity: a1bcf09c73b9b8b6d7a9b393f67f10fcdbec3dd163d5bca1e324a5d9f6e1ca03
 plugins: {}
 skills: {}

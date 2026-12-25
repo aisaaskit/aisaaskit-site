@@ -29,6 +29,7 @@ const pages = [
   '/docs/growth',
   '/packages',
   '/playground',
+  '/pricing',
 ]
 const issues = []
 const folder = '.aisaas/screenshots-' + url.hostname
@@ -74,6 +75,7 @@ try {
           '/docs/growth',
           '/packages',
           '/playground',
+          '/pricing',
         ]) {
       const res = await p.goto(new URL(path + '?utm_source=qa', url).href)
       assert.equal(res.status(), 200, path)
@@ -460,6 +462,31 @@ try {
               .textContent.includes('resolveSandbox'),
         )
         await setOfflineMode(false)
+      }
+      if (path === '/pricing') {
+        assert(types.includes('FAQPage'))
+        assert(
+          await p.evaluate(() => {
+            const schema = [
+              ...document.querySelectorAll(
+                'script[type="application/ld+json"]',
+              ),
+            ]
+              .map((n) => JSON.parse(n.textContent))
+              .find((x) => x['@type'] === 'FAQPage')
+            const visible = [...document.querySelectorAll('#pricing-faq details')]
+            return (
+              visible.length === schema.mainEntity.length &&
+              visible.every(
+                (d, i) =>
+                  d.querySelector('summary').textContent ===
+                    schema.mainEntity[i].name &&
+                  d.querySelector('p').textContent ===
+                    schema.mainEntity[i].acceptedAnswer.text,
+              )
+            )
+          }),
+        )
       }
       pass(width + path.replaceAll('/', '-'))
     }

@@ -59,6 +59,7 @@ export function Layout({
                   '/docs/growth',
                   '/packages',
                   '/playground',
+                  '/pricing',
                 ].includes(item.href),
               )
               .map((item) => (

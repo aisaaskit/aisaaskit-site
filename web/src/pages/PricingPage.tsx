@@ -1,0 +1,451 @@
+import React from 'react'
+import { AnswerCard } from '../components/AnswerCard.js'
+import { Code } from '../components/Code.js'
+import { FaqAccordion } from '../components/FaqAccordion.js'
+import { Layout } from '../components/Layout.js'
+import { RelatedLinks } from '../components/RelatedLinks.js'
+import { links, version, type FaqItem } from '../data/landing.js'
+
+interface CloudTier {
+  id: string
+  name: string
+  price: string
+  period: string
+  badge?: string
+  featured?: boolean
+  quota: string
+  summary: string
+  ctaLabel: string
+  ctaHref: string
+  features: readonly string[]
+}
+
+const CLOUD_TIERS: readonly CloudTier[] = [
+  {
+    id: 'hobby',
+    name: 'Hobby',
+    price: '$0',
+    period: '/mo',
+    quota: '2 apps · 50k events/mo',
+    summary: 'For solo developers validating early AI tools on Cloudflare Workers.',
+    ctaLabel: 'Start Free ↗',
+    ctaHref: 'https://console.aisaaskit.app',
+    features: [
+      '2 connected apps & 50,000 QA-isolated /e events/mo',
+      'Dynamic per-device OAuth CLI sessions (aisaas_usr_...)',
+      'AppGraph contract diffs & plan-gated deploy ledger',
+      'Shared /ai Model Gateway routing & R2 eval trace viewer',
+      'Unlimited local qa seo, qa billing & Playwright walkthroughs',
+    ],
+  },
+  {
+    id: 'pro-indie',
+    name: 'Pro Indie',
+    price: '$29',
+    period: '/mo',
+    badge: 'Most Popular · 70% < GEO tools',
+    featured: true,
+    quota: '5 apps · 500k events/mo',
+    summary:
+      '4-layer AI margin governance, daily cloud Playwright QA & weekly 25-prompt GEO tracking — 70% less than standalone GEO tools.',
+    ctaLabel: 'Start Pro Indie ↗',
+    ctaHref: 'https://console.aisaaskit.app',
+    features: [
+      '5 connected apps & 500,000 QA-isolated /e events/mo',
+      '4-layer AI unit economics (LLM + sandbox + edge vs. Stripe/Paddle revenue)',
+      'Real-time negative-margin subscriber & model cost-spike alerts',
+      'Daily cloud Playwright QA (desktop 1280px + mobile 390px + R2 screenshots)',
+      'Weekly 25-prompt GEO visibility tracking across ChatGPT, Claude, Perplexity & AI Overviews',
+      'Console Encrypted Vault (growth cred), Lifecycle Email & GEO Citation Outreach attribution',
+    ],
+  },
+  {
+    id: 'studio-fleet',
+    name: 'Studio Fleet',
+    price: '$99',
+    period: '/mo',
+    quota: '25 apps · 2.5M events · 5 seats',
+    summary:
+      'For AI product studios & agencies operating a multi-app portfolio with autonomous repair and growth loops.',
+    ctaLabel: 'Start Studio Fleet ↗',
+    ctaHref: 'https://console.aisaaskit.app',
+    features: [
+      '25 connected apps, 2.5M events/mo & 5 team seats (20-permission RBAC)',
+      'Autonomous L1 repair PRs (wf-saas-qa-repair isolated fix + sandbox Chromium proof)',
+      'Statistical growth experiments (bounded observation windows & D1 funnel forensics)',
+      'Karpathy Opportunity Radar (aisaaskit wiki + wiki eval & keyword-expand)',
+      'Automated 2026 GEO Matrix (growth seo-matrix & deduplicated geo-evolve tickets)',
+    ],
+  },
+  {
+    id: 'enterprise',
+    name: 'Enterprise / Self-Hosted',
+    price: '$399',
+    period: '/mo',
+    quota: 'Unlimited apps · Self-host option',
+    summary:
+      'Dedicated governance, self-hosted Control Plane deployment and L4 blind-replay workflow evolution.',
+    ctaLabel: 'Contact Engineering →',
+    ctaHref: 'mailto:support@aisaaskit.app?subject=AISaaS%20Kit%20Enterprise',
+    features: [
+      'Unlimited apps, custom event retention & unlimited RBAC seats / SSO',
+      'Self-hosted Control Plane option (your Cloudflare account or VPC Postgres + S3)',
+      'L4 Blind-Replay Skill & Workflow Governance (wf-meta-skill-workflow-evolve + A4 audit)',
+      'Custom E2B Firecracker & Cloudflare Containers microVM fleet policies',
+      'Dedicated engineering channel, architecture review & SLA',
+    ],
+  },
+] as const
+
+const BLUEPRINTS = [
+  [
+    'Compliance & Document Scanner Blueprint',
+    '$149 · one-time',
+    'URL/PDF extraction, rule + LLM risk scoring, masked free-tier paywall, Stripe + Paddle + Hybrid Credits (14-day introCredits) and export delivery email drips.',
+  ],
+  [
+    'Video, Transcript & Social Insight + MCP Blueprint',
+    '$199 · one-time',
+    '@aisaaskit/extractors v0.1.1 ingestion pipeline, buyer-intent clustering, public + authenticated Hosted /mcp monetization and ?via= affiliate tracking.',
+  ],
+  [
+    'Multi-Model Agent Workbench + MicroVM Sandbox Blueprint',
+    '$299 · one-time',
+    'Protocol v2 SSE <AgentChat />, E2B & Cloudflare Containers lazySandbox, binary-safe WorkspaceFS, per-second sandbox compute billing and canary eval suite.',
+  ],
+] as const
+
+const MATRIX_COLUMNS = [
+  'Hobby ($0/mo)',
+  'Pro Indie ($29/mo)',
+  'Studio Fleet ($99/mo)',
+  'Enterprise ($399/mo)',
+] as const
+
+const MATRIX_ROWS = [
+  [
+    'MIT SDK, CLI & 14 Agent Skills',
+    'Full access ($0 forever)',
+    'Full access ($0 forever)',
+    'Full access ($0 forever)',
+    'Full access + self-hosted Console',
+  ],
+  [
+    'Apps, seats & monthly /e events',
+    '2 apps · 1 seat · 50k events',
+    '5 apps · 1 seat · 500k events',
+    '25 apps · 5 RBAC seats · 2.5M events',
+    'Unlimited apps · Custom events & SSO',
+  ],
+  [
+    '4-layer AI unit economics & FinOps',
+    'Local CLI & basic usage totals',
+    'Full 4-layer split + negative-margin alerts',
+    'Cross-portfolio margin rollup & attribution',
+    'Custom warehouse export & FinOps SLAs',
+  ],
+  [
+    '24/7 Playwright QA & L1 repair',
+    'Local CLI walkthroughs',
+    'Daily cloud desktop + mobile QA patrols',
+    'Daily QA + autonomous L1 repair PRs',
+    'Continuous custom-interval QA & PR gates',
+  ],
+  [
+    '2026 GEO visibility & Opportunity Wiki',
+    '15-rule qa seo CLI & IndexNow',
+    'Weekly 25-prompt multi-LLM GEO tracker',
+    '100+ GEO prompts + Karpathy Opportunity Radar',
+    'Custom prompt fleets + private Wiki cluster',
+  ],
+  [
+    'Experiments & L4 blind-replay evolution',
+    'Manual change log',
+    'Single-variable change log & email/outreach ROI',
+    'Statistical observation-window experiments',
+    'Full L4 blind-replay skill & routing governance',
+  ],
+] as const
+
+export const PRICING_FAQ: readonly FaqItem[] = [
+  {
+    question: 'Is the AISaaS Kit SDK, CLI and 14-skill pack really $0 forever with zero lock-in?',
+    answer:
+      'Yes. @aisaaskit/core, @aisaaskit/kit (including Hybrid Credits Ledger, Stripe & Paddle commerce, Email Magic Link/OTP + Google OAuth, RFC 8058 lifecycle email, Agent Protocol v2, Hosted MCP and edge SEO/GEO), create-aisaaskit templates, @aisaaskit/extractors and all 14 unified aisaaskit-* and wf-* skills are MIT-licensed. You deploy directly to your own Cloudflare account (or Node/Postgres/S3) and keep 100% of your Stripe and Paddle revenue.',
+  },
+  {
+    question: 'What cloud infrastructure bill do I pay Cloudflare directly?',
+    answer:
+      'Most early-stage AI SaaS apps run on the $0–$5/mo Cloudflare Workers Paid baseline using included D1 SQL, R2 object storage and KV allowances — compared to $45–$120+/mo for traditional Vercel Pro + Supabase Pro + external queue stacks. Optional E2B or Cloudflare Containers sandboxes use lazySandbox so pure-edge turns wake zero microVMs.',
+  },
+  {
+    question: 'How does Pro Indie ($29/mo) cost 70% less than standalone GEO visibility tools?',
+    answer:
+      'Standalone AI-search / GEO trackers typically charge $99–$199/mo just to monitor 20–30 prompts without touching your codebase, QA or unit economics. Pro Indie bundles weekly 25-prompt GEO visibility tracking across ChatGPT, Claude, Perplexity and Google AI Overviews alongside daily cloud Playwright QA, 4-layer AI margin alerts and 500k first-party /e funnel events for $29/mo.',
+  },
+  {
+    question: 'How do Patrol & Eval Credit Packs ($10 / 250 cr) work?',
+    answer:
+      'Patrol & Eval Credit Packs follow the exact Hybrid Credits standard shipped in @aisaaskit/kit/credits: monthly included tier allowances are consumed FIFO first, while purchased $10 / 250 cr packs never expire and fund on-demand bursts of cloud Playwright walkthroughs, extra multi-engine GEO prompt sweeps, LLM-judged canary evals and Karpathy Opportunity Wiki benchmarks.',
+  },
+  {
+    question: 'What is included in Vertical Production Blueprints ($149–$299)?',
+    answer:
+      'Blueprints are one-time, full-source production repositories built on @aisaaskit/kit v0.3.30 for proven profitable SaaS archetypes (Compliance Scanner, Video/Transcript Insight + MCP, Multi-Model Agent Workbench). Each ships pre-wired with Stripe & Paddle checkout, Hybrid Credits (14-day introCredits + monotonic top-up packs), RFC 8058 lifecycle drips and passing Miniflare qa billing E2E suites.',
+  },
+]
+
+export function PricingPage() {
+  return (
+    <Layout>
+      <div className="wrap inner pricing-page">
+        <div className="eyebrow">Open-Core &amp; Cloud Pricing · v{version}</div>
+        <h1>MIT Open-Core SDK. Autonomous Growth Cloud.</h1>
+        <p className="intro">
+          Ship unlimited AI SaaS apps on your own $5/mo Cloudflare Workers account
+          with our MIT-licensed SDK, CLI and 14 coding-agent skills (
+          <strong>$0 forever, zero revenue share</strong>). Connect{' '}
+          <a href="https://console.aisaaskit.app">AISaaS Console Cloud</a> when you
+          want 4-layer AI margin alerts, daily cloud Playwright QA, weekly GEO
+          visibility tracking and autonomous fleet operations.
+        </p>
+
+        <AnswerCard
+          id="pricing-short-answer"
+          variant="capsule"
+          eyebrow="Short answer · Transparent two-layer model"
+          heading="What is free forever vs. managed in Console Cloud?"
+          leadLabel="Short answer:"
+          summary="100% of your app runtime — @aisaaskit/core, @aisaaskit/kit (Stripe & Paddle commerce, Hybrid Credits Ledger, RFC 8058 lifecycle email, Agent Protocol v2, Hosted MCP, edge SEO/GEO), create-aisaaskit templates, the aisaaskit CLI and all 14 official skills — is MIT open-source ($0 forever) with zero vendor lock-in. Optional AISaaS Console Cloud plans start at $0/mo (Hobby), scale to $29/mo (Pro Indie — 70% less than standalone GEO tools), $99/mo (Studio Fleet with 5-seat RBAC, autonomous L1 repair PRs & Karpathy Opportunity Radar) and $399/mo (Enterprise / Self-Hosted), complemented by non-expiring Patrol & Eval Credit Packs ($10 / 250 cr) and Vertical Production Blueprints ($149–$299)."
+        />
+
+        <section className="open-core-card" aria-labelledby="open-core-heading">
+          <div className="open-core-head">
+            <div>
+              <div className="kicker">MIT LICENSE · ZERO LOCK-IN · 0% REVENUE SHARE</div>
+              <h2 id="open-core-heading">
+                MIT Open-Core SDK, CLI &amp; 14 Unified Agent Skills
+              </h2>
+              <p>
+                Everything required to scaffold, monetize, verify and deploy
+                production AI SaaS apps on Cloudflare Workers, D1 and R2 (or
+                Node.js, PostgreSQL, MySQL and S3).
+              </p>
+            </div>
+            <div className="open-core-price">
+              <strong>$0</strong>
+              <span>forever · MIT open source</span>
+              <div className="open-core-actions">
+                <a className="button dark" href="/docs">
+                  Quickstart <span>→</span>
+                </a>
+                <a className="button" href="https://github.com/aisaaskit/aisaas">
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+          </div>
+          <ul className="open-core-list">
+            <li>
+              <strong>Multi-Driver Commerce &amp; Auth:</strong> Stripe + Paddle
+              checkout, customer portals &amp; webhooks, Email Magic Link/OTP +
+              Google OAuth, and <code>?via=</code> affiliate attribution.
+            </li>
+            <li>
+              <strong>Hybrid Credits FinOps Ledger:</strong> D1-native 2-phase{' '}
+              <code>reserve/commit/release</code>, FIFO expiring grants + permanent
+              top-ups, 14-day <code>introCredits</code> &amp; anti-underpricing
+              gates.
+            </li>
+            <li>
+              <strong>Lifecycle Email Engine:</strong> RFC 8058 one-click
+              unsubscribe, CAN-SPAM templates &amp; 4 idempotent drip sequences (
+              <code>welcome</code>, <code>activation_nudge</code>,{' '}
+              <code>export_delivery</code>, <code>winback</code>).
+            </li>
+            <li>
+              <strong>15-Rule GEO SSR &amp; Local Playwright QA:</strong> Static SSR
+              prerendering, <code>AnswerCard</code>, <code>FAQPage</code> JSON-LD
+              parity, <code>qa seo</code>, <code>qa billing</code> &amp;{' '}
+              <code>qa walkthrough --browser</code>.
+            </li>
+            <li>
+              <strong>Agent Protocol v2 &amp; Hosted MCP:</strong> Resumable SSE,
+              per-call tool approvals, E2B &amp; Cloudflare Containers{' '}
+              <code>lazySandbox</code>, and Streamable HTTP <code>/mcp</code>.
+            </li>
+            <li>
+              <strong>14 Unified Coding-Agent Skills:</strong> Full L1–L4{' '}
+              <code>aisaaskit-*</code> &amp; <code>wf-*</code> playbooks for Claude
+              Code, Codex, Cursor, Antigravity and Windsurf.
+            </li>
+          </ul>
+          <Code
+            label="Audit any live URL in 10s or scaffold locally — $0 forever"
+            code={`npx aisaaskit qa seo https://your-app.com\nnpm create aisaaskit@latest my-app`}
+          />
+        </section>
+
+        <section className="pricing-section" aria-labelledby="cloud-tiers-heading">
+          <div className="eyebrow">Managed Control Plane · console.aisaaskit.app</div>
+          <h2 id="cloud-tiers-heading">AISaaS Console Cloud Tiers</h2>
+          <p className="intro">
+            Start free on Hobby. Upgrade when automated FinOps margin protection,
+            24/7 cloud Playwright patrols, weekly multi-LLM GEO visibility and
+            autonomous fleet PRs save more than an hour of engineering time a month.
+          </p>
+
+          <div className="pricing-grid">
+            {CLOUD_TIERS.map((tier) => (
+              <article
+                key={tier.id}
+                className={tier.featured ? 'tier-card featured' : 'tier-card'}
+                aria-labelledby={`tier-${tier.id}`}
+              >
+                <div className="tier-top">
+                  <div className="tier-name-row">
+                    <h3 id={`tier-${tier.id}`}>{tier.name}</h3>
+                    {tier.badge ? (
+                      <span className="tier-badge">{tier.badge}</span>
+                    ) : null}
+                  </div>
+                  <div className="tier-price">
+                    <strong>{tier.price}</strong>
+                    <span>{tier.period}</span>
+                  </div>
+                  <div className="tier-quota">{tier.quota}</div>
+                  <p>{tier.summary}</p>
+                </div>
+                <ul className="tier-features">
+                  {tier.features.map((feat) => (
+                    <li key={feat}>{feat}</li>
+                  ))}
+                </ul>
+                <a
+                  className={tier.featured ? 'button blue tier-cta' : 'button tier-cta'}
+                  href={tier.ctaHref}
+                >
+                  {tier.ctaLabel}
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="pricing-section" aria-labelledby="addons-heading">
+          <div className="eyebrow">On-demand bursts &amp; turn-key starters</div>
+          <h2 id="addons-heading">Non-Expiring Credit Packs &amp; Vertical Blueprints</h2>
+          <div className="addons-grid">
+            <article className="addon-card" aria-labelledby="credit-packs-heading">
+              <div className="kicker">HYBRID CREDITS TOP-UP · NEVER EXPIRES</div>
+              <h3 id="credit-packs-heading">Patrol &amp; Eval Credit Packs</h3>
+              <div className="addon-price">
+                <strong>$10</strong> <span>/ 250 credits · never expire</span>
+              </div>
+              <p>
+                Need burst capacity without jumping tiers? Top-up packs follow our
+                own Plan A Hybrid Credits architecture: monthly tier allowances are
+                consumed FIFO first, and top-up credits remain permanently in your
+                workspace ledger.
+              </p>
+              <ul>
+                <li>On-demand cloud Playwright desktop + mobile browser patrols</li>
+                <li>Extra 100-prompt GEO visibility &amp; competitor citation sweeps</li>
+                <li>LLM-judged canary evaluation batches (<code>ai eval run --push</code>)</li>
+                <li>Karpathy Opportunity Wiki Train/Holdout judge runs (<code>wiki eval</code>)</li>
+              </ul>
+              <a className="button" href="https://console.aisaaskit.app">
+                Add Credit Pack in Console ↗
+              </a>
+            </article>
+
+            <article className="addon-card" aria-labelledby="blueprints-heading">
+              <div className="kicker">ONE-TIME LICENSE · FULL TYPESCRIPT SOURCE</div>
+              <h3 id="blueprints-heading">Vertical Production Blueprints</h3>
+              <div className="addon-price">
+                <strong>$149–$299</strong> <span>/ blueprint · lifetime updates</span>
+              </div>
+              <p>
+                Production-hardened vertical SaaS repositories pre-wired with Stripe
+                &amp; Paddle, Hybrid Credits (14-day <code>introCredits</code> +
+                monotonic top-ups), RFC 8058 lifecycle drips, Hosted{' '}
+                <code>/mcp</code> and passing Miniflare <code>qa billing</code> E2E
+                suites:
+              </p>
+              <dl className="blueprint-list">
+                {BLUEPRINTS.map(([title, price, desc]) => (
+                  <div key={title}>
+                    <dt>
+                      {title} <span>({price})</span>
+                    </dt>
+                    <dd>{desc}</dd>
+                  </div>
+                ))}
+              </dl>
+              <a
+                className="button"
+                href="mailto:support@aisaaskit.app?subject=Vertical%20Production%20Blueprints"
+              >
+                Request Blueprint Access →
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <section
+          className="pricing-section compare"
+          id="plan-comparison"
+          aria-labelledby="plan-comparison-heading"
+          data-geo-block="comparison-table"
+        >
+          <div className="eyebrow">Feature matrix</div>
+          <h2 id="plan-comparison-heading">Compare Console Cloud Tiers</h2>
+          <table>
+            <caption>
+              Side-by-side comparison of AISaaS Console Cloud tiers. All tiers run
+              atop the MIT-licensed AISaaS Kit SDK, CLI and 14 coding-agent skills.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                {MATRIX_COLUMNS.map((col) => (
+                  <th key={col} scope="col">
+                    {col}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {MATRIX_ROWS.map(([cap, ...cells]) => (
+                <tr key={cap}>
+                  <th scope="row">{cap}</th>
+                  {cells.map((cell, i) => (
+                    <td key={MATRIX_COLUMNS[i]}>
+                      <span aria-hidden="true">{MATRIX_COLUMNS[i]}</span>
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <div className="pricing-section">
+          <FaqAccordion
+            id="pricing-faq"
+            heading="Pricing & Open-Core FAQ"
+            items={PRICING_FAQ}
+          />
+        </div>
+
+        <div className="pricing-section last">
+          <RelatedLinks
+            heading="Start shipping today"
+            links={[links[0], links[7], links[8]]}
+          />
+        </div>
+      </div>
+    </Layout>
+  )
+}
