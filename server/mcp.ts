@@ -113,8 +113,7 @@ export const aisaaskitMcpConfig: McpServerConfig<McpEnvBindings> = {
   name: 'aisaaskit-docs',
   version,
   title: 'AISaaS Kit Documentation & Scaffolder MCP',
-  description:
-    'Read-only MCP server for searching AISaaS Kit v0.3.30 documentation, Hybrid Credits/Commerce/Email/GEO capabilities, published npm packages, all 14 official skills, and generating verified tool-first agent setup commands.',
+  description: `Read-only MCP server for searching AISaaS Kit v${version} documentation, Hybrid Credits/Commerce/Email/GEO capabilities, published npm packages, all 14 official skills, and generating verified tool-first agent setup commands.`,
   websiteUrl: 'https://aisaaskit.app',
   docsUrl: 'https://aisaaskit.app/docs',
   endpoint: 'https://aisaaskit.app/mcp',
@@ -277,7 +276,7 @@ export const aisaaskitMcpConfig: McpServerConfig<McpEnvBindings> = {
     {
       uri: 'https://aisaaskit.app/SKILL.md',
       name: 'AISaaS Kit Coding Agent SKILL.md',
-      description: 'Primary machine-readable workflow guide for coding agents using aisaaskit v0.3.30.',
+      description: `Primary machine-readable workflow guide for coding agents using aisaaskit v${version}.`,
       mimeType: 'text/markdown',
     },
     {

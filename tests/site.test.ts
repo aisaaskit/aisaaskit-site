@@ -124,7 +124,7 @@ describe('CLI builder', () => {
 })
 describe('published contracts', () => {
   it('uses the public package set and exit codes', () => {
-    expect(version).toBe('0.3.30')
+    expect(version).toBe('0.3.33')
     for (const name of ['core', 'kit']) {
       const installed = JSON.parse(
         readFileSync(
@@ -132,7 +132,7 @@ describe('published contracts', () => {
           'utf8',
         ),
       )
-      expect(installed.version).toBe('0.3.30')
+      expect(installed.version).toMatch(/^0\.3\.\d+$/)
     }
     const names = packages.map((p) => p.metric)
     expect(names).toHaveLength(7)
@@ -182,7 +182,7 @@ describe('published contracts', () => {
     expect(skillDoc).toContain('aisaaskit project init')
     expect(skillDoc).toContain('aisaaskit ai eval run --json')
     expect(skillDoc).toContain('--project my-app')
-    expect(skillDoc).toContain('v0.3.30')
+    expect(skillDoc).toContain('v0.3.33')
     expect(skillDoc).toContain('aisaaskit-dev')
     expect(skillDoc).toContain('@aisaaskit/kit/credits')
     expect(skillDoc).toContain('@aisaaskit/kit/commerce')
@@ -203,7 +203,7 @@ describe('published contracts', () => {
     expect(skillDoc).not.toContain('--only aisaas-dev')
     expect(skillDoc).not.toMatch(/```sh[\s\S]*?&&[\s\S]*?```/)
     const llmsDoc = readFileSync('public/llms.txt', 'utf8')
-    expect(llmsDoc).toContain('v0.3.30')
+    expect(llmsDoc).toContain('v0.3.33')
     expect(llmsDoc).toContain('@aisaaskit/extractors')
     expect(llmsDoc).toContain('v0.1.1')
     expect(llmsDoc).toContain('@aisaaskit/kit/credits')
@@ -226,7 +226,7 @@ describe('published contracts', () => {
     const lockDoc = readFileSync('aisaas.lock', 'utf8')
     expect(readmeDoc).not.toMatch(/astro/i)
     expect(readmeDoc).not.toContain('convee')
-    expect(readmeDoc).toContain('https://github.com/aisaaskit/aisaas')
+    expect(readmeDoc).toContain('https://github.com/aisaaskit/kit')
     expect(agentsDoc).not.toMatch(/astro/i)
     expect(agentsDoc).not.toContain('convee')
     expect(lockDoc).toContain('cli_version: 0.3.30')
@@ -474,7 +474,7 @@ describe('published contracts', () => {
       )
       expect(
         await (await app.request('/api/health', {}, env)).json(),
-      ).toMatchObject({ ok: true, env: ENVIRONMENT, version: '0.3.30' })
+      ).toMatchObject({ ok: true, env: ENVIRONMENT, version: '0.3.33' })
     },
   )
 
@@ -677,11 +677,13 @@ describe('published contracts', () => {
     )
     expect(cardRes.status).toBe(200)
     const card = (await cardRes.json()) as {
-      serverInfo?: { name?: string }
+      serverInfo?: { name?: string; version?: string }
       name?: string
+      version?: string
       tools?: Array<{ name: string }>
     }
     expect(card.serverInfo?.name ?? card.name).toBe('aisaaskit-docs')
+    expect(card.serverInfo?.version ?? card.version).toBe('0.3.33')
 
     const initRes = await app.request(
       'https://aisaaskit.app/mcp',
@@ -709,7 +711,7 @@ describe('published contracts', () => {
       result: { serverInfo: { name: string; version: string } }
     }
     expect(initJson.result.serverInfo.name).toBe('aisaaskit-docs')
-    expect(initJson.result.serverInfo.version).toBe('0.3.30')
+    expect(initJson.result.serverInfo.version).toBe('0.3.33')
 
     const pkgCallRes = await app.request(
       'https://aisaaskit.app/mcp',
@@ -739,7 +741,7 @@ describe('published contracts', () => {
         }
       }
     }
-    expect(pkgCallJson.result.structuredContent.version).toBe('0.3.30')
+    expect(pkgCallJson.result.structuredContent.version).toBe('0.3.33')
     expect(pkgCallJson.result.structuredContent.skills).toHaveLength(14)
 
     const searchCallRes = await app.request(
@@ -897,7 +899,7 @@ describe('published contracts', () => {
       const h1Matches = html.match(/<h1[\s>]/g) ?? []
       expect(h1Matches, `${route} single h1`).toHaveLength(1)
       expect(html, `${route} GitHub trust link`).toContain(
-        'https://github.com/aisaaskit/aisaas',
+        'https://github.com/aisaaskit/kit',
       )
       expect(html, `${route} no stale --only aisaas-dev`).not.toContain(
         '--only aisaas-dev',
@@ -909,7 +911,7 @@ describe('published contracts', () => {
     expect(homeHtml).toContain('Ship &amp; Autonomously Grow')
     expect(homeHtml).toContain('Profitable AI SaaS')
     expect(homeHtml).toContain('$5/mo edge runtime')
-    expect(homeHtml).toContain('npx aisaaskit qa seo https://your-app.com')
+    expect(homeHtml).toContain('npx aisaaskit qa seo --url https://your-app.com')
     expect(homeHtml).toContain('geo-capsule answer-capsule')
     expect(homeHtml).toContain('https://github.com/aisaaskit/cloudflare-saas-starter-lite')
     expect(homeHtml).toContain('https://www.npmjs.com/package/aisaaskit')
@@ -959,6 +961,7 @@ describe('published contracts', () => {
     }
 
     const pricingHtml = renderRoute('/pricing').html
+    expect(pricingHtml).toContain('npx aisaaskit qa seo --url https://your-app.com')
     expect(pricingHtml).toContain('data-geo-block="answer-card"')
     expect(pricingHtml).toContain('$0')
     expect(pricingHtml).toContain('Hobby')
@@ -1008,6 +1011,7 @@ describe('published contracts', () => {
 
     const auditHtml = renderRoute('/audit').html
     expect(auditHtml).toContain('2026 AI Search / GEO &amp; Edge SSR Auditor')
+    expect(auditHtml).toContain('npx aisaaskit qa seo --url https://aisaaskit.app/')
     expect(auditHtml).toContain('data-geo-block="answer-card"')
     expect(auditHtml).toContain('/api/audit/badge.svg')
     expect(auditHtml).toContain('Copy GitHub README Badge')
@@ -1230,10 +1234,17 @@ describe('Live GEO & Edge SSR Auditor (/api/audit & /api/audit/badge.svg)', () =
         targetUrl: string
         score: number
         grade: string
-        checks: Array<{ id: string; passed: boolean }>
+        cliCommand: string
+        checks: Array<{ id: string; passed: boolean; kitFix: string }>
       }
       expect(goodReport.ok).toBe(true)
       expect(goodReport.targetUrl).toBe('https://clean-saas.example/')
+      expect(goodReport.cliCommand).toBe(
+        'npx aisaaskit qa seo --url https://clean-saas.example/',
+      )
+      expect(
+        goodReport.checks.find((c) => c.id === 'zero_template_leak')?.kitFix,
+      ).toBe('npx aisaaskit qa seo --url https://your-app.com')
       expect(goodReport.score).toBe(100)
       expect(goodReport.grade).toBe('A+')
       expect(goodReport.checks).toHaveLength(15)

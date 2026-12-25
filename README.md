@@ -18,8 +18,8 @@ Run `aisaaskit project verify --json`, `aisaaskit qa seo --json`, `aisaaskit env
 
 ## Sources
 
-- Package contracts come from `@aisaaskit/core`, `@aisaaskit/kit` and the `aisaaskit` CLI schema (`v0.3.30`). Check installed versions and the npm registry before changing the release badge. `@aisaaskit/extractors` (`v0.1.1`) maintains independent versioning.
-- Source code and issue tracker: https://github.com/aisaaskit/aisaas
+- Package contracts come from `@aisaaskit/core`, `@aisaaskit/kit` and the `aisaaskit` CLI schema (`v0.3.33`). Check installed versions and the npm registry before changing the release badge. `@aisaaskit/extractors` (`v0.1.1`) maintains independent versioning.
+- Source code and issue tracker: https://github.com/aisaaskit/kit
 - Codex ImageGen created the exploded-stack illustration (`23b096a5-c0c0-4acf-883b-c4a158187323`) and brand mark (`3d3e2a22-1694-45d4-b5ee-425e7ec180f6`). Sharp produced `public/stack.webp`, `public/mark.png` and `public/favicon.png`. The `1200 × 630` `public/og.png` is a browser composition of these assets and site typography.
 - Inter and IBM Plex Mono are served locally from Fontsource packages.
 - IndexNow verification key lives in `public/bcf446d0659e31f84f580ce3768b8330.txt`; run `npm run indexnow:ping` (or `-- --dry-run`) after production deploys to submit all canonical URLs from `public/sitemap.xml` to `https://api.indexnow.org/indexnow`.

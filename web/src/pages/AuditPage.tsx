@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { AnswerCard } from '../components/AnswerCard.js'
 import { Code } from '../components/Code.js'
 import { FaqAccordion } from '../components/FaqAccordion.js'
@@ -65,7 +65,7 @@ const REFERENCE_REPORT: AuditReportView = {
   badgeUrl: 'https://aisaaskit.app/api/audit/badge.svg?score=100&grade=A%2B',
   badgeMarkdown:
     '[![2026 GEO & SSR Readiness](https://aisaaskit.app/api/audit/badge.svg?score=100&grade=A%2B)](https://aisaaskit.app/audit)',
-  cliCommand: 'npx aisaaskit qa seo https://aisaaskit.app/',
+  cliCommand: 'npx aisaaskit qa seo --url https://aisaaskit.app/',
   checks: [
     {
       id: 'https_hsts',
@@ -230,7 +230,7 @@ const REFERENCE_REPORT: AuditReportView = {
       weight: 5,
       detail: '0 uninitialized attribute, NaN or object-coercion template leaks found in SSR HTML.',
       fixHint: 'Guard nullable SSR props and run aisaaskit qa seo --json in CI.',
-      kitFix: `npx aisaaskit qa seo https://your-app.com`,
+      kitFix: `npx aisaaskit qa seo --url https://your-app.com`,
     },
   ],
 }
@@ -260,7 +260,7 @@ export const AUDIT_FAQ: readonly FaqItem[] = [
   {
     question: 'Can I run the exact same GEO & SSR audit locally or inside GitHub Actions CI?',
     answer:
-      'Yes. Run npx aisaaskit qa seo https://your-app.com (or aisaaskit qa seo --json inside an AISaaS Kit repository) for deterministic JSON output and exit codes 0..9 with zero signup or API key required.',
+      'Yes. Run npx aisaaskit qa seo --url https://your-app.com (or aisaaskit qa seo --json inside an AISaaS Kit repository) for deterministic JSON output and exit codes 0..9 with zero signup or API key required.',
   },
 ]
 
@@ -279,6 +279,7 @@ export function AuditPage() {
   const [filter, setFilter] = useState<'all' | 'failed' | 'passed'>('all')
   const [badgeCopied, setBadgeCopied] = useState(false)
   const [expandedFixes, setExpandedFixes] = useState<Record<string, boolean>>({})
+  const scorecardRef = useRef<HTMLElement | null>(null)
 
   const executeAudit = async (target: string) => {
     const cleaned = target.trim()
@@ -315,6 +316,14 @@ export function AuditPage() {
         score: data.score,
         grade: data.grade,
       })
+      if (typeof window !== 'undefined') {
+        window.requestAnimationFrame(() => {
+          scorecardRef.current?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          })
+        })
+      }
     } catch {
       setError(
         'Network error reaching /api/audit. Check your connection or run npx aisaaskit qa seo locally.',
@@ -441,6 +450,7 @@ export function AuditPage() {
           className={loading ? 'paused' : undefined}
         >
           <section
+            ref={scorecardRef}
             className="scorecard"
             aria-labelledby="scorecard-heading"
           >

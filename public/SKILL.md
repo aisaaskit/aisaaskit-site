@@ -1,9 +1,9 @@
 ---
 name: aisaaskit
-description: Discover opportunities via Karpathy Wiki, scaffold a React 19 + Vite 6 + Tailwind CSS v4 + Hono app, wire Hybrid Credits FinOps + Stripe/Paddle commerce + RFC 8058 lifecycle email + approval-gated agents, verify contracts, run 2026 GEO & Playwright QA, and evolve workflows with aisaaskit v0.3.30 and AISaaS Console.
+description: Discover opportunities via Karpathy Wiki, scaffold a React 19 + Vite 6 + Tailwind CSS v4 + Hono app, wire Hybrid Credits FinOps + Stripe/Paddle commerce + RFC 8058 lifecycle email + approval-gated agents, verify contracts, run 2026 GEO & Playwright QA, and evolve workflows with aisaaskit v0.3.33 and AISaaS Console.
 ---
 
-# AISaaS Kit for coding agents (v0.3.30)
+# AISaaS Kit for coding agents (v0.3.33)
 
 Use Node.js 24, npm, pnpm and Git. Run one command per line — never chain multiple commands onto a single line. Inspect JSON `ok`, `status`, `verdict` and `error.exit_code` (`0..9`) after each step. Stop immediately on any error, failed gate or inconclusive verdict.
 
@@ -20,7 +20,7 @@ aisaaskit schema env.diff --compact --json
 aisaaskit schema "project init" --compact --json
 ```
 
-Equip all 14 unified `aisaaskit-*` & `wf-*` skills (`aisaaskit-site-discovery`, `aisaaskit-dev`, `aisaaskit-ui-craft`, `aisaaskit-app-walkthrough`, `aisaaskit-intake-triage`, `aisaaskit-competitor-research`, `aisaaskit-topic-research`, `seo-geo-component-guard`, `aisaaskit-game-release`, `aisaaskit-ml-loop`, `wf-saas-qa-repair`, `wf-sdk-cli-qa-repair`, `wf-saas-growth-conversion`, `wf-meta-skill-workflow-evolve`) or target one via `--only aisaaskit-dev`. Use `aisaaskit schema --json` (18 CLI services) and dot-notation queries instead of guessing flags. Mistyped flags surface structured `UNKNOWN_FLAG` notices with `Did you mean` suggestions. Always pass `--project <id>` on project-scoped commands. Audit any live URL in 10 seconds without global install via `npx aisaaskit qa seo https://your-app.com`.
+Equip all 14 unified `aisaaskit-*` & `wf-*` skills (`aisaaskit-site-discovery`, `aisaaskit-dev`, `aisaaskit-ui-craft`, `aisaaskit-app-walkthrough`, `aisaaskit-intake-triage`, `aisaaskit-competitor-research`, `aisaaskit-topic-research`, `seo-geo-component-guard`, `aisaaskit-game-release`, `aisaaskit-ml-loop`, `wf-saas-qa-repair`, `wf-sdk-cli-qa-repair`, `wf-saas-growth-conversion`, `wf-meta-skill-workflow-evolve`) or target one via `--only aisaaskit-dev`. Use `aisaaskit schema --json` (18 CLI services) and dot-notation queries instead of guessing flags. Mistyped flags surface structured `UNKNOWN_FLAG` notices with `Did you mean` suggestions. Always pass `--project <id>` on project-scoped commands. Audit any live URL in 10 seconds without global install via `npx aisaaskit qa seo --url https://your-app.com`.
 
 ## 1. Pre-build discovery & Karpathy Opportunity Wiki
 

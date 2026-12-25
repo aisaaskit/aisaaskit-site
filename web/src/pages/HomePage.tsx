@@ -15,7 +15,7 @@ import { examples } from '../data/examples.js'
 import { faq, links, packages, version } from '../data/landing.js'
 import { trackSiteEvent } from '../lib/tracker.js'
 
-const wedgeCmd = 'npx aisaaskit qa seo https://your-app.com'
+const wedgeCmd = 'npx aisaaskit qa seo --url https://your-app.com'
 
 const agentSetup = `${install}
 aisaaskit skill install --global --agent claude
@@ -214,7 +214,14 @@ export function HomePage() {
               <div className="agent-panel" data-panel="" hidden={audienceTab !== 0}>
                 <div className="install">
                   <span aria-hidden="true">$</span>
-                  <code>{wedgeCmd}</code>
+                  <code>
+                    {wedgeCmd.split(' ').map((word, i) => (
+                      <React.Fragment key={`${word}-${i}`}>
+                        {i ? ' ' : ''}
+                        <span>{word}</span>
+                      </React.Fragment>
+                    ))}
+                  </code>
                   <CopyButton
                     text={wedgeCmd}
                     ariaLabel="Copy 10-second GEO and Edge SSR audit command"

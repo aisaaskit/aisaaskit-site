@@ -1,4 +1,5 @@
 import { extractJsonLdBlocks } from '@aisaaskit/kit/seo'
+import { version } from '../web/src/data/landing.js'
 
 export type AuditGrade = 'A+' | 'A' | 'B' | 'C' | 'D' | 'F'
 export type AuditSeverity = 'critical' | 'important' | 'recommended'
@@ -521,8 +522,7 @@ async function safeFetchWithRedirects(
       signal: options.signal,
       headers: {
         Accept: options.accept,
-        'User-Agent':
-          'AISaaS-Kit-GEO-Auditor/0.3.30 (+https://aisaaskit.app/audit)',
+        'User-Agent': `AISaaS-Kit-GEO-Auditor/${version} (+https://aisaaskit.app/audit)`,
       },
     })
 
@@ -1197,7 +1197,7 @@ export function evaluateAuditChecks(input: {
         : `Detected template leak token(s) in HTML: ${detectedLeaks.join(', ')}.`,
       fixHint:
         'Guard nullable SSR props and run aisaaskit qa seo --json in CI to block undefined/[object Object] leaks.',
-      kitFix: `npx aisaaskit qa seo https://your-app.com`,
+      kitFix: `npx aisaaskit qa seo --url https://your-app.com`,
     },
   ]
 }
@@ -1305,7 +1305,7 @@ export async function runLiveGeoAudit(
       summary,
       badgeUrl,
       badgeMarkdown,
-      cliCommand: `npx aisaaskit qa seo ${targetUrl}`,
+      cliCommand: `npx aisaaskit qa seo --url ${targetUrl}`,
     }
   } finally {
     clearTimeout(timeoutId)

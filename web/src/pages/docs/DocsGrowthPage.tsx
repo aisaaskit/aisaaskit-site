@@ -209,7 +209,7 @@ aisaaskit growth distribution sync-prs --project my-app --env production --json`
         code={`aisaaskit wiki query "ai compliance scanner" --json
 aisaaskit wiki lint --json
 aisaaskit wiki eval run --split all --json
-npx aisaaskit qa seo https://my-app.example
+npx aisaaskit qa seo --url https://my-app.example
 aisaaskit growth keyword-expand --project my-app --env production --with-volume --budget-cap-usd 0.50 --json
 aisaaskit growth seo-matrix --project my-app --env production --json
 aisaaskit growth geo-evolve --project my-app --env production --dry-run --json

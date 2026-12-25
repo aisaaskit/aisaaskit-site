@@ -167,7 +167,7 @@ export function renderRouteHeadHtml(pathname: string): string {
       'Coding-agent-first TypeScript SDK, CLI and multi-tenant Control Plane for building, verifying and evolving AI SaaS applications on Cloudflare Workers, D1 and R2.',
     email: 'support@aisaaskit.app',
     sameAs: [
-      'https://github.com/aisaaskit/aisaas',
+      'https://github.com/aisaaskit/kit',
       'https://github.com/aisaaskit/cloudflare-saas-starter-lite',
       'https://github.com/aisaaskit',
       'https://www.npmjs.com/package/aisaaskit',

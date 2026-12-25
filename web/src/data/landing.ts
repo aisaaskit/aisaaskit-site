@@ -13,7 +13,7 @@ export interface RelatedLinkItem {
   description: string
 }
 
-export const version = '0.3.30'
+export const version = '0.3.33'
 
 export const packages: ComparisonRow[] = [
   [
@@ -204,7 +204,12 @@ export const faq: FaqItem[] = [
   {
     question: 'Do I need an API key to get started or audit an existing site?',
     answer:
-      'No. Run npx aisaaskit qa seo https://your-app.com to audit any live Next.js, Lovable, Bolt or Cloudflare site in 10 seconds with zero install, or scaffold a local app, use the Playground builder and run scripted agent evals and Miniflare qa billing tests without a model key. Live LLM inference needs a configured gateway and credentials.',
+      'No. Run npx aisaaskit qa seo --url https://your-app.com to audit any live Next.js, Lovable, Bolt or Cloudflare site in 10 seconds with zero install, or scaffold a local app, use the Playground builder and run scripted agent evals and Miniflare qa billing tests without a model key. Live LLM inference needs a configured gateway and credentials.',
+  },
+  {
+    question: 'Can I use @aisaaskit/kit outside Cloudflare Workers?',
+    answer:
+      'Yes. Cloudflare Workers ($0–$5/mo baseline) is the first-class built-in deploy adapter today, while @aisaaskit/kit is built on portable Web-Standard Request/Response handlers and swappable adapters (Cloudflare D1, Node SQLite, PostgreSQL, MySQL, R2/S3 and KV/Redis). The entire core SDK, CLI and 14 coding-agent skills are MIT-licensed with zero lock-in.',
   },
   {
     question:
