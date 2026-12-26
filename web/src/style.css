@@ -3286,3 +3286,106 @@ footer .footer-grid {
     border-radius: 10px;
   }
 }
+
+/* Batch 5: 3-Column Pricing Grid, Enterprise Callout Bar, Blueprints Self-Serve CTA & /audit Monitor Funnel */
+.pricing-grid.pricing-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+@media (max-width: 980px) {
+  .pricing-grid.pricing-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.enterprise-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px 28px;
+  margin-top: 20px;
+  padding: 22px 26px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--wash);
+}
+.enterprise-bar > div:first-child {
+  max-width: 720px;
+}
+.enterprise-bar h3 {
+  font-size: 18px;
+  margin: 6px 0 6px;
+}
+.enterprise-bar p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.enterprise-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.blueprint-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+.blueprint-cta-row .button {
+  margin-top: 0;
+}
+.blueprint-invoice-note {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.audit-monitor-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px 28px;
+  margin-top: 26px;
+  padding: clamp(22px, 2.6vw, 30px);
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  background: #09090b;
+  color: #f4f4f5;
+}
+.audit-monitor-cta > div:first-child {
+  max-width: 680px;
+}
+.audit-monitor-cta .kicker {
+  color: #93b4ff;
+}
+.audit-monitor-cta h2 {
+  color: #ffffff;
+  font-size: clamp(21px, 2.1vw, 27px);
+  margin: 8px 0 8px;
+}
+.audit-monitor-cta p {
+  color: #a1a1aa;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.audit-monitor-cta p strong {
+  color: #ffffff;
+}
+.audit-monitor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.audit-monitor-actions .button:not(.blue) {
+  background: #18181b;
+  color: #f4f4f5;
+  border-color: #3f3f46;
+  box-shadow: none;
+}
+.audit-monitor-actions .button:not(.blue):hover {
+  background: #27272a;
+  border-color: #52525b;
+  color: #ffffff;
+}

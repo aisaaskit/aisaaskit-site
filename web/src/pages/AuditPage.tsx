@@ -584,6 +584,37 @@ export function AuditPage() {
           </section>
         </ResultSpacer>
 
+        <section
+          className="audit-monitor-cta"
+          aria-labelledby="audit-monitor-heading"
+        >
+          <div>
+            <div className="kicker">
+              STACK-AGNOSTIC MONITORING · WORKS ON NEXT.JS, LOVABLE, BOLT, VERCEL &amp; CLOUDFLARE
+            </div>
+            <h2 id="audit-monitor-heading">
+              Monitor {report.targetUrl} automatically every week
+            </h2>
+            <p>
+              Track AI search citations across ChatGPT, Claude, Perplexity &amp;
+              Google AI Overviews plus scheduled Playwright SSR drift patrols
+              (<strong>250 Patrol &amp; GEO credits/mo included</strong>) — no
+              framework migration required.
+            </p>
+          </div>
+          <div className="audit-monitor-actions">
+            <a
+              className="button blue"
+              href={`https://console.aisaaskit.app/access?tab=billing&plan=pro&monitor_url=${encodeURIComponent(report.targetUrl)}`}
+            >
+              Monitor This URL ($29/mo Pro) ↗
+            </a>
+            <a className="button" href="/pricing">
+              Open-Core &amp; Blueprints →
+            </a>
+          </div>
+        </section>
+
         <div className="pricing-section audit-geo-capsule">
           <AnswerCard
             id="audit-short-answer"

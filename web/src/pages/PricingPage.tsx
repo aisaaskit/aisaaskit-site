@@ -26,15 +26,15 @@ const CLOUD_TIERS: readonly CloudTier[] = [
     name: 'Hobby',
     price: '$0',
     period: '/mo',
-    quota: '2 apps · 50k events/mo',
+    quota: '2 apps · 50k events · 20 Patrol cr/mo',
     summary: 'For solo developers validating early AI tools on Cloudflare Workers.',
     ctaLabel: 'Start Free ↗',
-    ctaHref: 'https://console.aisaaskit.app',
+    ctaHref: 'https://console.aisaaskit.app/access?tab=billing',
     features: [
       '2 connected apps & 50,000 QA-isolated /e events/mo',
+      '20 included monthly Patrol & GEO credits (workspace-wide)',
       'Dynamic per-device OAuth CLI sessions (aisaas_usr_...)',
       'AppGraph contract diffs & plan-gated deploy ledger',
-      'Shared /ai Model Gateway routing & R2 eval trace viewer',
       'Unlimited local qa seo, qa billing & Playwright walkthroughs',
     ],
   },
@@ -43,20 +43,20 @@ const CLOUD_TIERS: readonly CloudTier[] = [
     name: 'Pro Indie',
     price: '$29',
     period: '/mo',
-    badge: 'Most Popular · 70% < GEO tools',
+    badge: 'Most Popular · Any Stack',
     featured: true,
-    quota: '5 apps · 500k events/mo',
+    quota: '5 apps · 500k events · 250 Patrol cr/mo',
     summary:
-      '4-layer AI margin governance, daily cloud Playwright QA & weekly 25-prompt GEO tracking — 70% less than standalone GEO tools.',
+      'Works on Next.js, Lovable, Bolt, Vercel or Cloudflare — 250 monthly Patrol & GEO credits (70% less than standalone GEO tools).',
     ctaLabel: 'Start Pro Indie ↗',
-    ctaHref: 'https://console.aisaaskit.app',
+    ctaHref: 'https://console.aisaaskit.app/access?tab=billing&plan=pro',
     features: [
-      '5 connected apps & 500,000 QA-isolated /e events/mo',
-      '4-layer AI unit economics (LLM + sandbox + edge vs. Stripe/Paddle revenue)',
-      'Real-time negative-margin subscriber & model cost-spike alerts',
-      'Daily cloud Playwright QA (desktop 1280px + mobile 390px + R2 screenshots)',
-      'Weekly 25-prompt GEO visibility tracking across ChatGPT, Claude, Perplexity & AI Overviews',
+      '5 connected apps/URLs & 500,000 QA-isolated /e events/mo',
+      '250 workspace-wide Patrol & GEO credits/mo (1 cr = 4-engine GEO prompt sweep; 2 cr = cloud Playwright desktop + mobile patrol)',
+      '4-layer AI unit economics (LLM + sandbox + edge vs. Stripe/Paddle revenue) & negative-margin alerts',
+      'Monitor any public URL (Next.js, Vercel, Lovable, Cloudflare) with scheduled SSR/GEO drift alerts',
       'Console Encrypted Vault (growth cred), Lifecycle Email & GEO Citation Outreach attribution',
+      'Overages draw seamlessly from $10 / 250 cr permanent top-up packs (never expire)',
     ],
   },
   {
@@ -64,54 +64,31 @@ const CLOUD_TIERS: readonly CloudTier[] = [
     name: 'Studio Fleet',
     price: '$99',
     period: '/mo',
-    quota: '25 apps · 2.5M events · 5 seats',
+    quota: '25 apps · 2.5M events · 5 seats · 1,200 cr/mo',
     summary:
-      'For AI product studios & agencies operating a multi-app portfolio with autonomous repair and growth loops.',
+      'For AI product studios & agencies operating a multi-app portfolio with team RBAC, statistical experiments & BYO patrol runners.',
     ctaLabel: 'Start Studio Fleet ↗',
-    ctaHref: 'https://console.aisaaskit.app',
+    ctaHref: 'https://console.aisaaskit.app/access?tab=billing&plan=studio',
     features: [
       '25 connected apps, 2.5M events/mo & 5 team seats (20-permission RBAC)',
-      'Autonomous L1 repair PRs (wf-saas-qa-repair isolated fix + sandbox Chromium proof)',
+      '1,200 workspace-wide Patrol & GEO credits/mo for multi-site Playwright QA & multi-LLM GEO sweeps',
+      'Autonomous L1 repair loop via BYO Runner (self-hosted aisaaskit patrol daemon; Managed GitHub App in Early Access)',
       'Statistical growth experiments (bounded observation windows & D1 funnel forensics)',
-      'Karpathy Opportunity Radar (aisaaskit wiki + wiki eval & keyword-expand)',
-      'Automated 2026 GEO Matrix (growth seo-matrix & deduplicated geo-evolve tickets)',
-    ],
-  },
-  {
-    id: 'enterprise',
-    name: 'Enterprise / Self-Hosted',
-    price: '$399',
-    period: '/mo',
-    quota: 'Unlimited apps · Self-host option',
-    summary:
-      'Dedicated governance, self-hosted Control Plane deployment and L4 blind-replay workflow evolution.',
-    ctaLabel: 'Contact Engineering →',
-    ctaHref: 'mailto:support@aisaaskit.app?subject=AISaaS%20Kit%20Enterprise',
-    features: [
-      'Unlimited apps, custom event retention & unlimited RBAC seats / SSO',
-      'Self-hosted Control Plane option (your Cloudflare account or VPC Postgres + S3)',
-      'L4 Blind-Replay Skill & Workflow Governance (wf-meta-skill-workflow-evolve + A4 audit)',
-      'Custom E2B Firecracker & Cloudflare Containers microVM fleet policies',
-      'Dedicated engineering channel, architecture review & SLA',
+      'Karpathy Opportunity Radar (aisaaskit wiki + wiki eval) & automated 2026 GEO Matrix',
     ],
   },
 ] as const
 
 const BLUEPRINTS = [
   [
-    'Compliance & Document Scanner Blueprint',
-    '$149 · one-time',
-    'URL/PDF extraction, rule + LLM risk scoring, masked free-tier paywall, Stripe + Paddle + Hybrid Credits (14-day introCredits) and export delivery email drips.',
+    'Single Vertical Blueprint',
+    '$149 · one-time (tax included)',
+    'Pick any 1 full-source Cloudflare Workers + D1 + R2 vertical SaaS repo (Compliance Scanner, Video/Transcript + MCP, or Multi-Model Agent Workbench) pre-wired with Stripe/Paddle, Hybrid Credits (14d introCredits) & passing Miniflare qa billing tests.',
   ],
   [
-    'Video, Transcript & Social Insight + MCP Blueprint',
-    '$199 · one-time',
-    '@aisaaskit/extractors v0.1.1 ingestion pipeline, buyer-intent clustering, public + authenticated Hosted /mcp monetization and ?via= affiliate tracking.',
-  ],
-  [
-    'Multi-Model Agent Workbench + MicroVM Sandbox Blueprint',
-    '$299 · one-time',
-    'Protocol v2 SSE <AgentChat />, E2B & Cloudflare Containers lazySandbox, binary-safe WorkspaceFS, per-second sandbox compute billing and canary eval suite.',
+    'All-3 Blueprints Bundle (Save $148)',
+    '$299 · one-time (tax included)',
+    'Full access to all 3 production vertical repositories inside private github.com/aisaaskit/blueprints — Compliance Scanner + Video/Transcript MCP + Agent Workbench with lazySandbox & lifetime v0.3.x updates.',
   ],
 ] as const
 
@@ -133,9 +110,16 @@ const MATRIX_ROWS = [
   [
     'Apps, seats & monthly /e events',
     '2 apps · 1 seat · 50k events',
-    '5 apps · 1 seat · 500k events',
+    '5 apps/URLs · 1 seat · 500k events',
     '25 apps · 5 RBAC seats · 2.5M events',
     'Unlimited apps · Custom events & SSO',
+  ],
+  [
+    'Included monthly Patrol & GEO credits',
+    '20 cr/mo (workspace-wide)',
+    '250 cr/mo (1 cr GEO / 2 cr Playwright)',
+    '1,200 cr/mo (workspace-wide)',
+    '5,000 cr/mo + custom runner pool',
   ],
   [
     '4-layer AI unit economics & FinOps',
@@ -145,18 +129,11 @@ const MATRIX_ROWS = [
     'Custom warehouse export & FinOps SLAs',
   ],
   [
-    '24/7 Playwright QA & L1 repair',
+    'Autonomous L1 repair & QA patrols',
     'Local CLI walkthroughs',
-    'Daily cloud desktop + mobile QA patrols',
-    'Daily QA + autonomous L1 repair PRs',
-    'Continuous custom-interval QA & PR gates',
-  ],
-  [
-    '2026 GEO visibility & Opportunity Wiki',
-    '15-rule qa seo CLI & IndexNow',
-    'Weekly 25-prompt multi-LLM GEO tracker',
-    '100+ GEO prompts + Karpathy Opportunity Radar',
-    'Custom prompt fleets + private Wiki cluster',
+    'Scheduled cloud QA & SSR drift alerts (credit-metered)',
+    'Credit-metered QA + BYO Runner L1 repair (Managed GitHub App Early Access)',
+    'Dedicated fleet runners + custom SLAs',
   ],
   [
     'Experiments & L4 blind-replay evolution',
@@ -221,7 +198,7 @@ export function PricingPage() {
             </a>
           </div>
 
-          <div className="pricing-grid">
+          <div className="pricing-grid pricing-grid-3">
             {CLOUD_TIERS.map((tier) => (
               <article
                 key={tier.id}
@@ -256,6 +233,32 @@ export function PricingPage() {
               </article>
             ))}
           </div>
+
+          <aside className="enterprise-bar" aria-labelledby="enterprise-heading">
+            <div>
+              <div className="kicker">ENTERPRISE &amp; SELF-HOSTED · $399/MO</div>
+              <h3 id="enterprise-heading">
+                Unlimited apps &amp; seats, 5,000 Patrol credits/mo, Self-Hosted Control Plane &amp; L4 Governance
+              </h3>
+              <p>
+                Deploy AISaaS Console inside your own Cloudflare account or VPC (Postgres + S3) with SSO, custom microVM fleet policies and SLA support.
+              </p>
+            </div>
+            <div className="enterprise-bar-actions">
+              <a
+                className="button dark"
+                href="https://console.aisaaskit.app/access?tab=billing&plan=enterprise"
+              >
+                Start Enterprise ↗
+              </a>
+              <a
+                className="button"
+                href="mailto:support@aisaaskit.app?subject=AISaaS%20Kit%20Enterprise"
+              >
+                Contact Engineering
+              </a>
+            </div>
+          </aside>
         </section>
 
         <section className="open-core-card" aria-labelledby="open-core-heading">
@@ -384,12 +387,26 @@ export function PricingPage() {
                   </div>
                 ))}
               </dl>
-              <a
-                className="button"
-                href="mailto:support@aisaaskit.app?subject=Vertical%20Production%20Blueprints"
-              >
-                Request Blueprint Access →
-              </a>
+              <div className="blueprint-cta-row">
+                <a
+                  className="button blue"
+                  href="https://console.aisaaskit.app/access?tab=billing&buy=blueprint_bundle"
+                >
+                  Buy All-3 Bundle ($299) ↗
+                </a>
+                <a
+                  className="button"
+                  href="https://console.aisaaskit.app/access?tab=billing&buy=blueprint_single"
+                >
+                  Buy Single ($149) ↗
+                </a>
+              </div>
+              <p className="blueprint-invoice-note">
+                Instant Paddle checkout (tax included) · Need an invoice or PO?{' '}
+                <a href="mailto:support@aisaaskit.app?subject=Vertical%20Production%20Blueprints">
+                  support@aisaaskit.app
+                </a>
+              </p>
             </article>
           </div>
         </section>
