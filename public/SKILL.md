@@ -1,9 +1,9 @@
 ---
 name: aisaaskit
-description: Discover opportunities via Karpathy Wiki, scaffold a React 19 + Vite 6 + Tailwind CSS v4 + Hono app, wire Hybrid Credits FinOps + Stripe/Paddle commerce + RFC 8058 lifecycle email + approval-gated agents, verify contracts, run 2026 GEO & Playwright QA, and evolve workflows with aisaaskit v0.3.33 and AISaaS Console.
+description: Discover opportunities via Karpathy Wiki, scaffold a React 19 + Vite 6 + Tailwind CSS v4 + Hono app, wire Hybrid Credits FinOps + Stripe/Paddle commerce + RFC 8058 lifecycle email + approval-gated agents, verify contracts, run 2026 GEO & Playwright QA, and evolve workflows with aisaaskit v0.3.41 and AISaaS Console.
 ---
 
-# AISaaS Kit for coding agents (v0.3.33)
+# AISaaS Kit for coding agents (v0.3.41)
 
 Use Node.js 24, npm, pnpm and Git. Run one command per line — never chain multiple commands onto a single line. Inspect JSON `ok`, `status`, `verdict` and `error.exit_code` (`0..9`) after each step. Stop immediately on any error, failed gate or inconclusive verdict.
 
@@ -18,7 +18,7 @@ aisaaskit mcp config --client claude
 aisaaskit next --json
 aisaaskit meta next --json
 aisaaskit schema --json
-aisaaskit schema env.diff --compact --json
+aisaaskit schema project.env.diff --compact --json
 aisaaskit schema "project init" --compact --json
 ```
 
@@ -27,7 +27,7 @@ Equip all 14 pure `aisaaskit-*` skills organized in 3 layers (zero legacy aliase
 - **L1 Workflows & Loops (7)**: Single-project core (`aisaaskit-site-discovery`, `aisaaskit-dev`, `aisaaskit-app-walkthrough`, `aisaaskit-loop-growth`) + Platform & fleet loops (`aisaaskit-intake-triage`, `aisaaskit-loop-qa`, `aisaaskit-loop-sdk`)
 - **L2 Specialist Guards & Extensions (5)**: `aisaaskit-ui-craft`, `aisaaskit-seo-geo`, `aisaaskit-research` (dual-mode read-only topic + competitor research), `aisaaskit-game-release`, `aisaaskit-ml-loop`
 
-Use `aisaaskit next --json` inside any app repo for zero-network stage routing, `aisaaskit meta next --json` for platform evolution proposals, and `aisaaskit schema --json` (18 CLI services) with dot-notation queries instead of guessing flags. Mistyped flags surface structured `UNKNOWN_FLAG` notices with `Did you mean` suggestions. Always pass `--project <id>` on project-scoped commands. Audit any live URL in 10 seconds without global install via `npx aisaaskit qa seo --url https://your-app.com`.
+Use `aisaaskit next --json` inside any app repo for zero-network stage routing, `aisaaskit meta next --json` for platform evolution proposals, and `aisaaskit schema --json` across the 5 core S0–S5 pipeline domains (`discover`, `project` [including `project db` & `project env`], `deploy`, `qa`, `growth`) plus Platform/Ops (`console cred`, `console collector`, `workspace`, `ai`, `ops`, `meta`) and Plugins (`wiki`, `mail`, `mcp`) instead of guessing flags. Mistyped flags surface structured `UNKNOWN_FLAG` notices with `Did you mean` suggestions. Always pass `--project <id>` on project-scoped commands. Audit any live URL in 10 seconds without global install via `npx aisaaskit qa seo --url https://your-app.com`.
 
 ## 1. Pre-build discovery & Karpathy Opportunity Wiki
 
@@ -86,7 +86,7 @@ aisaaskit qa walkthrough --serve --browser --routes / --json
 
 ## 5. AISaaS Console, Workspaces, Encrypted Vault & dynamic AI routing
 
-Sign in to AISaaS Console at https://console.aisaaskit.app (Vite + React 19 SPA Control Plane) to manage multi-tenant Workspaces (20-permission RBAC × Project/Env Scope), Console Encrypted Vault credentials (`aisaaskit console cred`), `/ai` Model Gateways & Capabilities Registry, R2 artifacts, LoopLogs and Growth Ops. `aisaaskit login` mints revocable per-device `aisaas_usr_...` OAuth tokens:
+Sign in to AISaaS Console at https://console.aisaaskit.app (Vite + React 19 SPA Control Plane) to manage multi-tenant Workspaces (20-permission RBAC × Project/Env Scope), Console Encrypted Vault credentials (`aisaaskit console cred`), native external telemetry collectors (`aisaaskit console collector`), `/ai` Model Gateways & Capabilities Registry, R2 artifacts, LoopLogs and Growth Ops. `aisaaskit login` mints revocable per-device `aisaas_usr_...` OAuth tokens:
 
 ```sh
 aisaaskit login --env sandbox
@@ -98,6 +98,7 @@ aisaaskit ai routing show --project my-app --env sandbox --json
 aisaaskit ai capabilities show --project my-app --env sandbox --json
 aisaaskit ai sandbox costs --project my-app --env production --json
 aisaaskit console cred list --env production --json
+aisaaskit console collector list --env production --json
 ```
 
 ## 6. Reviewed sandbox release & failure triage
@@ -105,8 +106,9 @@ aisaaskit console cred list --env production --json
 Configure isolated sandbox resources and commit reviewed changes to a clean Git repository first.
 
 ```sh
-aisaaskit env check --env sandbox --json
-aisaaskit env diff --from sandbox --to production --json
+aisaaskit project env check --env sandbox --json
+aisaaskit project env diff --from sandbox --to production --json
+aisaaskit project db status --env sandbox --json
 aisaaskit deploy plan --env sandbox --json
 ```
 

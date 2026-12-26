@@ -54,7 +54,7 @@ const synergy = [
   [
     'CLI · aisaaskit',
     'Verify, audit & ship',
-    '18 JSON command domains, exit codes 0..9, zero-install 15-rule GEO audit (qa seo), Miniflare billing E2E (qa billing), Karpathy Wiki and 24/7 Playwright QA.',
+    '5 core S0–S5 JSON domains (discover, project, deploy, qa, growth), exit codes 0..9, 15-rule GEO audit (qa seo), Miniflare billing E2E, Wiki and 24/7 Playwright QA.',
     '/docs/cli',
   ],
   [

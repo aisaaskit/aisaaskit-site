@@ -13,7 +13,7 @@ export interface RelatedLinkItem {
   description: string
 }
 
-export const version = '0.3.33'
+export const version = '0.3.41'
 
 export const packages: ComparisonRow[] = [
   [
@@ -64,7 +64,7 @@ export const links: RelatedLinkItem[] = [
     'Agent workflows',
     'Seven prompt recipes, approval guardrails and all 14 L0–L2 skills.',
   ],
-  ['/docs/cli', 'CLI reference', 'Inspect 18 services, Wiki, Vault, GEO matrix and exit codes 0..9.'],
+  ['/docs/cli', 'CLI reference', '5 core S0–S5 domains, Console Vault & collectors, Wiki and exit codes 0..9.'],
   [
     '/docs/kit',
     'Kit runtime',

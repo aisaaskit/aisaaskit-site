@@ -9,7 +9,7 @@ export const baseline =
 export const verify =
   'aisaaskit project graph diff .aisaas/base.json --json\naisaaskit project verify --json'
 export const deploy =
-  'aisaaskit env check --env sandbox --json\naisaaskit deploy plan --env sandbox --json\n# Review the plan, then enter its plan_id\nread -r PLAN_ID\naisaaskit deploy push --env sandbox --plan "$PLAN_ID" --json'
+  'aisaaskit project env check --env sandbox --json\naisaaskit deploy plan --env sandbox --json\n# Review the plan, then enter its plan_id\nread -r PLAN_ID\naisaaskit deploy push --env sandbox --plan "$PLAN_ID" --json'
 export const qa =
   'aisaaskit qa smoke --env sandbox --json\naisaaskit qa walkthrough --env sandbox --browser --all-pages --json'
 export const evaluate = 'aisaaskit ai eval run --json'
@@ -76,7 +76,7 @@ export function build(
   if (release)
     commands.push(
       '# Sign in, provision bindings and commit reviewed changes first',
-      'aisaaskit env check --env sandbox --json',
+      'aisaaskit project env check --env sandbox --json',
       'aisaaskit deploy plan --env sandbox --json',
       '# Stop and review. Use latest only if the reviewed plan is still newest.',
       'aisaaskit deploy push --env sandbox --plan latest --json',

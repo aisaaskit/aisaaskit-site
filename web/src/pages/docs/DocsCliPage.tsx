@@ -75,33 +75,33 @@ const REASONS = [
 export function DocsCliPage() {
   return (
     <DocsLayout
-      description="Discover commands across 18 CLI services, run zero-install GEO/FinOps audits and handle deterministic JSON results in a shell or coding agent."
+      description="Discover commands across the 5 core S0–S5 pipeline domains (discover, project, deploy, qa, growth) plus Platform/Ops and Plugins, run zero-install GEO/FinOps audits and parse deterministic JSON exit codes."
       illustration={{
         src: '/img/ecosystem-packages.webp',
         alt: 'Isometric illustration of the unified aisaaskit CLI block connected to core contracts and modular runtime blocks',
         caption:
-          'Progressive schema discovery across 18 CLI services with deterministic exit codes 0..9.',
+          '5 core S0–S5 CLI domains (discover · project · deploy · qa · growth) with progressive schema discovery and exit codes 0..9.',
       }}
     >
       <AnswerCard
         id="cli-short-answer"
         variant="capsule"
         eyebrow={`Short answer · Agent-first CLI v${version}`}
-        heading="Structured JSON CLI with FinOps, Wiki, 2026 GEO & Playwright QA"
+        heading="5-domain S0–S5 JSON CLI with FinOps, Wiki, 2026 GEO & Playwright QA"
         leadLabel="Short answer:"
-        summary="The aisaaskit CLI exposes 18 command domains with progressive schema discovery (schema --json), deterministic exit codes 0..9, zero-install 15-rule GEO/SSR auditing (npx aisaaskit qa seo --url https://your-app.com), Miniflare Hybrid Credits & Paddle/Stripe billing E2E checks (qa billing, qa pricing-parity), Karpathy Opportunity Wiki (wiki + wiki eval), Console Encrypted Vault execution (console cred), lifecycle email/outreach (mail, growth email, growth outreach) and headless Playwright walkthroughs."
+        summary="The aisaaskit CLI centers on 5 core S0–S5 pipeline domains (discover, project — including project db and project env — deploy, qa, growth) plus Platform/Ops (console cred, console collector, workspace, ai, ops, meta) and Plugins (wiki, mail, mcp), with progressive schema discovery (schema --json), deterministic exit codes 0..9, zero-install 15-rule GEO/SSR auditing (npx aisaaskit qa seo --url https://your-app.com), Miniflare Hybrid Credits & Paddle/Stripe billing E2E checks (qa billing, qa pricing-parity), Karpathy Opportunity Wiki and headless Playwright walkthroughs."
       />
       <h2>Discover a command or run a 10-second live URL audit</h2>
       <p>
         Audit any live Next.js, Lovable, Bolt or Cloudflare site without installing
         anything globally, or query the 4-level progressive schema catalog before
-        invoking writes. Both dot-notation (<code>schema env.diff</code>) and quoted
+        invoking writes. Both dot-notation (<code>schema project.env.diff</code>) and quoted
         paths resolve directly to the level-3 input schema, risk, side effects and
         confirmation requirements.
       </p>
       <Code
         code={
-          'npx aisaaskit qa seo --url https://your-app.com\naisaaskit next --json\naisaaskit meta next --json\naisaaskit --help\naisaaskit schema --json\naisaaskit schema env.diff --compact --json\naisaaskit schema "growth geo-evolve" --compact --json'
+          'npx aisaaskit qa seo --url https://your-app.com\naisaaskit next --json\naisaaskit meta next --json\naisaaskit --help\naisaaskit schema --json\naisaaskit schema project.env.diff --compact --json\naisaaskit schema "growth geo-evolve" --compact --json'
         }
       />
       <p>
@@ -141,9 +141,14 @@ export function DocsCliPage() {
 
       <h2 id="release">What shipped in v{version} (v0.3.22–v{version} highlights)</h2>
       <p>
-        The <code>v{version}</code> release expands the unified CLI to 18 services
-        and 14 pure <code>aisaaskit-*</code> coding-agent skills (L0/L1/L2) across
-        monetization, FinOps, lifecycle email and 2026 AI-search GEO:
+        The <code>v{version}</code> release streamlines the unified CLI around{' '}
+        <strong>5 core S0–S5 pipeline domains</strong> (<code>discover</code>,{' '}
+        <code>project</code> [folding <code>project db</code> &amp;{' '}
+        <code>project env</code>], <code>deploy</code>, <code>qa</code>,{' '}
+        <code>growth</code>), consolidates Vault credentials &amp; external
+        telemetry collectors under <code>console</code> (<code>console cred</code>,{' '}
+        <code>console collector</code>), and ships 14 pure <code>aisaaskit-*</code>{' '}
+        coding-agent skills (L0/L1/L2):
       </p>
       <ul>
         <li>
@@ -173,11 +178,13 @@ export function DocsCliPage() {
         </li>
         <li>
           <strong>
-            Karpathy Opportunity Wiki, Encrypted Vault &amp; 2026 GEO Matrix:
+            Karpathy Opportunity Wiki, Console Vault &amp; Collectors, and 2026 GEO Matrix:
           </strong>{' '}
           Adds <code>aisaaskit wiki</code> (+ <code>wiki eval</code> Train/Holdout
           judge benchmarks), <code>aisaaskit console cred</code> (zero-plaintext
           Console Encrypted Vault credential injection),{' '}
+          <code>aisaaskit console collector</code> (native GSC, Bing, OpenSEO,
+          AdSense &amp; CWS collector management),{' '}
           <code>growth keyword-expand</code> (anti-cannibalization keyword
           clustering), <code>growth seo-matrix</code> (joint GSC/Bing/OpenSEO + live
           HTTP GEO probe) and <code>growth geo-evolve</code> (autonomous GEO
@@ -198,7 +205,7 @@ export function DocsCliPage() {
       </ul>
       <Code
         code={
-          'aisaaskit qa billing --dir . --json\naisaaskit qa pricing-parity --project my-app --json\naisaaskit growth keyword-expand --project my-app --env production --json\naisaaskit growth seo-matrix --project my-app --env production --json\naisaaskit growth geo-evolve --project my-app --env production --dry-run --json\naisaaskit console cred list --env production --json\naisaaskit mail profile --json'
+          'aisaaskit qa billing --dir . --json\naisaaskit qa pricing-parity --project my-app --json\naisaaskit growth keyword-expand --project my-app --env production --json\naisaaskit growth seo-matrix --project my-app --env production --json\naisaaskit growth geo-evolve --project my-app --env production --dry-run --json\naisaaskit console cred list --env production --json\naisaaskit console collector list --env production --json\naisaaskit mail profile --json'
         }
       />
 
@@ -215,33 +222,41 @@ export function DocsCliPage() {
         }
       />
 
-      <h2>Service reference (18 CLI services)</h2>
+      <h2>Domain reference (5 core S0–S5 domains + Platform &amp; Plugins)</h2>
       <p>
-        Use <code>--help</code> or <code>aisaaskit schema &lt;service&gt; --json</code>{' '}
-        before running writes. Execute project commands inside the repository or
-        pass <code>--project &lt;id&gt;</code>.
+        Use <code>--help</code> (or <code>--help --all</code>) and{' '}
+        <code>aisaaskit schema &lt;domain&gt; --json</code> before running writes.
+        The primary single-project pipeline spans 5 core domains —{' '}
+        <code>discover</code> (S0), <code>project</code> (S1–S2, including{' '}
+        <code>project env</code>, <code>project db</code> &amp;{' '}
+        <code>project graph</code>), <code>deploy</code> (S3), <code>qa</code>{' '}
+        (S4) and <code>growth</code> (S5) — complemented by Platform/Ops (
+        <code>console</code>, <code>workspace</code>, <code>ai</code>,{' '}
+        <code>ops</code>, <code>meta</code>) and Plugins (<code>wiki</code>,{' '}
+        <code>mail</code>, <code>mcp</code>). Execute project commands inside the
+        repository or pass <code>--project &lt;id&gt;</code>.
       </p>
       {(
         [
           [
-            'Discovery, Karpathy Opportunity Wiki & project lifecycle (next, discover, wiki, project)',
-            'aisaaskit next --json\naisaaskit discover brief "invoice extractor" --json\naisaaskit wiki query "invoice extractor" --json\naisaaskit wiki eval runs --limit 5 --json\naisaaskit project init my-app --template tool-first --json\naisaaskit project upgrade --dry-run --json\naisaaskit project verify --json\naisaaskit doctor --json',
+            'S0–S2 · Discovery, Opportunity Wiki & project lifecycle (discover, wiki, project, project env, project db)',
+            'aisaaskit next --json\naisaaskit discover brief "invoice extractor" --json\naisaaskit wiki query "invoice extractor" --json\naisaaskit wiki eval runs --limit 5 --json\naisaaskit project init my-app --template tool-first --json\naisaaskit project env check --env sandbox --json\naisaaskit project env diff --from sandbox --to production --json\naisaaskit project db status --env sandbox --json\naisaaskit project upgrade --dry-run --json\naisaaskit project verify --json\naisaaskit doctor --json',
           ],
           [
-            'AISaaS Console, Workspaces & Encrypted Vault (console, workspace, console cred)',
-            'aisaaskit login --env sandbox\naisaaskit whoami --env sandbox --json\naisaaskit workspace list --json\naisaaskit console status --json\naisaaskit console policy show --json\naisaaskit console cred list --env production --json\naisaaskit logout --env sandbox',
+            'S3–S4 · Plan-gated delivery, FinOps & active QA (deploy, qa)',
+            'aisaaskit deploy plan --env sandbox --json\naisaaskit deploy push --env sandbox --plan latest --json\naisaaskit deploy verify --env sandbox --json\naisaaskit qa seo --json\naisaaskit qa billing --dir . --json\naisaaskit qa pricing-parity --project my-app --json\naisaaskit qa mcp --url https://aisaaskit.app/mcp --json\naisaaskit qa smoke --url https://aisaaskit.app --sitemap --json\naisaaskit qa walkthrough --serve --browser --all-pages --json',
           ],
           [
-            'Environment, database, delivery, FinOps & QA (env, db, deploy, qa)',
-            'aisaaskit env check --env sandbox --json\naisaaskit env diff --from sandbox --to production --json\naisaaskit db status --env sandbox --json\naisaaskit qa seo --json\naisaaskit qa billing --dir . --json\naisaaskit qa pricing-parity --project my-app --json\naisaaskit qa mcp --url https://aisaaskit.app/mcp --json\naisaaskit qa smoke --url https://aisaaskit.app --sitemap --json\naisaaskit qa walkthrough --serve --browser --all-pages --json',
+            'S5 · 2026 GEO matrix, lifecycle email & outreach (growth, mail)',
+            'aisaaskit growth audit --env production --json\naisaaskit growth diagnose --project my-app --days 7 --env production --json\naisaaskit growth keyword-expand --project my-app --env production --json\naisaaskit growth seo-matrix --project my-app --env production --json\naisaaskit growth geo-evolve --project my-app --env production --dry-run --json\naisaaskit growth email templates --kind welcome --project my-app --name MyApp --url https://my-app.example --json\naisaaskit growth outreach targets --project my-app --env production --json\naisaaskit mail list --limit 5 --json',
+          ],
+          [
+            'Platform & Ops · Console, Workspaces, Vault & telemetry collectors (console, console cred, console collector, workspace, ops)',
+            'aisaaskit login --env sandbox\naisaaskit whoami --env sandbox --json\naisaaskit workspace list --json\naisaaskit console status --json\naisaaskit console policy show --json\naisaaskit console cred list --env production --json\naisaaskit console collector list --env production --json\naisaaskit console collector set --project my-app --type gsc --config \'{"gsc_property":"https://my-app.example/"}\' --json\naisaaskit ops ticket --help\naisaaskit logout --env sandbox',
           ],
           [
             'AI gateways, routing, capabilities, evals, 14 skills & MCP (ai, skill, mcp, meta)',
             'aisaaskit meta next --json\naisaaskit ai gateways list --json\naisaaskit ai routing show --project my-app --env sandbox --json\naisaaskit ai capabilities show --project my-app --env production --json\naisaaskit ai sandbox costs --project my-app --env production --json\naisaaskit ai eval run --json\naisaaskit ai sandbox verify --dir . --json\naisaaskit skill list --json\naisaaskit skill install --global --agent all --dry-run --json\naisaaskit mcp config --client claude',
-          ],
-          [
-            '2026 GEO matrix, lifecycle email, outreach & operations (growth, mail, ops)',
-            'aisaaskit growth audit --env production --json\naisaaskit growth diagnose --project my-app --days 7 --env production --json\naisaaskit growth keyword-expand --project my-app --env production --json\naisaaskit growth seo-matrix --project my-app --env production --json\naisaaskit growth geo-evolve --project my-app --env production --dry-run --json\naisaaskit growth email templates --kind welcome --project my-app --name MyApp --url https://my-app.example --json\naisaaskit growth outreach targets --project my-app --env production --json\naisaaskit mail list --limit 5 --json\naisaaskit ops ticket --help',
           ],
         ] as const
       ).map(([label, code]) => (

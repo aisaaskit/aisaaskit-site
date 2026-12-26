@@ -37,7 +37,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     path: '/docs/cli',
     title: 'CLI Reference & Playwright QA — AISaaS Kit Docs',
     description:
-      'AISaaS CLI reference: progressive JSON schemas, exit codes 0..9, 15-rule SEO/GEO audit (qa seo), Playwright walkthroughs, env diff and plan-gated deploys.',
+      'AISaaS CLI reference: 5 core S0–S5 domains (discover, project, deploy, qa, growth), progressive JSON schemas, exit codes 0..9, qa seo & Playwright QA.',
     breadcrumbLabel: 'CLI reference',
   },
   '/docs/kit': {

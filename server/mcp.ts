@@ -48,7 +48,7 @@ const CAPABILITY_INDEX = [
     title: 'Karpathy Opportunity Wiki, Encrypted Vault & 2026 GEO Matrix',
     url: 'https://aisaaskit.app/docs/growth#geo-matrix',
     summary:
-      'aisaaskit wiki (+ wiki eval Train/Holdout benchmarks), Console Encrypted Vault (console cred), non-cannibalizing keyword clustering (growth keyword-expand), live HTTP + GSC/OpenSEO matrix (growth seo-matrix), autonomous growth geo-evolve and zero-install npx aisaaskit qa seo.',
+      'aisaaskit wiki (+ wiki eval Train/Holdout benchmarks), Console Encrypted Vault & collectors (console cred, console collector), non-cannibalizing keyword clustering (growth keyword-expand), live HTTP + GSC/OpenSEO matrix (growth seo-matrix), autonomous growth geo-evolve and zero-install npx aisaaskit qa seo.',
     kind: 'page' as const,
   },
   {
