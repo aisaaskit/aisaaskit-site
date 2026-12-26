@@ -259,7 +259,8 @@ export function runner(baseUrl: string, apiKey: string, sandboxId: string) {
       <Code
         label="Agent + Sandbox verification"
         code={`aisaaskit ai sandbox verify --dir . --json
-aisaaskit ai sandbox verify --sandbox-url https://runtime.aisaaskit.app --json
+# Replace with your own self-hosted @aisaaskit/sandbox-runner endpoint:
+aisaaskit ai sandbox verify --sandbox-url https://sandbox-runner.your-domain.example --json
 aisaaskit ai sandbox verify --app-url https://my-app-sandbox.workers.dev --json`}
       />
 

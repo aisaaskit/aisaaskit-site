@@ -99,7 +99,7 @@ export function DocsGrowthPage() {
         eyebrow="Short answer · FinOps, Lifecycle & 2026 GEO"
         heading="Unify 4-layer AI unit economics, lifecycle email and 2026 GEO"
         leadLabel="Short answer:"
-        summary="AISaaS Console (console.aisaaskit.app) and aisaaskit growth combine QA-isolated /e conversion funnels with 4-layer AI unit economics and Hybrid Credits FinOps (@aisaaskit/kit/credits 2-phase reserve/commit/release, 14-day introCredits & anti-underpricing gates), multi-driver Stripe + Paddle + ?via= affiliate attribution, RFC 8058 lifecycle email & AI-citation outreach (@aisaaskit/kit/email, aisaaskit mail, growth email/outreach), plus the Karpathy Opportunity Wiki (wiki + wiki eval) and 2026 GEO Matrix (keyword-expand, seo-matrix, geo-evolve)."
+        summary="AISaaS Console (console.aisaaskit.app) and aisaaskit growth combine QA-isolated /e conversion funnels with 4-layer AI unit economics and Hybrid Credits FinOps (@aisaaskit/kit/credits 2-phase reserve/commit/release, 14-day introCredits & anti-underpricing gates), multi-driver Stripe, Paddle, Polar.sh & Creem + ?via= affiliate attribution, RFC 8058 lifecycle email & AI-citation outreach (@aisaaskit/kit/email, aisaaskit mail, growth email/outreach), plus the Karpathy Opportunity Wiki (wiki + wiki eval) and 2026 GEO Matrix (keyword-expand, seo-matrix, geo-evolve)."
       />
       <h2>1. Fleet audit, 8D diagnosis &amp; Hybrid Credits FinOps</h2>
       <p>

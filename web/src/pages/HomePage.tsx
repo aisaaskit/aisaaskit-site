@@ -48,13 +48,13 @@ const synergy = [
   [
     'SDK · @aisaaskit/kit',
     'Monetize & run at $5/mo',
-    'Stripe & Paddle commerce, Hybrid Credits Ledger (2-phase reserve/commit/release + 14-day introCredits), RFC 8058 lifecycle email, Agent v2, Hosted MCP and D1/PG/MySQL/R2/S3 adapters.',
+    'Stripe, Paddle, Polar.sh & Creem commerce, Google & GitHub OAuth, Hybrid Credits Ledger (2-phase reserve/commit/release + 14-day introCredits), RFC 8058 lifecycle email, Agent v2, Hosted MCP and D1/PG/MySQL/R2/S3 adapters.',
     '/docs/kit',
   ],
   [
     'CLI · aisaaskit',
-    'Verify, audit & ship',
-    '5 core S0–S5 JSON domains (discover, project, deploy, qa, growth), exit codes 0..9, 15-rule GEO audit (qa seo), Miniflare billing E2E, Wiki and 24/7 Playwright QA.',
+    'Verify, audit & ship ($0)',
+    '5 core S0–S5 JSON domains (discover, project, deploy, qa, growth), exit codes 0..9, 15-rule GEO audit (qa seo), Miniflare billing E2E, Wiki and unlimited local Playwright walkthroughs.',
     '/docs/cli',
   ],
   [
@@ -65,8 +65,8 @@ const synergy = [
   ],
   [
     'Console Cloud',
-    'FinOps, QA & GEO Radar',
-    'console.aisaaskit.app Control Plane for 4-layer AI unit economics, negative-margin alerts, daily cloud Playwright QA, weekly 25-prompt GEO tracking and Encrypted Vault.',
+    'FinOps, Funnels & Patrols',
+    'console.aisaaskit.app Control Plane for 1P /e conversion funnels, 4-layer AI cost ledger with negative-margin alerts, scheduled Rubric v5 SEO/GEO patrols, BYO Runner dispatch and Encrypted Vault.',
     '/pricing',
   ],
 ] as const
@@ -98,8 +98,8 @@ const features = [
   ],
   [
     '03',
-    'Bring-your-own Stripe & Paddle SDK adapters + Magic Link/OAuth',
-    'Mount @aisaaskit/kit/commerce code adapters to connect your own Stripe or Paddle merchant account, Email Magic Link/OTP + Google OAuth sign-in, Better Auth/Clerk/Supabase bridges and ?via= affiliate attribution.',
+    'Multi-driver Stripe, Paddle, Polar.sh & Creem SDK + OAuth',
+    'Mount @aisaaskit/kit/commerce adapters to connect your own Stripe, Paddle, Polar.sh or Creem merchant account, Email Magic Link/OTP + Google & GitHub OAuth sign-in, Better Auth/Clerk/Supabase bridges and ?via= affiliate attribution.',
     '/docs/kit#commerce',
     '@aisaaskit/kit/commerce · ?via= affiliates',
   ],
@@ -112,8 +112,8 @@ const features = [
   ],
   [
     '05',
-    '15-rule 2026 GEO SSR & 24/7 Playwright QA',
-    'Ship zero-JS-first-paint React 19 + Vite 6 + Tailwind v4 + Hono SSR pages, audit any URL with npx aisaaskit qa seo, expand non-cannibalizing keywords (growth keyword-expand, seo-matrix, geo-evolve) and run ?utm_source=qa isolated Chromium patrols.',
+    '15-rule 2026 GEO SSR & local Playwright QA CLI',
+    'Ship zero-JS-first-paint React 19 + Vite 6 + Tailwind v4 + Hono SSR pages, audit any URL with npx aisaaskit qa seo, expand non-cannibalizing keywords (growth keyword-expand, seo-matrix, geo-evolve) and run ?utm_source=qa isolated Chromium walkthroughs locally or via BYO Runner.',
     '/docs/growth#geo-matrix',
     'qa seo · seo-matrix · geo-evolve · Playwright',
   ],
@@ -171,10 +171,10 @@ export function HomePage() {
               Cloudflare Workers.
             </h1>
             <p>
-              $5/mo edge runtime, Stripe &amp; Paddle + Hybrid Credits FinOps,
-              15-rule GEO SSR, and 24/7 Playwright QA — an MIT open-core TypeScript
-              SDK, CLI and Control Plane built for coding agents and product
-              engineers.
+              $5/mo edge runtime, Stripe/Paddle/Polar.sh/Creem + Hybrid Credits
+              FinOps, 15-rule GEO SSR, and Playwright CLI QA — an MIT open-core
+              TypeScript SDK, CLI and Control Plane built for coding agents and
+              product engineers.
             </p>
             <div className="actions">
               <a className="button blue" href="/docs">
@@ -368,12 +368,12 @@ export function HomePage() {
             eyebrow={`Entity definition · v${version}`}
             heading="What is AISaaS Kit?"
             leadLabel="Short answer:"
-            summary="AISaaS Kit is an MIT open-core TypeScript AI SaaS stack (@aisaaskit/core, @aisaaskit/kit, the aisaaskit CLI, 14 pure aisaaskit-* coding-agent skills across L0–L2 and console.aisaaskit.app) for shipping and autonomously growing profitable AI SaaS on Cloudflare Workers, D1 and R2 at a $0–$5/mo edge baseline. It unifies multi-driver Stripe & Paddle billing, a D1-native Hybrid Credits FinOps ledger, RFC 8058 lifecycle email drips, 15-rule GEO SSR prerendering, 24/7 Playwright browser QA and 4-layer AI unit economics."
+            summary="AISaaS Kit is an MIT open-core TypeScript AI SaaS stack (@aisaaskit/core, @aisaaskit/kit, the aisaaskit CLI, @aisaaskit/plugin-patrol, 14 pure aisaaskit-* coding-agent skills across L0–L2 and console.aisaaskit.app) for shipping and growing profitable AI SaaS on Cloudflare Workers, D1 and R2 at a $0–$5/mo edge baseline. It unifies multi-driver Stripe, Paddle, Polar.sh & Creem billing, Google & GitHub OAuth, a D1-native Hybrid Credits FinOps ledger, RFC 8058 lifecycle email drips, 15-rule GEO SSR prerendering, local Playwright browser QA CLI and 4-layer AI unit economics."
             highlights={[
               '$5/mo edge runtime & full portability: Cloudflare Workers (<10ms V8 cold start), D1 SQL and R2 storage out of the box, plus swappable Node SQLite, PostgreSQL, MySQL and S3 Web-Standard adapters with zero lock-in.',
-              'Stripe & Paddle + Hybrid Credits FinOps: Managed @aisaaskit/kit/commerce (Stripe + Paddle checkout/webhooks/portal, Email Magic Link/OTP + Google OAuth, ?via= affiliates) paired with @aisaaskit/kit/credits (2-phase reserve/commit/release, FIFO expiring grants + permanent top-ups, 14-day introCredits & anti-underpricing gates).',
+              'Multi-Driver Commerce & Hybrid Credits FinOps: Managed @aisaaskit/kit/commerce (Stripe, Paddle, Polar.sh & Creem checkout/webhooks/portal, Email Magic Link/OTP + Google & GitHub OAuth, ?via= affiliates) paired with @aisaaskit/kit/credits (2-phase reserve/commit/release, FIFO expiring grants + permanent top-ups, 14-day introCredits & anti-underpricing gates).',
               'Lifecycle Email, Opportunity Wiki & 2026 GEO SSR: @aisaaskit/kit/email RFC 8058 one-click unsubscribe + 4 CAN-SPAM drip sequences, Karpathy Opportunity Wiki (aisaaskit wiki), 15-rule GEO audits (npx aisaaskit qa seo) and autonomous geo-evolve matrices.',
-              '24/7 Playwright QA & 4-layer AI unit economics: Headless desktop/mobile browser walkthroughs (?utm_source=qa isolated), LLM + sandbox compute vs. net revenue attribution, negative-margin alerts and L1–L4 self-repair/evolution loops.',
+              'Local CLI Playwright QA & Console Cloud FinOps: Unlimited local desktop/mobile browser walkthroughs (?utm_source=qa isolated), scheduled Rubric v5 SEO/GEO patrols, BYO Runner ticket dispatch, 4-layer AI unit economics and negative-margin alerts.',
             ]}
           />
         </section>
@@ -422,12 +422,12 @@ export function HomePage() {
                 <div className="kicker">
                   @aisaaskit/kit · FinOps &amp; Commerce <span>↗</span>
                 </div>
-                <h3>Stripe, Paddle, Hybrid Credits &amp; RFC 8058 Email</h3>
+                <h3>Stripe, Paddle, Polar.sh, Creem &amp; Hybrid Credits</h3>
                 <p>
                   Combine recurring subscriptions, 14-day refund-window{' '}
                   <code>introCredits</code>, non-expiring top-up packs, Magic
-                  Link/Google OAuth, <code>?via=</code> affiliates and 4 lifecycle
-                  drips on D1, Postgres or MySQL.
+                  Link + Google/GitHub OAuth, <code>?via=</code> affiliates and 4
+                  lifecycle drips on D1, Postgres or MySQL.
                 </p>
               </div>
             </a>
@@ -465,7 +465,7 @@ export function HomePage() {
               </div>
               <div className="visual-card-body">
                 <div className="kicker">
-                  24/7 Playwright QA · Canary Evals <span>↗</span>
+                  Local Playwright QA · Canary Evals <span>↗</span>
                 </div>
                 <h3>Zero-pollution browser patrols &amp; billing E2E</h3>
                 <p>

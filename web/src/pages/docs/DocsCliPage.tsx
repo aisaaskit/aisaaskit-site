@@ -169,10 +169,10 @@ export function DocsCliPage() {
             Multi-Driver Commerce &amp; Lifecycle Email (<code>mail</code>,{' '}
             <code>growth email</code>, <code>growth outreach</code>):
           </strong>{' '}
-          Pairs <code>@aisaaskit/kit/commerce</code> (Stripe + Paddle checkout,
-          webhooks &amp; portal, Email Magic Link/OTP + Google OAuth, and{' '}
-          <code>?via=</code> affiliate attribution) with{' '}
-          <code>@aisaaskit/kit/email</code> (RFC 8058 one-click unsubscribe,
+          Pairs <code>@aisaaskit/kit/commerce</code> (Stripe, Paddle, Polar.sh
+          &amp; Creem checkout, webhooks &amp; portal, Email Magic Link/OTP +
+          Google &amp; GitHub OAuth, and <code>?via=</code> affiliate attribution)
+          with <code>@aisaaskit/kit/email</code> (RFC 8058 one-click unsubscribe,
           CAN-SPAM templates &amp; 4 lifecycle drips) plus zero-secret Console Vault
           Gmail operations (<code>aisaaskit mail</code>) and AI-citation outreach.
         </li>
@@ -252,7 +252,7 @@ export function DocsCliPage() {
           ],
           [
             'Platform & Ops · Console, Workspaces, Vault & telemetry collectors (console, console cred, console collector, workspace, ops)',
-            'aisaaskit login --env sandbox\naisaaskit whoami --env sandbox --json\naisaaskit workspace list --json\naisaaskit console status --json\naisaaskit console policy show --json\naisaaskit console cred list --env production --json\naisaaskit console collector list --env production --json\naisaaskit console collector set --project my-app --type gsc --config \'{"gsc_property":"https://my-app.example/"}\' --json\naisaaskit ops ticket --help\naisaaskit logout --env sandbox',
+            'aisaaskit login\naisaaskit whoami --json\naisaaskit workspace list --json\naisaaskit console status --json\naisaaskit console policy show --json\naisaaskit console cred list --env production --json\naisaaskit console collector list --env production --json\naisaaskit console collector set --project my-app --type gsc --config \'{"gsc_property":"https://my-app.example/"}\' --json\naisaaskit ops ticket --help\naisaaskit logout',
           ],
           [
             'AI gateways, routing, capabilities, evals, 14 skills & MCP (ai, skill, mcp, meta)',

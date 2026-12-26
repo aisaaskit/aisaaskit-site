@@ -111,13 +111,16 @@ aisaaskit meta next --json`}
         token — no static master tokens) to access multi-tenant Workspaces,
         20-permission RBAC, deployment plans, dedicated <code>/ai</code> Model
         Gateways &amp; Capabilities Registry, Agent Eval scorecards &amp; Golden
-        Cases, R2 QA screenshot evidence, LoopLogs and Growth Ops. Revoke anytime
-        with <code>aisaaskit logout</code>.
+        Cases, R2 QA screenshot evidence, LoopLogs and Growth Ops. Run{' '}
+        <code>aisaaskit login</code> without <code>--env sandbox</code> so your
+        default Console profile works cleanly for production commands (avoiding
+        profile-mismatch <code>401</code> errors). Revoke anytime with{' '}
+        <code>aisaaskit logout</code>.
       </p>
       <Code
         label="AISaaS Console OAuth login"
-        code={`aisaaskit login --env sandbox
-aisaaskit whoami --env sandbox --json
+        code={`aisaaskit login
+aisaaskit whoami --json
 aisaaskit workspace list --json`}
       />
 
@@ -183,6 +186,81 @@ ${verify}`}
         <a href="https://www.npmjs.com/package/@aisaaskit/core">@aisaaskit/core</a>{' '}
         directly from npm.
       </p>
+
+      <h2 id="external-setup">External Setup Checklist (Day-0 → Day-1)</h2>
+      <p>
+        Going from a local scaffold to a live production Cloudflare Worker with
+        Console telemetry, billing webhooks and optional BYO Patrol Runner takes
+        four explicit steps:
+      </p>
+      <ol>
+        <li>
+          <strong>
+            Console Workspace &amp; Ingestion Token (
+            <code>AISAAS_DASHBOARD_TOKEN</code>):
+          </strong>{' '}
+          Run <code>aisaaskit login</code>, create or select a Workspace in{' '}
+          <a href="https://console.aisaaskit.app">console.aisaaskit.app</a>,
+          register your project slug and mint a workspace ingestion token. Bind it
+          as a Worker secret — never commit tokens into Git or{' '}
+          <code>wrangler.jsonc</code>.
+        </li>
+        <li>
+          <strong>
+            Cloudflare Auth &amp; D1/R2 Provisioning (
+            <code>project env provision</code>):
+          </strong>{' '}
+          Authenticate Wrangler with your own Cloudflare account, preview resource
+          creation first, provision isolated sandbox and production D1/R2 bindings
+          and run schema migrations.
+        </li>
+        <li>
+          <strong>
+            Payment Keys &amp; Webhook Route (Paddle / Stripe / Polar.sh / Creem):
+          </strong>{' '}
+          Store your chosen provider&apos;s API keys, price IDs and webhook signing
+          secret via <code>wrangler secret put</code>, point your merchant
+          dashboard webhook URL to{' '}
+          <code>https://your-app.com/api/billing/webhook</code> (the unified
+          endpoint registered by <code>@aisaaskit/kit/commerce</code>), and verify
+          credit grants and clawbacks locally with{' '}
+          <code>aisaaskit qa billing --dir . --json</code>.
+        </li>
+        <li>
+          <strong>
+            Production Release &amp; BYO Patrol Runner (
+            <code>@aisaaskit/plugin-patrol</code>):
+          </strong>{' '}
+          Verify contracts, generate a reviewed production plan, push with an
+          explicit human <code>--approval-token</code>, and optionally install{' '}
+          <code>@aisaaskit/plugin-patrol</code> on your own trusted machine or CI
+          runner to claim and execute Console QA &amp; repair tickets.
+        </li>
+      </ol>
+      <Code
+        label="Day-0 → Day-1 external setup commands"
+        code={`# 1. Authenticate Console & inspect your workspace
+aisaaskit login
+aisaaskit workspace list --json
+
+# 2. Authenticate Cloudflare, provision D1/R2 & migrate
+npx wrangler login
+aisaaskit project env provision --env sandbox --dry-run --json
+aisaaskit project env provision --env sandbox --json
+aisaaskit project db migrate --env sandbox --json
+
+# 3. Bind Console token & billing secrets (Paddle or Stripe example)
+npx wrangler secret put AISAAS_DASHBOARD_TOKEN --env production
+npx wrangler secret put PADDLE_API_KEY --env production
+npx wrangler secret put PADDLE_WEBHOOK_SECRET --env production
+# Point your Paddle/Stripe/Polar/Creem webhook to: https://your-app.com/api/billing/webhook
+aisaaskit qa billing --dir . --json
+
+# 4. Verify, plan production & optionally connect a self-hosted BYO Patrol Runner
+aisaaskit project verify --json
+aisaaskit deploy plan --env production --json
+npm i -g @aisaaskit/plugin-patrol`}
+      />
 
       <ComparisonTable
         id="starter-options"

@@ -34,7 +34,7 @@ const CAPABILITY_INDEX = [
     title: 'Multi-Driver Commerce, Auth & Affiliates (@aisaaskit/kit/commerce)',
     url: 'https://aisaaskit.app/docs/kit#commerce',
     summary:
-      'Managed Stripe + Paddle checkout, customer billing portal and idempotent webhooks, Email Magic Link/OTP + Google OAuth sign-in, and ?via= affiliate attribution.',
+      'Managed Stripe, Paddle, Polar.sh & Creem checkout, customer billing portal and idempotent webhooks (/api/billing/webhook), Email Magic Link/OTP + Google & GitHub OAuth sign-in, and ?via= affiliate attribution.',
     kind: 'page' as const,
   },
   {
@@ -55,7 +55,7 @@ const CAPABILITY_INDEX = [
     title: 'Open-Core SDK ($0 forever) & AISaaS Console Cloud Pricing',
     url: 'https://aisaaskit.app/pricing',
     summary:
-      'MIT Open-Core SDK, CLI & 14 pure aisaaskit-* skills ($0 forever) plus Console Cloud tiers: Hobby ($0/mo, 2 apps, 50k events), Pro Indie ($29/mo, 5 apps, 500k events, 4-layer FinOps, daily Playwright QA & weekly 25-prompt GEO — 70% less than standalone GEO tools), Studio Fleet ($99/mo, 25 apps, 5 seats RBAC, autonomous L1 repair PRs, statistical experiments & Karpathy Opportunity Radar), Enterprise/Self-Hosted ($399/mo), Patrol & Eval Credit Packs ($10 / 250 cr, never expire) and Vertical Production Blueprints ($149–$299).',
+      'MIT Open-Core SDK, CLI & 14 pure aisaaskit-* skills ($0 forever, including unlimited local qa seo, qa walkthrough --browser, project verify & deploy) plus Console Cloud tiers: Hobby ($0/mo, 2 apps, 50k events, 20 Patrol cr/mo), Pro Indie ($29/mo, 5 apps, 500k events, 1P /e funnels, 4-layer AI cost ledger, scheduled Rubric v5 SEO/GEO static patrols & 250 Patrol cr/mo; Managed Cloud Playwright & 4-engine prompt tracking on roadmap), Studio Fleet ($99/mo, 25 apps, 5 seats RBAC, BYO Runner self-hosted patrol daemon — Managed GitHub App PR workflow on roadmap, statistical experiments & Karpathy Opportunity Radar), Enterprise/Self-Hosted ($399/mo), Patrol & Eval Credit Packs ($10 / 250 cr, never expire) and Vertical Production Blueprints ($149–$299, private GitHub repo access granted within 24 hours).',
     kind: 'page' as const,
   },
 ]

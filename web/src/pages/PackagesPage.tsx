@@ -11,12 +11,12 @@ export const PACKAGES_FAQ: readonly FaqItem[] = [
   {
     question: 'What is the best TypeScript SDK package set for building AI SaaS on Cloudflare Workers?',
     answer:
-      'Install @aisaaskit/kit and @aisaaskit/core in your Worker application for D1/R2/PostgreSQL/S3 adapters, Stripe and Paddle commerce, Hybrid Credits FinOps, AI cost guardrails, RFC 8058 lifecycle email, Hosted MCP and SSR SEO/GEO helpers, paired with the global aisaaskit CLI for QA and deployments.',
+      'Install @aisaaskit/kit and @aisaaskit/core in your Worker application for D1/R2/PostgreSQL/S3 adapters, Stripe, Paddle, Polar.sh & Creem commerce, Google & GitHub OAuth, Hybrid Credits FinOps, AI cost guardrails, RFC 8058 lifecycle email, Hosted MCP and SSR SEO/GEO helpers, paired with the global aisaaskit CLI for QA and deployments.',
   },
   {
     question: 'Are the AISaaS Kit npm packages and cloudflare-saas-starter-lite MIT licensed?',
     answer:
-      'Yes. aisaaskit, create-aisaaskit, @aisaaskit/kit, @aisaaskit/core, @aisaaskit/sandbox-runner, @aisaaskit/extractors, all 14 pure aisaaskit-* L0–L2 skills and the companion https://github.com/aisaaskit/cloudflare-saas-starter-lite repository are MIT open-source with zero revenue share.',
+      'Yes. All eight core MIT packages — aisaaskit, create-aisaaskit, @aisaaskit/cli, @aisaaskit/kit, @aisaaskit/core, @aisaaskit/sandbox-runner, @aisaaskit/plugin-patrol and @aisaaskit/extractors — plus all 14 pure aisaaskit-* L0–L2 skills and the companion https://github.com/aisaaskit/cloudflare-saas-starter-lite repository are MIT open-source with zero revenue share.',
   },
 ]
 
@@ -47,7 +47,7 @@ export function PackagesPage() {
           eyebrow={`Short answer · MIT TypeScript SDK v${version}`}
           heading="Modular TypeScript SDK & CLI for Cloudflare Workers AI SaaS"
           leadLabel="Short answer:"
-          summary="AISaaS Kit publishes eight MIT npm packages — led by aisaaskit (CLI), @aisaaskit/kit (Workers + D1/R2 runtime, Paddle & Stripe commerce, Hybrid Credits, AI cost guardrails, RFC 8058 email, Agent v2 & edge SEO), @aisaaskit/core (contracts & exit codes 0..9) and @aisaaskit/plugin-patrol — alongside github.com/aisaaskit/kit, the companion MIT starter cloudflare-saas-starter-lite and 14 pure aisaaskit-* L0–L2 coding-agent skills."
+          summary="AISaaS Kit publishes eight MIT npm packages — aisaaskit (CLI), create-aisaaskit, @aisaaskit/cli, @aisaaskit/kit (Workers + D1/R2 runtime, Stripe/Paddle/Polar.sh/Creem commerce, Google & GitHub OAuth, Hybrid Credits, AI cost guardrails, RFC 8058 email, Agent v2 & edge SEO), @aisaaskit/core (contracts & exit codes 0..9), @aisaaskit/sandbox-runner, @aisaaskit/plugin-patrol (BYO Patrol Runner daemon) and @aisaaskit/extractors — alongside github.com/aisaaskit/kit, the companion MIT starter cloudflare-saas-starter-lite and 14 pure aisaaskit-* L0–L2 coding-agent skills."
         />
         <p className="sources">
           Direct registry &amp; source links ·{' '}
@@ -102,7 +102,10 @@ export function PackagesPage() {
                   : metric === '@aisaaskit/cli'
                     ? 'npm i -D @aisaaskit/cli@' + version
                     : 'npm i ' +
-                      (metric === '@aisaaskit/sandbox-runner' ? '-g ' : '') +
+                      (metric === '@aisaaskit/sandbox-runner' ||
+                      metric === '@aisaaskit/plugin-patrol'
+                        ? '-g '
+                        : '') +
                       metric +
                       '@' +
                       version

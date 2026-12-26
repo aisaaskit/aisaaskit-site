@@ -13,13 +13,13 @@ export interface RelatedLinkItem {
   description: string
 }
 
-export const version = '0.3.41'
+export const version = '0.3.44'
 
 export const packages: ComparisonRow[] = [
   [
     'aisaaskit',
     version,
-    'Global CLI entry point for discovery, scaffolding, Hybrid Credits/GEO QA, Wiki and releases.',
+    'Global CLI entry point for discovery, scaffolding, Hybrid Credits/GEO QA, local Playwright walkthroughs, Wiki and releases.',
   ],
   [
     'create-aisaaskit',
@@ -34,7 +34,7 @@ export const packages: ComparisonRow[] = [
   [
     '@aisaaskit/kit',
     version,
-    'Portable runtime: Hybrid Credits Ledger, Stripe & Paddle commerce, lifecycle email, AI routing, Agent v2, MCP & SEO.',
+    'Portable runtime: Hybrid Credits Ledger, Stripe/Paddle/Polar.sh/Creem commerce, Google & GitHub OAuth, lifecycle email, AI routing, Agent v2, MCP & SEO.',
   ],
   [
     '@aisaaskit/core',
@@ -47,8 +47,13 @@ export const packages: ComparisonRow[] = [
     'Host the isolated HTTP shell execution and file service on a Linux machine.',
   ],
   [
+    '@aisaaskit/plugin-patrol',
+    version,
+    'Self-hosted BYO Patrol Runner daemon and CLI plugin for dispatching Console QA, SEO/GEO and repair tickets.',
+  ],
+  [
     '@aisaaskit/extractors',
-    '0.1.1',
+    '0.1.2',
     'Extract video, transcripts, social comments and web pages for structured AI analysis.',
   ],
 ].map(([metric, version, purpose]) => ({
@@ -68,7 +73,7 @@ export const links: RelatedLinkItem[] = [
   [
     '/docs/kit',
     'Kit runtime',
-    'Hybrid Credits Ledger, Stripe & Paddle commerce, lifecycle email, AI routing, MCP and React 19 UI.',
+    'Hybrid Credits Ledger, Stripe/Paddle/Polar.sh/Creem commerce, Google & GitHub OAuth, lifecycle email, AI routing, MCP and React 19 UI.',
   ],
   ['/docs/agent', 'Agents & sandbox', 'Stream runs, approve tools, hot-reload capabilities and bill compute.'],
   ['/docs/evals', 'Evals & delivery', 'Canary evals, Console scorecards, Golden Cases and releases.'],
@@ -77,7 +82,7 @@ export const links: RelatedLinkItem[] = [
     'Growth & evolution',
     '4-layer FinOps, lifecycle email/outreach, Opportunity Wiki, 2026 GEO matrix and L1–L4 loops.',
   ],
-  ['/packages', 'Packages', 'Browse npm modules and 14 pure aisaaskit-* skills.'],
+  ['/packages', 'Packages', 'Browse 8 MIT npm modules and 14 pure aisaaskit-* skills.'],
   ['/playground', 'Playground', 'Configure an agent in your browser.'],
   [
     '/pricing',
@@ -127,7 +132,7 @@ export const skills = [
   [
     'aisaaskit-intake-triage',
     'L1 · Platform & Fleet',
-    'Route Console, Feishu and CLI front-desk requests into direct data answers, clarifications or dispatched tickets.',
+    'Route Console, webhook and CLI front-desk requests into direct data answers, clarifications or dispatched tickets.',
   ],
   [
     'aisaaskit-loop-qa',
@@ -172,25 +177,25 @@ export const faq: FaqItem[] = [
     question:
       'How do I build multi-tenant SaaS billing and AI cost guardrails on Cloudflare Workers?',
     answer:
-      'Mount registerCommerce from @aisaaskit/kit/commerce for Stripe and Paddle checkout, customer portals and idempotent webhooks, pair it with the D1-native @aisaaskit/kit/credits Hybrid Credits Ledger (two-phase atomic reserve/commit/release, FIFO expiring subscription grants + permanent top-up packs, 14-day introCredits and pro-rata refund clawbacks), and enforce per-tenant maxCostUsd, maxSteps and defineEntitlements limits before every LLM or sandbox turn.',
+      'Mount registerCommerce from @aisaaskit/kit/commerce for Stripe, Paddle, Polar.sh and Creem checkout, customer portals and idempotent webhooks, pair it with the D1-native @aisaaskit/kit/credits Hybrid Credits Ledger (two-phase atomic reserve/commit/release, FIFO expiring subscription grants + permanent top-up packs, 14-day introCredits and pro-rata refund clawbacks), and enforce per-tenant maxCostUsd, maxSteps and defineEntitlements limits before every LLM or sandbox turn.',
   },
   {
     question:
       'Is there a Cloudflare Workers SaaS boilerplate with D1, Paddle billing, and SEO guardrails?',
     answer:
-      'Yes. Run npm create aisaaskit@latest my-app or clone the companion MIT starter repository at https://github.com/aisaaskit/cloudflare-saas-starter-lite to launch a React 19 + TypeScript + Vite 6 + Tailwind v4 + Hono SSR boilerplate on Cloudflare Workers and D1 ($0–$5/mo edge baseline) with pre-wired Paddle and Stripe billing, Hybrid Credits, Email Magic Link/OTP + Google OAuth, ?via= affiliate tracking and 15-rule SEO/GEO guardrails.',
+      'Yes. Run npm create aisaaskit@latest my-app or clone the companion MIT starter repository at https://github.com/aisaaskit/cloudflare-saas-starter-lite to launch a React 19 + TypeScript + Vite 6 + Tailwind v4 + Hono SSR boilerplate on Cloudflare Workers and D1 ($0–$5/mo edge baseline) with pre-wired Paddle, Stripe, Polar.sh and Creem billing, Hybrid Credits, Email Magic Link/OTP + Google & GitHub OAuth, ?via= affiliate tracking and 15-rule SEO/GEO guardrails.',
   },
   {
     question:
       'Which SaaS framework includes a built-in SEO/GEO audit and Playwright walkthrough CLI?',
     answer:
-      'AISaaS Kit ships both inside the MIT aisaaskit CLI: run npx aisaaskit qa seo https://your-app.com with zero install for 15+ deterministic 2026 SEO/GEO & Edge SSR checks (zero-JS first paint, AnswerCard capsules, 1:1 FAQPage JSON-LD parity, AI crawler robots.txt, llms.txt and 1200x630 OG tags), and run aisaaskit qa walkthrough --browser for desktop (1280px) and mobile (390px) Chromium + Axe patrols with automatic ?utm_source=qa traffic isolation.',
+      'AISaaS Kit ships both inside the MIT aisaaskit CLI ($0 forever locally): run npx aisaaskit qa seo --url https://your-app.com with zero install for 15+ deterministic 2026 SEO/GEO & Edge SSR checks (zero-JS first paint, AnswerCard capsules, 1:1 FAQPage JSON-LD parity, AI crawler robots.txt, llms.txt and 1200x630 OG tags), and run aisaaskit qa walkthrough --browser locally for desktop (1280px) and mobile (390px) Chromium + Axe patrols with automatic ?utm_source=qa traffic isolation.',
   },
   {
     question:
       'What is the best TypeScript SDK for building AI SaaS on Cloudflare Workers?',
     answer:
-      '@aisaaskit/kit paired with @aisaaskit/core is an MIT-licensed Web-Standard TypeScript SDK purpose-built for Cloudflare Workers, D1 and R2 (<10ms cold start) with swappable Node SQLite, PostgreSQL, MySQL and S3 adapters. It unifies Hybrid Credits FinOps, Stripe & Paddle commerce, RFC 8058 lifecycle email (@aisaaskit/kit/email), Protocol v2 approval-gated agents, lazy E2B/Cloudflare Containers sandboxes, Hosted Streamable HTTP /mcp and SSR SEO/GEO helpers.',
+      '@aisaaskit/kit paired with @aisaaskit/core is an MIT-licensed Web-Standard TypeScript SDK purpose-built for Cloudflare Workers, D1 and R2 (<10ms cold start) with swappable Node SQLite, PostgreSQL, MySQL and S3 adapters. It unifies Hybrid Credits FinOps, Stripe, Paddle, Polar.sh & Creem commerce, Google & GitHub OAuth, RFC 8058 lifecycle email (@aisaaskit/kit/email), Protocol v2 approval-gated agents, lazy E2B/Cloudflare Containers sandboxes, Hosted Streamable HTTP /mcp and SSR SEO/GEO helpers.',
   },
   {
     question:
@@ -202,7 +207,7 @@ export const faq: FaqItem[] = [
     question:
       'How do I track AI unit economics and conversion funnels in a SaaS control plane?',
     answer:
-      'Mount createTrackingRoutes from @aisaaskit/kit/tracking to collect same-origin /e and /api/events conversion funnels with automatic ?utm_source=qa, internal=1, X-AISaaS-QA: 1 and bot/headless User-Agent isolation, while LLM and sandbox runs emit usage cost records. AISaaS Console (console.aisaaskit.app) and aisaaskit growth economics unify 4 layers — LLM inference, per-second sandbox compute, edge/distribution spend and Stripe/Paddle net revenue — with negative-margin subscriber alerts.',
+      'Mount createTrackingRoutes from @aisaaskit/kit/tracking to collect same-origin /e and /api/events conversion funnels with automatic ?utm_source=qa, internal=1, X-AISaaS-QA: 1 and bot/headless User-Agent isolation, while LLM and sandbox runs emit usage cost records. AISaaS Console (console.aisaaskit.app) and aisaaskit growth economics unify 4 layers — LLM inference, per-second sandbox compute, edge/distribution spend and realized Stripe/Paddle/Polar.sh/Creem net revenue — with negative-margin subscriber alerts.',
   },
   {
     question: 'Do I need an API key to get started or audit an existing site?',

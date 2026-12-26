@@ -32,10 +32,10 @@ const CLOUD_TIERS: readonly CloudTier[] = [
     ctaHref: 'https://console.aisaaskit.app/access?tab=billing',
     features: [
       '2 connected apps & 50,000 QA-isolated /e events/mo',
-      '20 included monthly Patrol & GEO credits (workspace-wide)',
+      '20 included monthly Patrol Credits (Rubric v5 SEO/GEO static patrols & eval runs)',
       'Dynamic per-device OAuth CLI sessions (aisaas_usr_...)',
       'AppGraph contract diffs & plan-gated deploy ledger',
-      'Unlimited local qa seo, qa billing & Playwright walkthroughs',
+      'Unlimited local qa seo, qa billing, project verify, deploy & Playwright walkthroughs ($0 forever)',
     ],
   },
   {
@@ -47,16 +47,16 @@ const CLOUD_TIERS: readonly CloudTier[] = [
     featured: true,
     quota: '5 apps · 500k events · 250 Patrol cr/mo',
     summary:
-      'Works on Next.js, Lovable, Bolt, Vercel or Cloudflare — 250 monthly Patrol & GEO credits (70% less than standalone GEO tools).',
+      'Works on Next.js, Lovable, Bolt, Vercel or Cloudflare — scheduled Rubric v5 SEO/GEO patrols, 1P /e funnels, 4-layer AI FinOps & 250 Patrol Credits/mo.',
     ctaLabel: 'Start Pro Indie ↗',
     ctaHref: 'https://console.aisaaskit.app/access?tab=billing&plan=pro',
     features: [
-      '5 connected apps/URLs & 500,000 QA-isolated /e events/mo',
-      '250 workspace-wide Patrol & GEO credits/mo (1 cr = 4-engine GEO prompt sweep; 2 cr = cloud Playwright desktop + mobile patrol)',
-      '4-layer AI unit economics (LLM + sandbox + edge vs. Stripe/Paddle revenue) & negative-margin alerts',
-      'Monitor any public URL (Next.js, Vercel, Lovable, Cloudflare) with scheduled SSR/GEO drift alerts',
+      '5 connected apps/URLs & 500,000 QA-isolated /e funnel events/mo',
+      '250 workspace-wide Patrol Credits/mo for scheduled Rubric v5 SEO/GEO static patrols & eval runs',
+      '4-layer AI unit economics (LLM + sandbox + edge vs. realized Stripe/Paddle/Polar/Creem revenue) & negative-margin alerts',
+      'Unlimited local Playwright walkthroughs via MIT CLI (Studio adds BYO Runner fleet dispatch)',
       'Console Encrypted Vault (console cred), Lifecycle Email & GEO Citation Outreach attribution',
-      'Overages draw seamlessly from $10 / 250 cr permanent top-up packs (never expire)',
+      'Roadmap (Coming Soon): Managed Cloud Playwright patrols & 4-engine AI prompt citation tracking',
     ],
   },
   {
@@ -66,13 +66,13 @@ const CLOUD_TIERS: readonly CloudTier[] = [
     period: '/mo',
     quota: '25 apps · 2.5M events · 5 seats · 1,200 cr/mo',
     summary:
-      'For AI product studios & agencies operating a multi-app portfolio with team RBAC, statistical experiments & BYO patrol runners.',
+      'For AI product studios & agencies operating a multi-app portfolio with team RBAC, statistical experiments & BYO Patrol Runner ticket dispatch.',
     ctaLabel: 'Start Studio Fleet ↗',
     ctaHref: 'https://console.aisaaskit.app/access?tab=billing&plan=studio',
     features: [
       '25 connected apps, 2.5M events/mo & 5 team seats (20-permission RBAC)',
-      '1,200 workspace-wide Patrol & GEO credits/mo for multi-site Playwright QA & multi-LLM GEO sweeps',
-      'Autonomous L1 repair loop via BYO Runner (self-hosted aisaaskit patrol daemon; Managed GitHub App in Early Access)',
+      '1,200 workspace-wide Patrol Credits/mo for fleet-wide Rubric v5 SEO/GEO patrols & canary evals',
+      'BYO Runner (self-hosted @aisaaskit/plugin-patrol daemon for QA & repair ticket dispatch; Managed GitHub App PR workflow on roadmap)',
       'Statistical growth experiments (bounded observation windows & D1 funnel forensics)',
       'Karpathy Opportunity Radar (aisaaskit wiki + wiki eval) & automated 2026 GEO Matrix',
     ],
@@ -83,12 +83,12 @@ const BLUEPRINTS = [
   [
     'Single Vertical Blueprint',
     '$149 · one-time (tax included)',
-    'Pick any 1 full-source Cloudflare Workers + D1 + R2 vertical SaaS repo (Compliance Scanner, Video/Transcript + MCP, or Multi-Model Agent Workbench) pre-wired with Stripe/Paddle, Hybrid Credits (14d introCredits) & passing Miniflare qa billing tests.',
+    'Pick any 1 full-source Cloudflare Workers + D1 + R2 vertical SaaS repo (Compliance Scanner, Video/Transcript + MCP, or Multi-Model Agent Workbench) pre-wired with Stripe/Paddle/Polar.sh/Creem, Hybrid Credits (14d introCredits) & passing Miniflare qa billing tests. Private GitHub access granted within 24h of checkout.',
   ],
   [
     'All-3 Blueprints Bundle (Save $148)',
     '$299 · one-time (tax included)',
-    'Full access to all 3 production vertical repositories inside private github.com/aisaaskit/blueprints — Compliance Scanner + Video/Transcript MCP + Agent Workbench with lazySandbox & lifetime v0.3.x updates.',
+    'Full access to all 3 production vertical repositories inside private github.com/aisaaskit/blueprints — Compliance Scanner + Video/Transcript MCP + Agent Workbench with lazySandbox & lifetime v0.3.x updates. Private GitHub access granted by our team within 24h of checkout.',
   ],
 ] as const
 
@@ -115,9 +115,9 @@ const MATRIX_ROWS = [
     'Unlimited apps · Custom events & SSO',
   ],
   [
-    'Included monthly Patrol & GEO credits',
+    'Included monthly Patrol Credits',
     '20 cr/mo (workspace-wide)',
-    '250 cr/mo (1 cr GEO / 2 cr Playwright)',
+    '250 cr/mo (Rubric v5 SEO/GEO & evals)',
     '1,200 cr/mo (workspace-wide)',
     '5,000 cr/mo + custom runner pool',
   ],
@@ -129,10 +129,10 @@ const MATRIX_ROWS = [
     'Custom warehouse export & FinOps SLAs',
   ],
   [
-    'Autonomous L1 repair & QA patrols',
-    'Local CLI walkthroughs',
-    'Scheduled cloud QA & SSR drift alerts (credit-metered)',
-    'Credit-metered QA + BYO Runner L1 repair (Managed GitHub App Early Access)',
+    'Playwright QA & repair ticket dispatch',
+    'Unlimited local CLI walkthroughs',
+    'Scheduled Rubric v5 SEO/GEO patrols + unlimited local CLI Playwright (Cloud Playwright & 4-engine prompt tracking: Coming Soon)',
+    'BYO Runner (self-hosted patrol daemon; Managed GitHub App PR workflow on roadmap)',
     'Dedicated fleet runners + custom SLAs',
   ],
   [
@@ -148,7 +148,7 @@ export const PRICING_FAQ: readonly FaqItem[] = [
   {
     question: 'Is the AISaaS Kit SDK, CLI and 14-skill pack really $0 forever with zero lock-in?',
     answer:
-      'Yes. @aisaaskit/core, @aisaaskit/kit (including Hybrid Credits Ledger, Stripe & Paddle commerce, Email Magic Link/OTP + Google OAuth, RFC 8058 lifecycle email, Agent Protocol v2, Hosted MCP and edge SEO/GEO), create-aisaaskit templates, @aisaaskit/extractors and all 14 pure aisaaskit-* skills across L0–L2 are MIT-licensed. You deploy directly to your own Cloudflare account (or Node/Postgres/S3) and keep 100% of your Stripe and Paddle revenue.',
+      'Yes. @aisaaskit/core, @aisaaskit/kit (including Hybrid Credits Ledger, Stripe, Paddle, Polar.sh & Creem commerce, Email Magic Link/OTP + Google & GitHub OAuth, RFC 8058 lifecycle email, Agent Protocol v2, Hosted MCP and edge SEO/GEO), create-aisaaskit templates, @aisaaskit/plugin-patrol, @aisaaskit/extractors and all 14 pure aisaaskit-* skills across L0–L2 are MIT-licensed. Local CLI commands (qa seo, qa walkthrough --browser, qa billing, project verify and deploy) are free forever on your own Cloudflare account.',
   },
   {
     question: 'What cloud infrastructure bill do I pay Cloudflare directly?',
@@ -156,19 +156,19 @@ export const PRICING_FAQ: readonly FaqItem[] = [
       'Most early-stage AI SaaS apps run on the $0–$5/mo Cloudflare Workers Paid baseline using included D1 SQL, R2 object storage and KV allowances — compared to $45–$120+/mo for traditional Vercel Pro + Supabase Pro + external queue stacks. Optional E2B or Cloudflare Containers sandboxes use lazySandbox so pure-edge turns wake zero microVMs.',
   },
   {
-    question: 'How does Pro Indie ($29/mo) cost 70% less than standalone GEO visibility tools?',
+    question: 'What is free forever in the local CLI vs. live today in Console Cloud?',
     answer:
-      'Standalone AI-search / GEO trackers typically charge $99–$199/mo just to monitor 20–30 prompts without touching your codebase, QA or unit economics. Pro Indie bundles weekly 25-prompt GEO visibility tracking across ChatGPT, Claude, Perplexity and Google AI Overviews alongside daily cloud Playwright QA, 4-layer AI margin alerts and 500k first-party /e funnel events for $29/mo.',
+      'Local CLI commands — qa seo, Playwright qa walkthrough --browser, Miniflare qa billing, project verify and deploy — are MIT open-source and free forever on your own machine or CI. Console Cloud tiers ($0 Hobby, $29 Pro Indie, $99 Studio Fleet) add managed 1P /e conversion funnels, the 4-layer AI cost ledger with negative-margin alerts, scheduled Rubric v5 SEO/GEO static patrols (250 Patrol Credits/mo on Pro Indie), and BYO Runner ticket dispatch on Studio Fleet. Managed Cloud Playwright patrols and 4-engine AI prompt citation tracking are on the roadmap (Coming Soon).',
   },
   {
     question: 'How do Patrol & Eval Credit Packs ($10 / 250 cr) work?',
     answer:
-      'Patrol & Eval Credit Packs follow the exact Hybrid Credits standard shipped in @aisaaskit/kit/credits: monthly included tier allowances are consumed FIFO first, while purchased $10 / 250 cr packs never expire and fund on-demand bursts of cloud Playwright walkthroughs, extra multi-engine GEO prompt sweeps, LLM-judged canary evals and Karpathy Opportunity Wiki benchmarks.',
+      'Patrol & Eval Credit Packs follow the exact Hybrid Credits standard shipped in @aisaaskit/kit/credits: monthly included tier allowances are consumed FIFO first, while purchased $10 / 250 cr packs never expire and fund on-demand bursts of Rubric v5 SEO/GEO static patrols, LLM-judged canary evals, Karpathy Opportunity Wiki benchmarks, and upcoming Managed Cloud Playwright & multi-engine prompt sweeps once launched.',
   },
   {
-    question: 'What is included in Vertical Production Blueprints ($149–$299)?',
+    question: 'What is included in Vertical Production Blueprints ($149–$299) and how are they delivered?',
     answer:
-      `Blueprints are one-time, full-source production repositories built on @aisaaskit/kit v${version} for proven profitable SaaS archetypes (Compliance Scanner, Video/Transcript Insight + MCP, Multi-Model Agent Workbench). Each ships pre-wired with Stripe & Paddle checkout, Hybrid Credits (14-day introCredits + monotonic top-up packs), RFC 8058 lifecycle drips and passing Miniflare qa billing E2E suites.`,
+      `Blueprints are one-time, full-source production repositories built on @aisaaskit/kit v${version} for proven SaaS archetypes (Compliance Scanner, Video/Transcript Insight + MCP, Multi-Model Agent Workbench). Each ships pre-wired with Stripe/Paddle/Polar.sh/Creem checkout, Hybrid Credits (14-day introCredits + monotonic top-up packs), RFC 8058 lifecycle drips and passing Miniflare qa billing E2E suites. After Paddle checkout, our team grants your GitHub account access to the private Blueprint repository within 24 hours (or contact support@aisaaskit.app for team seats and invoices).`,
   },
 ]
 
@@ -180,13 +180,15 @@ export function PricingPage() {
         <h1>MIT Open-Core SDK. Autonomous Growth Cloud.</h1>
         <p className="intro">
           Ship unlimited AI SaaS apps on your own $5/mo Cloudflare Workers account
-          with our MIT-licensed SDK, CLI and 14 pure <code>aisaaskit-*</code>{' '}
-          coding-agent skills (
-          <strong>$0 forever, open-source developer toolkit</strong>). Connect{' '}
-          <a href="https://console.aisaaskit.app">AISaaS Console Cloud</a> when you
-          want 4-layer AI margin alerts, daily cloud Playwright QA, weekly GEO
-          visibility tracking and autonomous fleet operations. Paid Console plans,
-          credit packs, and Blueprints are operated by Convee and billed via{' '}
+          with our MIT-licensed SDK, local CLI (<code>qa seo</code>,{' '}
+          <code>qa walkthrough --browser</code>, <code>project verify</code>,{' '}
+          <code>deploy</code>) and 14 pure <code>aisaaskit-*</code> coding-agent
+          skills (<strong>$0 forever, open-source developer toolkit</strong>).
+          Connect <a href="https://console.aisaaskit.app">AISaaS Console Cloud</a>{' '}
+          when you want 1P <code>/e</code> funnel attribution, a 4-layer AI cost
+          ledger with negative-margin alerts, scheduled Rubric v5 SEO/GEO static
+          patrols and BYO Runner fleet dispatch. Paid Console plans, credit packs,
+          and Blueprints are operated by Convee and billed via{' '}
           <strong>Paddle.com</strong> as Merchant of Record with a{' '}
           <a href="/refunds">14-day refund policy</a>.
         </p>
@@ -294,9 +296,9 @@ export function PricingPage() {
           <ul className="open-core-list">
             <li>
               <strong>Bring-Your-Own Billing SDK Wrappers &amp; Auth:</strong>{' '}
-              TypeScript client/webhook helpers for developers&apos; own Stripe or
-              Paddle accounts, Email Magic Link/OTP + Google OAuth, and{' '}
-              <code>?via=</code> affiliate attribution.
+              TypeScript client/webhook helpers for developers&apos; own Stripe,
+              Paddle, Polar.sh or Creem merchant accounts, Email Magic Link/OTP +
+              Google &amp; GitHub OAuth, and <code>?via=</code> affiliate attribution.
             </li>
             <li>
               <strong>Hybrid Credits FinOps Ledger:</strong> D1-native 2-phase{' '}
@@ -340,7 +342,7 @@ export function PricingPage() {
           eyebrow="Short answer · Transparent two-layer model"
           heading="What is free forever vs. managed in Console Cloud?"
           leadLabel="Short answer:"
-          summary="100% of your app runtime — @aisaaskit/core, @aisaaskit/kit (Stripe & Paddle commerce, Hybrid Credits Ledger, RFC 8058 lifecycle email, Agent Protocol v2, Hosted MCP, edge SEO/GEO), create-aisaaskit templates, the aisaaskit CLI and all 14 pure aisaaskit-* L0–L2 skills — is MIT open-source ($0 forever) with zero vendor lock-in. Optional AISaaS Console Cloud plans start at $0/mo (Hobby), scale to $29/mo (Pro Indie — 70% less than standalone GEO tools), $99/mo (Studio Fleet with 5-seat RBAC, autonomous L1 repair PRs & Karpathy Opportunity Radar) and $399/mo (Enterprise / Self-Hosted), complemented by non-expiring Patrol & Eval Credit Packs ($10 / 250 cr) and Vertical Production Blueprints ($149–$299)."
+          summary="100% of your app runtime and local CLI — @aisaaskit/core, @aisaaskit/kit (Stripe, Paddle, Polar.sh & Creem commerce, Google & GitHub OAuth, Hybrid Credits Ledger, RFC 8058 lifecycle email, Agent Protocol v2, Hosted MCP, edge SEO/GEO), create-aisaaskit templates, local qa seo / qa walkthrough --browser / project verify / deploy, @aisaaskit/plugin-patrol and all 14 pure aisaaskit-* L0–L2 skills — is MIT open-source ($0 forever) with zero vendor lock-in. Optional AISaaS Console Cloud plans start at $0/mo (Hobby), scale to $29/mo (Pro Indie: scheduled Rubric v5 SEO/GEO patrols, 1P /e funnels, 4-layer AI cost ledger & 250 Patrol Credits/mo; Managed Cloud Playwright & 4-engine prompt tracking on roadmap), $99/mo (Studio Fleet with 5-seat RBAC, BYO Runner self-hosted patrol daemon — Managed GitHub App PR workflow on roadmap — & Karpathy Opportunity Radar) and $399/mo (Enterprise / Self-Hosted), complemented by non-expiring Patrol & Eval Credit Packs ($10 / 250 cr) and Vertical Production Blueprints ($149–$299, private repo access granted within 24 hours)."
         />
 
         <section className="pricing-section" aria-labelledby="addons-heading">
@@ -360,10 +362,10 @@ export function PricingPage() {
                 workspace ledger.
               </p>
               <ul>
-                <li>On-demand cloud Playwright desktop + mobile browser patrols</li>
-                <li>Extra 100-prompt GEO visibility &amp; competitor citation sweeps</li>
+                <li>On-demand Rubric v5 SEO/GEO static patrol bursts across connected URLs</li>
                 <li>LLM-judged canary evaluation batches (<code>ai eval run --push</code>)</li>
                 <li>Karpathy Opportunity Wiki Train/Holdout judge runs (<code>wiki eval</code>)</li>
+                <li>Coming Soon (Roadmap): Managed Cloud Playwright &amp; 4-engine prompt sweeps</li>
               </ul>
               <a className="button" href="https://console.aisaaskit.app">
                 Add Credit Pack in Console ↗
@@ -408,7 +410,9 @@ export function PricingPage() {
                 </a>
               </div>
               <p className="blueprint-invoice-note">
-                Instant Paddle checkout (tax included) · Need an invoice or PO?{' '}
+                Billed via Paddle (tax included). Our team grants private GitHub
+                repository access within 24 hours of purchase · Need an invoice,
+                PO, or team seat?{' '}
                 <a href="mailto:support@aisaaskit.app?subject=Vertical%20Production%20Blueprints">
                   support@aisaaskit.app
                 </a>

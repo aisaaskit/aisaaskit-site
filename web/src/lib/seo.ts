@@ -15,7 +15,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     path: '/',
     title: 'AISaaS Kit — Ship Profitable AI SaaS on Cloudflare Workers',
     description:
-      'Ship & grow profitable AI SaaS on Cloudflare Workers: $5/mo edge runtime, Stripe & Paddle + Hybrid Credits FinOps, 15-rule GEO SSR and 24/7 Playwright QA.',
+      'Ship & grow AI SaaS on Cloudflare Workers: $5/mo edge runtime, Stripe/Paddle/Polar/Creem + Hybrid Credits FinOps, 15-rule GEO SSR & Playwright CLI.',
     breadcrumbLabel: 'Home',
     canonicalUrl: 'https://aisaaskit.app/',
   },
@@ -294,10 +294,10 @@ export function renderRouteHeadHtml(pathname: string): string {
                   },
                   featureList: [
                     '$0–$5/mo Cloudflare Workers, D1 and R2 edge runtime plus portable PostgreSQL, MySQL, Node SQLite and S3 Web-Standard adapters',
-                    'Multi-driver Stripe and Paddle checkout, billing portals and webhooks with Email Magic Link/OTP + Google OAuth and ?via= affiliate attribution',
+                    'Multi-driver Stripe, Paddle, Polar.sh and Creem checkout, billing portals and webhooks with Email Magic Link/OTP + Google & GitHub OAuth and ?via= affiliate attribution',
                     'D1-native Hybrid Credits Ledger (@aisaaskit/kit/credits) with 2-phase reserve/commit/release, FIFO expiring grants + permanent top-ups and 14-day introCredits',
                     'RFC 8058 one-click unsubscribe + CAN-SPAM lifecycle email engine (@aisaaskit/kit/email) with 4 drip sequences and Console Vault outreach',
-                    'Zero-install 10-second 2026 GEO & Edge SSR audit (npx aisaaskit qa seo), Karpathy Opportunity Wiki, IndexNow and 24/7 Playwright QA',
+                    'Zero-install 10-second 2026 GEO & Edge SSR audit (npx aisaaskit qa seo), Karpathy Opportunity Wiki, IndexNow and local Playwright CLI QA',
                     'First-party /e conversion funnels, 4-layer AI unit economics with negative-margin alerts and 14 pure L0–L2 aisaaskit-* coding-agent skills',
                   ],
                 },

@@ -593,12 +593,14 @@ export function AuditPage() {
               STACK-AGNOSTIC MONITORING · WORKS ON NEXT.JS, LOVABLE, BOLT, VERCEL &amp; CLOUDFLARE
             </div>
             <h2 id="audit-monitor-heading">
-              Monitor {report.targetUrl} automatically every week
+              Monitor {report.targetUrl} automatically on schedule
             </h2>
             <p>
-              Track AI search citations across ChatGPT, Claude, Perplexity &amp;
-              Google AI Overviews plus scheduled Playwright SSR drift patrols
-              (<strong>250 Patrol &amp; GEO credits/mo included</strong>) — no
+              Run scheduled Rubric v5 SEO/GEO static patrols, 1P{' '}
+              <code>/e</code> funnel attribution &amp; 4-layer AI cost tracking
+              (<strong>250 Patrol Credits/mo included</strong>; run unlimited
+              Playwright walkthroughs locally via MIT CLI; Managed Cloud
+              Playwright &amp; 4-engine prompt tracking on roadmap) — no
               framework migration required.
             </p>
           </div>

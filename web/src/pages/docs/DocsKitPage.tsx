@@ -15,9 +15,9 @@ const KIT_MODULES_TABLE: readonly ComparisonRow[] = [
   },
   {
     metric: '@aisaaskit/kit/commerce',
-    version: 'Stripe + Paddle',
+    version: 'Stripe/Paddle/Polar/Creem',
     purpose:
-      'Multi-driver checkout, billing portal, verified webhooks, Email Magic Link/OTP + Google OAuth and ?via= affiliate attribution.',
+      'Multi-driver checkout, billing portal, verified webhooks (/api/billing/webhook), Email Magic Link/OTP + Google & GitHub OAuth and ?via= affiliate attribution.',
   },
   {
     metric: '@aisaaskit/kit/entitlements',
@@ -44,13 +44,13 @@ export const DOCS_KIT_FAQ: readonly FaqItem[] = [
     question:
       'How do I build multi-tenant SaaS billing and AI cost guardrails on Cloudflare Workers with @aisaaskit/kit?',
     answer:
-      'Combine registerCommerce (@aisaaskit/kit/commerce) for Stripe and Paddle checkout/webhooks, createCreditsLedger (@aisaaskit/kit/credits) on Cloudflare D1 for atomic two-phase reserve/commit/release with 14-day introCredits, and defineEntitlements (@aisaaskit/kit/entitlements) plus per-run maxCostUsd and maxSteps caps to prevent runaway LLM or sandbox spend.',
+      'Combine registerCommerce (@aisaaskit/kit/commerce) for Stripe, Paddle, Polar.sh & Creem checkout/webhooks (/api/billing/webhook), createCreditsLedger (@aisaaskit/kit/credits) on Cloudflare D1 for atomic two-phase reserve/commit/release with 14-day introCredits, and defineEntitlements (@aisaaskit/kit/entitlements) plus per-run maxCostUsd and maxSteps caps to prevent runaway LLM or sandbox spend.',
   },
   {
     question:
       'Why is @aisaaskit/kit considered a strong TypeScript SDK for building AI SaaS on Cloudflare Workers?',
     answer:
-      '@aisaaskit/kit runs on Web-Standard Request/Response APIs with <10ms Workers isolate cold starts and swappable D1, Node SQLite, PostgreSQL, MySQL and R2/S3 adapters, unifying billing, Hybrid Credits FinOps, RFC 8058 lifecycle email, Protocol v2 agents, Hosted MCP and edge SEO/GEO under one MIT license.',
+      '@aisaaskit/kit runs on Web-Standard Request/Response APIs with <10ms Workers isolate cold starts and swappable D1, Node SQLite, PostgreSQL, MySQL and R2/S3 adapters, unifying Stripe/Paddle/Polar.sh/Creem billing, Google & GitHub OAuth, Hybrid Credits FinOps, RFC 8058 lifecycle email, Protocol v2 agents, Hosted MCP and edge SEO/GEO under one MIT license.',
   },
   {
     question: 'Where can I inspect a working MIT starter using @aisaaskit/kit and @aisaaskit/core?',
@@ -76,7 +76,7 @@ export function DocsKitPage() {
         eyebrow={`Short answer · TypeScript SDK v${version}`}
         heading="Portable Cloudflare Workers + D1 AI SaaS runtime"
         leadLabel="Short answer:"
-        summary="@aisaaskit/kit is an MIT-licensed Web-Standard TypeScript SDK for building profitable multi-tenant AI SaaS on Cloudflare Workers, D1 and R2 (plus swappable PostgreSQL, MySQL, Node SQLite and S3 adapters). It bundles the @aisaaskit/kit/credits Hybrid Credits Ledger (2-phase reserve/commit/release, FIFO expiring grants + permanent top-up packs and 14-day introCredits), multi-driver Stripe & Paddle commerce + Email Magic Link/OTP + Google OAuth + ?via= affiliate attribution, @aisaaskit/kit/email RFC 8058 lifecycle drips, dynamic AI routing with maxCostUsd guardrails, Hosted MCP and React 19 SSR edge SEO/GEO."
+        summary="@aisaaskit/kit is an MIT-licensed Web-Standard TypeScript SDK for building profitable multi-tenant AI SaaS on Cloudflare Workers, D1 and R2 (plus swappable PostgreSQL, MySQL, Node SQLite and S3 adapters). It bundles the @aisaaskit/kit/credits Hybrid Credits Ledger (2-phase reserve/commit/release, FIFO expiring grants + permanent top-up packs and 14-day introCredits), multi-driver Stripe, Paddle, Polar.sh & Creem commerce + Email Magic Link/OTP + Google & GitHub OAuth + ?via= affiliate attribution, @aisaaskit/kit/email RFC 8058 lifecycle drips, dynamic AI routing with maxCostUsd guardrails, Hosted MCP and React 19 SSR edge SEO/GEO."
       />
       <Code code="npm i @aisaaskit/kit @aisaaskit/core" />
       <p>
@@ -190,21 +190,20 @@ try {
       </p>
       <ul>
         <li>
-          <strong>Stripe + Paddle multi-driver checkout, webhooks &amp; portal:</strong>{' '}
-          Support Paddle (Merchant of Record global tax compliance) and Stripe
-          (Checkout, Customer Billing Portal &amp; Elements CSP) behind canonical
-          monotonic subscription transitions, idempotent webhook verification (
-          <code>verifyStripeWebhookSignature</code>,{' '}
-          <code>verifyPaddleWebhookSignature</code>) and repeatable one-time credit
-          top-up packs.
+          <strong>Stripe, Paddle, Polar.sh &amp; Creem checkout, webhooks &amp; portal:</strong>{' '}
+          Support Paddle, Polar.sh &amp; Creem (Merchant of Record global tax
+          compliance) and Stripe (Checkout, Customer Billing Portal &amp; Elements
+          CSP) behind canonical monotonic subscription transitions, idempotent{' '}
+          <code>POST /api/billing/webhook</code> signature verification and
+          repeatable one-time credit top-up packs.
         </li>
         <li>
-          <strong>Email Magic Link / OTP + Google OAuth:</strong> Frictionless
-          passwordless Email Magic Link and 6-digit OTP verification paired with
-          one-click Google OAuth, zero-flash <code>&lt;AuthProvider&gt;</code> (
-          <code>mp_ui</code> cookie) and optional{' '}
-          <code>@aisaaskit/kit/auth-bridge</code> adapters for Better Auth, Clerk,
-          Supabase and JWTs.
+          <strong>Email Magic Link / OTP + Google &amp; GitHub OAuth:</strong>{' '}
+          Frictionless passwordless Email Magic Link and 6-digit OTP verification
+          paired with one-click Google &amp; GitHub OAuth, zero-flash{' '}
+          <code>&lt;AuthProvider&gt;</code> (<code>mp_ui</code> cookie) and
+          optional <code>@aisaaskit/kit/auth-bridge</code> adapters for Better
+          Auth, Clerk, Supabase and JWTs.
         </li>
         <li>
           <strong>
@@ -446,14 +445,14 @@ aisaaskit project verify --json`}
           </dd>
         </div>
         <div>
-          <dt>Worker edge SEO/GEO injection &amp; @aisaaskit/extractors v0.1.1</dt>
+          <dt>Worker edge SEO/GEO injection &amp; @aisaaskit/extractors v0.1.2</dt>
           <dd>
             Build-time React SSR prerendering and Hono edge middleware emit
             canonical tags, Open Graph metadata and JSON-LD (
             <code>buildFaqPageJsonLd</code>, <code>buildPageHeadMeta</code>,{' '}
             <code>renderPageHeadHtml</code>) before the first byte reaches AI
             crawlers. Pass <code>--with extractors</code> (or install{' '}
-            <code>@aisaaskit/extractors@0.1.1</code>) to ingest video, transcripts,
+            <code>@aisaaskit/extractors@0.1.2</code>) to ingest video, transcripts,
             social comments and web pages.
           </dd>
         </div>

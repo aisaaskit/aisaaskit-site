@@ -5,7 +5,9 @@ dist/
 .aisaas/graph.json
 .aisaas/state/
 .aisaas/walkthrough/
+.aisaas/screenshots/
 .aisaas/screenshots*/
+.aisaas/adoption-report.json
 .aisaas/evidence/
 .aisaas/local.sqlite
 .aisaas/local.sqlite-*

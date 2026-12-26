@@ -23,8 +23,9 @@ export function LegalPage({ kind }: { kind: SiteLegalKind }) {
             <p>
               AISaaS Kit provides an MIT-licensed TypeScript SDK, CLI, and coding-agent skills
               for building web applications on Cloudflare Workers, D1, R2, and Node.js. AISaaS
-              Console provides cloud-hosted Playwright QA patrols, SEO/GEO visibility tracking,
-              and AI unit-economics analytics.{' '}
+              Console provides scheduled Rubric v5 SEO/GEO static patrols, BYO Runner ticket
+              dispatch, first-party /e funnel analytics, and 4-layer AI unit-economics
+              tracking.{' '}
               <strong>
                 Convee and AISaaS Kit are developer tooling and SaaS observability providers —
                 we are not a payment processor, payment facilitator, or money transmitter.

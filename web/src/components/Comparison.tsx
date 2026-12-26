@@ -10,8 +10,8 @@ const BENCHMARK_COLUMNS = [
 
 const BENCHMARK_ROWS = [
   [
-    'Monthly infra & GEO tool cost',
-    '$0–$5/mo Workers Paid + D1/R2 baseline; optional Pro Indie Cloud ($29/mo) is 70% cheaper than standalone $99–$199/mo GEO trackers.',
+    'Monthly infra & ops cost',
+    '$0–$5/mo Workers Paid + D1/R2 baseline; MIT CLI (qa seo & local Playwright QA) is $0 forever; optional Console Pro Indie ($29/mo) adds 1P funnels, 4-layer FinOps & Rubric v5 SEO/GEO patrols.',
     '$45–$120+/mo infra baseline (Vercel Pro + Supabase Pro + queues) plus $99+/mo if adding external GEO & analytics tools.',
     '$5–$25/mo raw cloud spend, offset by weeks of bespoke billing, credit ledger, email and QA plumbing.',
   ],
@@ -22,8 +22,8 @@ const BENCHMARK_ROWS = [
     'Fast if hand-tuned on Workers, but static SSR prerendering, custom-domain CSP and caching require manual maintenance.',
   ],
   [
-    'Stripe, Paddle & Hybrid Credits FinOps',
-    'Managed Stripe + Paddle checkout/portal/webhooks, Email Magic Link/OTP + Google OAuth, ?via= affiliates & D1 Hybrid Credits (reserve/commit/release + 14d introCredits).',
+    'Multi-driver commerce & Hybrid Credits FinOps',
+    'Managed Stripe, Paddle, Polar.sh & Creem checkout/portal/webhooks, Email Magic Link/OTP + Google & GitHub OAuth, ?via= affiliates & D1 Hybrid Credits (reserve/commit/release + 14d introCredits).',
     'Usually Stripe-only flat tiers; Merchant-of-Record tax (Paddle), FIFO expiring vs. permanent credit packs and refund clawbacks are DIY.',
     'High risk of concurrent credit oversell, refund abuse during the first 14 days, or top-up packs cannibalizing subscription MRR.',
   ],
@@ -46,8 +46,8 @@ const BENCHMARK_ROWS = [
     'Ad-hoc token counting and DIY container isolation vulnerable to runaway agent loops.',
   ],
   [
-    '24/7 Playwright QA & billing verification',
-    'Built-in `qa walkthrough --browser` (1280px + 390px with `?utm_source=qa` isolation), Miniflare `qa billing`, `qa pricing-parity` & AppGraph diffs.',
+    'Local CLI & BYO Runner Playwright QA',
+    'Built-in `qa walkthrough --browser` ($0 forever locally, 1280px + 390px with `?utm_source=qa` isolation), BYO Runner dispatch (`@aisaaskit/plugin-patrol`), Miniflare `qa billing`, `qa pricing-parity` & AppGraph diffs.',
     'Manual Playwright config; synthetic QA runs routinely skew GA4/PostHog conversion rates.',
     'Fragmented scripts without contract diffing, automated Axe WCAG AA checks or R2 screenshot evidence.',
   ],
@@ -145,11 +145,11 @@ export function Comparison() {
       </section>
       <section className="section" id="showcase">
         <div className="eyebrow">Production showcase · Built with AISaaS Kit</div>
-        <h2>Shipped &amp; autonomously operated on AISaaS Kit</h2>
+        <h2>Live production properties built on AISaaS Kit</h2>
         <p className="intro">
-          Live revenue-generating properties running continuous Playwright browser
-          QA, Hybrid Credits &amp; commerce gates, and single-variable GEO/conversion
-          experiments under AISaaS Console telemetry.
+          Live production properties built on AISaaS Kit running Playwright browser
+          QA, Hybrid Credits &amp; commerce gates, and structured SEO/GEO workflows
+          under AISaaS Console telemetry.
         </p>
         <div className="showcase-grid">
           <a

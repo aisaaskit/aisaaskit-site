@@ -124,7 +124,7 @@ describe('CLI builder', () => {
 })
 describe('published contracts', () => {
   it('uses the public package set and exit codes', () => {
-    expect(version).toBe('0.3.41')
+    expect(version).toBe('0.3.44')
     for (const name of ['core', 'kit']) {
       const installed = JSON.parse(
         readFileSync(
@@ -135,13 +135,14 @@ describe('published contracts', () => {
       expect(installed.version).toMatch(/^0\.3\.\d+$/)
     }
     const names = packages.map((p) => p.metric)
-    expect(names).toHaveLength(7)
+    expect(names).toHaveLength(8)
     expect(names).toContain('aisaaskit')
     expect(names).toContain('create-aisaaskit')
     expect(names).toContain('@aisaaskit/cli')
+    expect(names).toContain('@aisaaskit/plugin-patrol')
     expect(
       packages.find((p) => p.metric === '@aisaaskit/extractors')?.version,
-    ).toBe('0.1.1')
+    ).toBe('0.1.2')
     expect(skills).toHaveLength(14)
     expect(skills.map(([name]) => name)).toEqual([
       'aisaaskit-project-lifecycle',
@@ -183,8 +184,10 @@ describe('published contracts', () => {
     expect(skillDoc).toContain('aisaaskit project init')
     expect(skillDoc).toContain('aisaaskit ai eval run --json')
     expect(skillDoc).toContain('--project my-app')
-    expect(skillDoc).toContain('v0.3.41')
+    expect(skillDoc).toContain('v0.3.44')
     expect(skillDoc).not.toContain('v0.3.33')
+    expect(skillDoc).not.toContain('aisaaskit login --env sandbox')
+    expect(skillDoc).toContain('aisaaskit login')
     expect(skillDoc).not.toContain('growth cred')
     expect(skillDoc).not.toContain('growth collector')
     expect(skillDoc).not.toMatch(/aisaaskit (db|env) /)
@@ -232,8 +235,10 @@ describe('published contracts', () => {
     expect(skillDoc).not.toContain('--only aisaas-dev')
     expect(skillDoc).not.toMatch(/```sh[\s\S]*?&&[\s\S]*?```/)
     const llmsDoc = readFileSync('public/llms.txt', 'utf8')
-    expect(llmsDoc).toContain('v0.3.41')
+    expect(llmsDoc).toContain('v0.3.44')
     expect(llmsDoc).not.toContain('v0.3.33')
+    expect(llmsDoc).not.toContain('github.com/aisaaskit/aisaas')
+    expect(llmsDoc).toContain('https://github.com/aisaaskit/kit')
     expect(llmsDoc).not.toContain('growth cred')
     expect(llmsDoc).not.toContain('growth collector')
     expect(llmsDoc).not.toMatch(/aisaaskit (db|env) /)
@@ -243,7 +248,7 @@ describe('published contracts', () => {
     expect(llmsDoc).toContain('console cred')
     expect(llmsDoc).toContain('console collector')
     expect(llmsDoc).toContain('@aisaaskit/extractors')
-    expect(llmsDoc).toContain('v0.1.1')
+    expect(llmsDoc).toContain('v0.1.2')
     expect(llmsDoc).toContain('@aisaaskit/kit/credits')
     expect(llmsDoc).toContain('@aisaaskit/kit/commerce')
     expect(llmsDoc).toContain('@aisaaskit/kit/email')
@@ -287,8 +292,8 @@ describe('published contracts', () => {
     expect(readmeDoc).toContain('https://github.com/aisaaskit/kit')
     expect(agentsDoc).not.toMatch(/astro/i)
     expect(agentsDoc).not.toContain('convee')
-    expect(lockDoc).toContain('cli_version: 0.3.41')
-    expect(lockDoc).toContain('sdk_version: 0.3.41')
+    expect(lockDoc).toContain('cli_version: 0.3.44')
+    expect(lockDoc).toContain('sdk_version: 0.3.44')
   })
   it('keeps FAQ markup in sync', () => {
     expect(faq.length).toBeGreaterThanOrEqual(8)
@@ -532,7 +537,7 @@ describe('published contracts', () => {
       )
       expect(
         await (await app.request('/api/health', {}, env)).json(),
-      ).toMatchObject({ ok: true, env: ENVIRONMENT, version: '0.3.41' })
+      ).toMatchObject({ ok: true, env: ENVIRONMENT, version: '0.3.44' })
     },
   )
 
@@ -741,7 +746,7 @@ describe('published contracts', () => {
       tools?: Array<{ name: string }>
     }
     expect(card.serverInfo?.name ?? card.name).toBe('aisaaskit-docs')
-    expect(card.serverInfo?.version ?? card.version).toBe('0.3.41')
+    expect(card.serverInfo?.version ?? card.version).toBe('0.3.44')
 
     const initRes = await app.request(
       'https://aisaaskit.app/mcp',
@@ -769,7 +774,7 @@ describe('published contracts', () => {
       result: { serverInfo: { name: string; version: string } }
     }
     expect(initJson.result.serverInfo.name).toBe('aisaaskit-docs')
-    expect(initJson.result.serverInfo.version).toBe('0.3.41')
+    expect(initJson.result.serverInfo.version).toBe('0.3.44')
 
     const pkgCallRes = await app.request(
       'https://aisaaskit.app/mcp',
@@ -799,7 +804,7 @@ describe('published contracts', () => {
         }
       }
     }
-    expect(pkgCallJson.result.structuredContent.version).toBe('0.3.41')
+    expect(pkgCallJson.result.structuredContent.version).toBe('0.3.44')
     expect(pkgCallJson.result.structuredContent.skills).toHaveLength(14)
 
     const searchCallRes = await app.request(
@@ -1058,9 +1063,12 @@ describe('published contracts', () => {
     expect(pricingHtml).toContain('Hobby')
     expect(pricingHtml).toContain('Pro Indie')
     expect(pricingHtml).toContain('$29')
-    expect(pricingHtml).toContain('70%')
+    expect(pricingHtml).toContain('Rubric v5')
     expect(pricingHtml).toContain('Studio Fleet')
     expect(pricingHtml).toContain('$99')
+    expect(pricingHtml).toContain('BYO Runner')
+    expect(pricingHtml).not.toContain('autonomous L1 repair PRs')
+    expect(pricingHtml).toContain('within 24 hours')
     expect(pricingHtml).toContain('Enterprise / Self-Hosted')
     expect(pricingHtml).toContain('$399')
     expect(pricingHtml).toContain('Patrol &amp; Eval Credit Packs')
@@ -1068,6 +1076,12 @@ describe('published contracts', () => {
     expect(pricingHtml).toContain('250 credits')
     expect(pricingHtml).toContain('Vertical Production Blueprints')
     expect(pricingHtml).toContain('$149–$299')
+
+    const docsHtml = renderRoute('/docs').html
+    expect(docsHtml).toContain('External Setup Checklist')
+    expect(docsHtml).toContain('AISAAS_DASHBOARD_TOKEN')
+    expect(docsHtml).toContain('/api/billing/webhook')
+    expect(docsHtml).not.toContain('aisaaskit login --env sandbox')
 
     const detailsCount = (pricingHtml.match(/<details[\s>]/g) ?? []).length
     expect(detailsCount).toBe(PRICING_FAQ.length)

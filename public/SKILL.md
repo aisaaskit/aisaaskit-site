@@ -1,13 +1,13 @@
 ---
 name: aisaaskit
-description: Discover opportunities via Karpathy Wiki, scaffold a React 19 + Vite 6 + Tailwind CSS v4 + Hono app, wire Hybrid Credits FinOps + Stripe/Paddle commerce + RFC 8058 lifecycle email + approval-gated agents, verify contracts, run 2026 GEO & Playwright QA, and evolve workflows with aisaaskit v0.3.41 and AISaaS Console.
+description: Discover opportunities via Karpathy Wiki, scaffold a React 19 + Vite 6 + Tailwind CSS v4 + Hono app, wire Hybrid Credits FinOps + Stripe/Paddle/Polar.sh/Creem commerce + Google/GitHub OAuth + RFC 8058 lifecycle email + approval-gated agents, verify contracts, run 2026 GEO & local Playwright QA, and evolve workflows with aisaaskit v0.3.44 and AISaaS Console.
 ---
 
-# AISaaS Kit for coding agents (v0.3.41)
+# AISaaS Kit for coding agents (v0.3.44)
 
 Use Node.js 24, npm, pnpm and Git. Run one command per line — never chain multiple commands onto a single line. Inspect JSON `ok`, `status`, `verdict` and `error.exit_code` (`0..9`) after each step. Stop immediately on any error, failed gate or inconclusive verdict.
 
-Generated apps (`tool-first`, `tool-first --minimal`, `game-portal`) use a unified **React 19 + TypeScript + Vite 6 + Tailwind CSS v4 + shadcn-style UI primitives + Hono** stack with Worker edge SEO/GEO meta & JSON-LD injection, `@aisaaskit/kit/commerce` (Stripe + Paddle checkout/webhooks/portal, Email Magic Link/OTP + Google OAuth, `?via=` affiliate attribution), `@aisaaskit/kit/credits` (2-phase `reserve/commit/release`, FIFO expiring grants + permanent top-up packs, 14-day `introCredits`), `@aisaaskit/kit/email` (RFC 8058 one-click unsubscribe, CAN-SPAM templates & 4 lifecycle drip sequences), zero-flash `<AuthProvider>`, native React `<AgentChat />`, and server-issued `HttpOnly` `aisaas_agent_sid` cookies for `/api/agent/*`.
+Generated apps (`tool-first`, `tool-first --minimal`, `game-portal`) use a unified **React 19 + TypeScript + Vite 6 + Tailwind CSS v4 + shadcn-style UI primitives + Hono** stack with Worker edge SEO/GEO meta & JSON-LD injection, `@aisaaskit/kit/commerce` (Stripe, Paddle, Polar.sh & Creem checkout/webhooks/portal, Email Magic Link/OTP + Google & GitHub OAuth, `?via=` affiliate attribution), `@aisaaskit/kit/credits` (2-phase `reserve/commit/release`, FIFO expiring grants + permanent top-up packs, 14-day `introCredits`), `@aisaaskit/kit/email` (RFC 8058 one-click unsubscribe, CAN-SPAM templates & 4 lifecycle drip sequences), zero-flash `<AuthProvider>`, native React `<AgentChat />`, and server-issued `HttpOnly` `aisaas_agent_sid` cookies for `/api/agent/*`.
 
 ## 0. Install, equip all 14 pure `aisaaskit-*` skills & discover contracts progressively
 
@@ -43,7 +43,7 @@ Query and curate the Karpathy LLM Opportunity Wiki (`aisaaskit wiki index/read/w
 
 ## 2. Scaffold locally & capture baseline
 
-Confirm the project name and choose an unused directory. Use `--minimal` to omit demo commerce and database bindings, `--with extractors` for `@aisaaskit/extractors` (`v0.1.1`) media/web extraction, or `--template game-portal` for HTML5 portals.
+Confirm the project name and choose an unused directory. Use `--minimal` to omit demo commerce and database bindings, `--with extractors` for `@aisaaskit/extractors` (`v0.1.2`) media/web extraction, or `--template game-portal` for HTML5 portals.
 
 ```sh
 aisaaskit project init my-app --template tool-first --minimal --json
@@ -84,13 +84,13 @@ aisaaskit qa walkthrough --serve --browser --routes / --json
 
 `aisaaskit project verify --json` enforces dual-line SDK version governance, managed-module drift checks, `billing.pricing_ladder_monotonic` (top-up `$/credit >=` subscription `$/credit`), `credits.cron_maintenance_wired` and `csp.cloudflare_insights_custom_domain`. Keep credentials, local env files and generated QA screenshots out of Git.
 
-## 5. AISaaS Console, Workspaces, Encrypted Vault & dynamic AI routing
+## 5. AISaaS Console, Workspaces, Encrypted Vault & external setup
 
-Sign in to AISaaS Console at https://console.aisaaskit.app (Vite + React 19 SPA Control Plane) to manage multi-tenant Workspaces (20-permission RBAC × Project/Env Scope), Console Encrypted Vault credentials (`aisaaskit console cred`), native external telemetry collectors (`aisaaskit console collector`), `/ai` Model Gateways & Capabilities Registry, R2 artifacts, LoopLogs and Growth Ops. `aisaaskit login` mints revocable per-device `aisaas_usr_...` OAuth tokens:
+Sign in to AISaaS Console at https://console.aisaaskit.app (Vite + React 19 SPA Control Plane) to manage multi-tenant Workspaces (20-permission RBAC × Project/Env Scope), 1P `/e` conversion funnels, 4-layer AI cost ledger, Rubric v5 SEO/GEO static patrols, BYO Runner ticket dispatch, Console Encrypted Vault credentials (`aisaaskit console cred`), native external telemetry collectors (`aisaaskit console collector`), `/ai` Model Gateways & Capabilities Registry, R2 artifacts, LoopLogs and Growth Ops. Run `aisaaskit login` (without `--env sandbox` so the default production Console profile is stored cleanly) to mint a revocable per-device `aisaas_usr_...` OAuth token:
 
 ```sh
-aisaaskit login --env sandbox
-aisaaskit whoami --env sandbox --json
+aisaaskit login
+aisaaskit whoami --json
 aisaaskit workspace list --json
 aisaaskit console status --json
 aisaaskit ai gateways list --json
@@ -100,6 +100,12 @@ aisaaskit ai sandbox costs --project my-app --env production --json
 aisaaskit console cred list --env production --json
 aisaaskit console collector list --env production --json
 ```
+
+External Day-0 → Day-1 setup checklist (https://aisaaskit.app/docs#external-setup):
+1. Mint `AISAAS_DASHBOARD_TOKEN` in Console and bind via `wrangler secret put AISAAS_DASHBOARD_TOKEN --env production`.
+2. Authenticate Cloudflare (`npx wrangler login`), provision D1/R2 (`aisaaskit project env provision --env sandbox --json`) and run migrations (`aisaaskit project db migrate --env sandbox --json`).
+3. Configure payment secrets (Paddle, Stripe, Polar.sh, or Creem) via `wrangler secret put` and point your provider webhook to `https://your-app.com/api/billing/webhook`.
+4. After reviewed production deploy, optionally install `@aisaaskit/plugin-patrol` on your own host as a self-hosted BYO Patrol Runner to execute Console QA and repair tickets.
 
 ## 6. Reviewed sandbox release & failure triage
 

@@ -114,7 +114,7 @@ export function DocsEvalsPage() {
       </p>
       <Code
         code={
-          'aisaaskit login --env sandbox\naisaaskit project env provision --env sandbox --dry-run --json\naisaaskit project db migrate --env sandbox --dry-run --json'
+          'aisaaskit login\naisaaskit project env provision --env sandbox --dry-run --json\naisaaskit project db migrate --env sandbox --dry-run --json'
         }
       />
       <p>

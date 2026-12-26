@@ -3420,6 +3420,8 @@ footer .footer-grid {
   color: #f4f4f5;
 }
 .audit-monitor-cta > div:first-child {
+  flex: 1 1 320px;
+  min-width: 0;
   max-width: 680px;
 }
 .audit-monitor-cta .kicker {
@@ -3429,6 +3431,7 @@ footer .footer-grid {
   color: #ffffff;
   font-size: clamp(21px, 2.1vw, 27px);
   margin: 8px 0 8px;
+  overflow-wrap: anywhere;
 }
 .audit-monitor-cta p {
   color: #a1a1aa;
@@ -3438,11 +3441,18 @@ footer .footer-grid {
 .audit-monitor-cta p strong {
   color: #ffffff;
 }
+.audit-monitor-cta code {
+  background: #18181b;
+  color: #e4e4e7;
+  border-color: #3f3f46;
+}
 .audit-monitor-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  flex-shrink: 0;
+  flex: 0 1 auto;
+  max-width: 100%;
+  min-width: 0;
 }
 .audit-monitor-actions .button:not(.blue) {
   background: #18181b;
