@@ -55,7 +55,7 @@ const CLOUD_TIERS: readonly CloudTier[] = [
       '250 workspace-wide Patrol & GEO credits/mo (1 cr = 4-engine GEO prompt sweep; 2 cr = cloud Playwright desktop + mobile patrol)',
       '4-layer AI unit economics (LLM + sandbox + edge vs. Stripe/Paddle revenue) & negative-margin alerts',
       'Monitor any public URL (Next.js, Vercel, Lovable, Cloudflare) with scheduled SSR/GEO drift alerts',
-      'Console Encrypted Vault (growth cred), Lifecycle Email & GEO Citation Outreach attribution',
+      'Console Encrypted Vault (console cred), Lifecycle Email & GEO Citation Outreach attribution',
       'Overages draw seamlessly from $10 / 250 cr permanent top-up packs (never expire)',
     ],
   },

@@ -68,14 +68,14 @@ aisaaskit qa smoke --env sandbox --sitemap --json`,
   {
     id: 'routing',
     title: '4. Configure dynamic AI routing, Encrypted Vault & Sandbox policy',
-    skills: 'console.aisaaskit.app · ai gateways, routing, capabilities & growth cred',
+    skills: 'console.aisaaskit.app · ai gateways, routing, capabilities & console cred',
     prompt:
       'Inspect the shared Model Gateway Catalog, registered Skills/MCP/Sandbox policy and Console Encrypted Vault credentials for my-app via aisaaskit. Apply updated routing and capabilities JSON to sandbox (strictly using auth_secret_name and zero plaintext keys) and verify.',
     commands: `aisaaskit ai gateways list --json
 aisaaskit ai routing show --project my-app --env sandbox --json
 aisaaskit ai routing set --project my-app --env sandbox --file routing.json --json
 aisaaskit ai capabilities show --project my-app --env sandbox --json
-aisaaskit growth cred list --env production --json`,
+aisaaskit console cred list --env production --json`,
   },
   {
     id: 'growth',

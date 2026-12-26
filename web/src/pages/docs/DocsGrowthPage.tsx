@@ -175,7 +175,7 @@ aisaaskit growth experiment evaluate --project my-app --env production --json`}
         <code>export_delivery</code>, <code>winback</code>) with Console Encrypted
         Vault Gmail/Resend automation (<code>aisaaskit mail</code>,{' '}
         <code>growth email</code>, <code>growth outreach</code> and{' '}
-        <code>growth cred</code>) to activate signups and earn authoritative AI
+        <code>console cred</code>) to activate signups and earn authoritative AI
         search citations without exposing plaintext API keys to agent shells.
       </p>
       <Code
@@ -187,7 +187,7 @@ aisaaskit growth outreach targets --project my-app --env production --json
 aisaaskit growth outreach draft --project my-app --angle geo_citation --target-url https://directory.example --json
 aisaaskit growth outreach status --project my-app --sync-replies --json
 aisaaskit mail profile --json
-aisaaskit growth cred list --env production --json
+aisaaskit console cred list --env production --json
 aisaaskit growth distribution sync-prs --project my-app --env production --json`}
       />
 

@@ -86,7 +86,7 @@ aisaaskit qa walkthrough --serve --browser --routes / --json
 
 ## 5. AISaaS Console, Workspaces, Encrypted Vault & dynamic AI routing
 
-Sign in to AISaaS Console at https://console.aisaaskit.app (Vite + React 19 SPA Control Plane) to manage multi-tenant Workspaces (20-permission RBAC × Project/Env Scope), Console Encrypted Vault credentials (`aisaaskit growth cred`), `/ai` Model Gateways & Capabilities Registry, R2 artifacts, LoopLogs and Growth Ops. `aisaaskit login` mints revocable per-device `aisaas_usr_...` OAuth tokens:
+Sign in to AISaaS Console at https://console.aisaaskit.app (Vite + React 19 SPA Control Plane) to manage multi-tenant Workspaces (20-permission RBAC × Project/Env Scope), Console Encrypted Vault credentials (`aisaaskit console cred`), `/ai` Model Gateways & Capabilities Registry, R2 artifacts, LoopLogs and Growth Ops. `aisaaskit login` mints revocable per-device `aisaas_usr_...` OAuth tokens:
 
 ```sh
 aisaaskit login --env sandbox
@@ -97,7 +97,7 @@ aisaaskit ai gateways list --json
 aisaaskit ai routing show --project my-app --env sandbox --json
 aisaaskit ai capabilities show --project my-app --env sandbox --json
 aisaaskit ai sandbox costs --project my-app --env production --json
-aisaaskit growth cred list --env production --json
+aisaaskit console cred list --env production --json
 ```
 
 ## 6. Reviewed sandbox release & failure triage

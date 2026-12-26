@@ -210,7 +210,7 @@ describe('published contracts', () => {
     expect(skillDoc).toContain('@aisaaskit/kit/commerce')
     expect(skillDoc).toContain('@aisaaskit/kit/email')
     expect(skillDoc).toContain('aisaaskit wiki query')
-    expect(skillDoc).toContain('aisaaskit growth cred')
+    expect(skillDoc).toContain('aisaaskit console cred')
     expect(skillDoc).toContain('aisaaskit ai capabilities show')
     expect(skillDoc).toContain('aisaaskit ai sandbox costs')
     expect(skillDoc).toContain('aisaaskit schema env.diff --compact --json')
@@ -1072,7 +1072,7 @@ describe('published contracts', () => {
     expect(cliHtml).toContain('growth keyword-expand')
     expect(cliHtml).toContain('growth seo-matrix')
     expect(cliHtml).toContain('growth geo-evolve')
-    expect(cliHtml).toContain('growth cred')
+    expect(cliHtml).toContain('console cred')
     expect(cliHtml).toContain('aisaaskit mail')
 
     const pkgHtml = renderRoute('/packages').html

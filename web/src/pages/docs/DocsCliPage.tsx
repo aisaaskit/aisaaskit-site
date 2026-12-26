@@ -89,7 +89,7 @@ export function DocsCliPage() {
         eyebrow={`Short answer · Agent-first CLI v${version}`}
         heading="Structured JSON CLI with FinOps, Wiki, 2026 GEO & Playwright QA"
         leadLabel="Short answer:"
-        summary="The aisaaskit CLI exposes 18 command domains with progressive schema discovery (schema --json), deterministic exit codes 0..9, zero-install 15-rule GEO/SSR auditing (npx aisaaskit qa seo --url https://your-app.com), Miniflare Hybrid Credits & Paddle/Stripe billing E2E checks (qa billing, qa pricing-parity), Karpathy Opportunity Wiki (wiki + wiki eval), Console Encrypted Vault execution (growth cred), lifecycle email/outreach (mail, growth email, growth outreach) and headless Playwright walkthroughs."
+        summary="The aisaaskit CLI exposes 18 command domains with progressive schema discovery (schema --json), deterministic exit codes 0..9, zero-install 15-rule GEO/SSR auditing (npx aisaaskit qa seo --url https://your-app.com), Miniflare Hybrid Credits & Paddle/Stripe billing E2E checks (qa billing, qa pricing-parity), Karpathy Opportunity Wiki (wiki + wiki eval), Console Encrypted Vault execution (console cred), lifecycle email/outreach (mail, growth email, growth outreach) and headless Playwright walkthroughs."
       />
       <h2>Discover a command or run a 10-second live URL audit</h2>
       <p>
@@ -176,7 +176,7 @@ export function DocsCliPage() {
             Karpathy Opportunity Wiki, Encrypted Vault &amp; 2026 GEO Matrix:
           </strong>{' '}
           Adds <code>aisaaskit wiki</code> (+ <code>wiki eval</code> Train/Holdout
-          judge benchmarks), <code>aisaaskit growth cred</code> (zero-plaintext
+          judge benchmarks), <code>aisaaskit console cred</code> (zero-plaintext
           Console Encrypted Vault credential injection),{' '}
           <code>growth keyword-expand</code> (anti-cannibalization keyword
           clustering), <code>growth seo-matrix</code> (joint GSC/Bing/OpenSEO + live
@@ -198,7 +198,7 @@ export function DocsCliPage() {
       </ul>
       <Code
         code={
-          'aisaaskit qa billing --dir . --json\naisaaskit qa pricing-parity --project my-app --json\naisaaskit growth keyword-expand --project my-app --env production --json\naisaaskit growth seo-matrix --project my-app --env production --json\naisaaskit growth geo-evolve --project my-app --env production --dry-run --json\naisaaskit growth cred list --env production --json\naisaaskit mail profile --json'
+          'aisaaskit qa billing --dir . --json\naisaaskit qa pricing-parity --project my-app --json\naisaaskit growth keyword-expand --project my-app --env production --json\naisaaskit growth seo-matrix --project my-app --env production --json\naisaaskit growth geo-evolve --project my-app --env production --dry-run --json\naisaaskit console cred list --env production --json\naisaaskit mail profile --json'
         }
       />
 
@@ -228,8 +228,8 @@ export function DocsCliPage() {
             'aisaaskit next --json\naisaaskit discover brief "invoice extractor" --json\naisaaskit wiki query "invoice extractor" --json\naisaaskit wiki eval runs --limit 5 --json\naisaaskit project init my-app --template tool-first --json\naisaaskit project upgrade --dry-run --json\naisaaskit project verify --json\naisaaskit doctor --json',
           ],
           [
-            'AISaaS Console, Workspaces & Encrypted Vault (console, workspace, growth cred)',
-            'aisaaskit login --env sandbox\naisaaskit whoami --env sandbox --json\naisaaskit workspace list --json\naisaaskit console status --json\naisaaskit console policy show --json\naisaaskit growth cred list --env production --json\naisaaskit logout --env sandbox',
+            'AISaaS Console, Workspaces & Encrypted Vault (console, workspace, console cred)',
+            'aisaaskit login --env sandbox\naisaaskit whoami --env sandbox --json\naisaaskit workspace list --json\naisaaskit console status --json\naisaaskit console policy show --json\naisaaskit console cred list --env production --json\naisaaskit logout --env sandbox',
           ],
           [
             'Environment, database, delivery, FinOps & QA (env, db, deploy, qa)',
