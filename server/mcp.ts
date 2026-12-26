@@ -3,7 +3,7 @@ import {
   createHonoMcpRoute,
   renderMcpServerCard,
   type McpServerConfig,
-} from '@aisaaskit/kit/mcp-server'
+} from '@aisaaskit/agent/mcp-server'
 import {
   forwardEventsToDashboard,
   type ServiceBindingFetcher,

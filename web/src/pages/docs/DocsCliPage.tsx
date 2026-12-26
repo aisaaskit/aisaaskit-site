@@ -1,5 +1,5 @@
 import React from 'react'
-import { EXIT_CODES } from '@aisaaskit/core/contracts'
+import { EXIT_CODES } from '@aisaaskit/contracts'
 import { AnswerCard } from '../../components/AnswerCard.js'
 import { Code } from '../../components/Code.js'
 import { ComparisonTable } from '../../components/ComparisonTable.js'

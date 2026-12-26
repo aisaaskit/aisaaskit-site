@@ -1,9 +1,9 @@
 ---
 name: aisaaskit
-description: Discover opportunities via Karpathy Wiki, scaffold a React 19 + Vite 6 + Tailwind CSS v4 + Hono app, wire Hybrid Credits FinOps + Stripe/Paddle/Polar.sh/Creem commerce + Google/GitHub OAuth + RFC 8058 lifecycle email + approval-gated agents, verify contracts, run 2026 GEO & local Playwright QA, and evolve workflows with aisaaskit v0.3.44 and AISaaS Console.
+description: Discover opportunities via Karpathy Wiki, scaffold a React 19 + Vite 6 + Tailwind CSS v4 + Hono app, wire Hybrid Credits FinOps + Stripe/Paddle/Polar.sh/Creem commerce + Google/GitHub OAuth + RFC 8058 lifecycle email + approval-gated agents, verify contracts, run 2026 GEO & local Playwright QA, and evolve workflows with aisaaskit v0.4.0 and AISaaS Console.
 ---
 
-# AISaaS Kit for coding agents (v0.3.44)
+# AISaaS Kit for coding agents (v0.4.0)
 
 Use Node.js 24, npm, pnpm and Git. Run one command per line — never chain multiple commands onto a single line. Inspect JSON `ok`, `status`, `verdict` and `error.exit_code` (`0..9`) after each step. Stop immediately on any error, failed gate or inconclusive verdict.
 
@@ -43,7 +43,7 @@ Query and curate the Karpathy LLM Opportunity Wiki (`aisaaskit wiki index/read/w
 
 ## 2. Scaffold locally & capture baseline
 
-Confirm the project name and choose an unused directory. Use `--minimal` to omit demo commerce and database bindings, `--with extractors` for `@aisaaskit/extractors` (`v0.1.2`) media/web extraction, or `--template game-portal` for HTML5 portals.
+Confirm the project name and choose an unused directory. Use `--minimal` to omit demo commerce and database bindings, `--with extractors` for `@aisaaskit/extractors` (`v0.4.0`) media/web extraction, or `--template game-portal` for HTML5 portals.
 
 ```sh
 aisaaskit project init my-app --template tool-first --minimal --json

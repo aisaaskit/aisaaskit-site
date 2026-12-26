@@ -8,12 +8,18 @@ importers:
 
   .:
     dependencies:
+      '@aisaaskit/agent':
+        specifier: ^0.4.0
+        version: 0.4.0
+      '@aisaaskit/contracts':
+        specifier: ^0.4.0
+        version: 0.4.0
       '@aisaaskit/core':
-        specifier: ^0.3.33
-        version: 0.3.33
+        specifier: ^0.4.0
+        version: 0.4.0
       '@aisaaskit/kit':
-        specifier: ^0.3.33
-        version: 0.3.33
+        specifier: ^0.4.0
+        version: 0.4.0
       '@fontsource-variable/inter':
         specifier: ^5.3.2
         version: 5.3.2
@@ -78,11 +84,17 @@ importers:
 
 packages:
 
-  '@aisaaskit/core@0.3.33':
-    resolution: {integrity: sha512-cw5gknHL9T86AC43QOd70OstrXSMEYB9kgPQz28ZpVyY18clYTE1a/vOPhimpeDU7MfPfTAD1CqC1/IgJ4DFVA==}
+  '@aisaaskit/agent@0.4.0':
+    resolution: {integrity: sha512-AkMPLY/fQSTYEEZiR+1I6BtQY1coSQQu6kTuKENnViQpxM+s9z+a5wN4P00zup8CgoeaLLVP7FKy1Tg5leR45A==}
 
-  '@aisaaskit/kit@0.3.33':
-    resolution: {integrity: sha512-C8L2sIZP9aQY2uSYKej2Qf4e0A82KDdbPj8g5XaPowo5ojvVpq/0wrZpk3U6qe66OBpYYMcFQEpruaHQewjwiQ==}
+  '@aisaaskit/contracts@0.4.0':
+    resolution: {integrity: sha512-vNxuLPP/hdEPkb8Bgl3ZivUH0GP2YaNf77GLj6Fqumf0wD3np321CaqvOC2R9U6lBfbf6iyY6Z+J19ZymnjDuw==}
+
+  '@aisaaskit/core@0.4.0':
+    resolution: {integrity: sha512-ZjD/UrUqOy+K1ZlQVdGCXFVy/ft7iZIN1VeY5NxSIq7tOhpWFZqVvBS1SFDWehY6+FMydRaMOjzirqq71J2/kw==}
+
+  '@aisaaskit/kit@0.4.0':
+    resolution: {integrity: sha512-SRm5hjDZgUwnARHlThtTRAitBviRVlDw+aU5P4Kb/5qbYw6vX+pS1sCvGMhq61jv1FMr1qFry0GVjf95SDQDZQ==}
 
   '@axe-core/playwright@4.14.1':
     resolution: {integrity: sha512-cSN1ijrWLnlOof22sPN4RtWGSoPpt7GzOVyOKomyhnPsy1fPNoRdBiJAUziuCRs8KoK50kKufiMUFt7itAuwOg==}
@@ -1746,13 +1758,24 @@ packages:
 
 snapshots:
 
-  '@aisaaskit/core@0.3.33':
+  '@aisaaskit/agent@0.4.0':
+    dependencies:
+      '@aisaaskit/core': 0.4.0
+      '@aisaaskit/kit': 0.4.0
+      zod: 3.25.76
+
+  '@aisaaskit/contracts@0.4.0':
+    dependencies:
+      '@aisaaskit/core': 0.4.0
+      zod: 3.25.76
+
+  '@aisaaskit/core@0.4.0':
     dependencies:
       zod: 3.25.76
 
-  '@aisaaskit/kit@0.3.33':
+  '@aisaaskit/kit@0.4.0':
     dependencies:
-      '@aisaaskit/core': 0.3.33
+      '@aisaaskit/core': 0.4.0
       zod: 3.25.76
 
   '@axe-core/playwright@4.14.1(playwright-core@1.63.0)':

@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 import type { ServiceBindingFetcher } from '@aisaaskit/kit/analytics'
-import { renderMcpRegistryAuth } from '@aisaaskit/kit/mcp-server'
+import { renderMcpRegistryAuth } from '@aisaaskit/agent/mcp-server'
 import { createTrackingRoutes, handleCollectEvents } from '@aisaaskit/kit/tracking'
 import {
   hasQaOrInternalPathParam,

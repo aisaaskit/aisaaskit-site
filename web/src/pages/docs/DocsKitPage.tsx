@@ -445,15 +445,15 @@ aisaaskit project verify --json`}
           </dd>
         </div>
         <div>
-          <dt>Worker edge SEO/GEO injection &amp; @aisaaskit/extractors v0.1.2</dt>
+          <dt>Worker edge SEO/GEO injection &amp; @aisaaskit/extractors v{version}</dt>
           <dd>
             Build-time React SSR prerendering and Hono edge middleware emit
             canonical tags, Open Graph metadata and JSON-LD (
             <code>buildFaqPageJsonLd</code>, <code>buildPageHeadMeta</code>,{' '}
             <code>renderPageHeadHtml</code>) before the first byte reaches AI
             crawlers. Pass <code>--with extractors</code> (or install{' '}
-            <code>@aisaaskit/extractors@0.1.2</code>) to ingest video, transcripts,
-            social comments and web pages.
+            <code>@aisaaskit/extractors@{version}</code>) to ingest video,
+            transcripts, social comments and web pages.
           </dd>
         </div>
       </dl>

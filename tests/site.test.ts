@@ -28,7 +28,7 @@ import { DOCS_KIT_FAQ } from '../web/src/pages/docs/DocsKitPage'
 import { DOCS_WORKFLOWS_FAQ } from '../web/src/pages/docs/DocsWorkflowsPage'
 import { PRERENDER_ROUTES, ROUTE_META, renderRouteHeadHtml } from '../web/src/lib/seo'
 import { buildFaqPageJsonLd, extractJsonLdBlocks } from '@aisaaskit/kit/seo'
-import { EXIT_CODES } from '@aisaaskit/core/contracts'
+import { EXIT_CODES } from '@aisaaskit/contracts'
 
 describe('CLI builder', () => {
   it('preserves the quickstart verbatim and avoids shell && chaining', () => {
@@ -124,7 +124,7 @@ describe('CLI builder', () => {
 })
 describe('published contracts', () => {
   it('uses the public package set and exit codes', () => {
-    expect(version).toBe('0.3.44')
+    expect(version).toBe('0.4.0')
     for (const name of ['core', 'kit']) {
       const installed = JSON.parse(
         readFileSync(
@@ -132,17 +132,19 @@ describe('published contracts', () => {
           'utf8',
         ),
       )
-      expect(installed.version).toMatch(/^0\.3\.\d+$/)
+      expect(installed.version).toMatch(/^0\.4\.\d+$/)
     }
     const names = packages.map((p) => p.metric)
-    expect(names).toHaveLength(8)
+    expect(names).toHaveLength(10)
     expect(names).toContain('aisaaskit')
     expect(names).toContain('create-aisaaskit')
     expect(names).toContain('@aisaaskit/cli')
+    expect(names).toContain('@aisaaskit/contracts')
+    expect(names).toContain('@aisaaskit/agent')
     expect(names).toContain('@aisaaskit/plugin-patrol')
     expect(
       packages.find((p) => p.metric === '@aisaaskit/extractors')?.version,
-    ).toBe('0.1.2')
+    ).toBe('0.4.0')
     expect(skills).toHaveLength(14)
     expect(skills.map(([name]) => name)).toEqual([
       'aisaaskit-project-lifecycle',
@@ -184,7 +186,8 @@ describe('published contracts', () => {
     expect(skillDoc).toContain('aisaaskit project init')
     expect(skillDoc).toContain('aisaaskit ai eval run --json')
     expect(skillDoc).toContain('--project my-app')
-    expect(skillDoc).toContain('v0.3.44')
+    expect(skillDoc).toContain('v0.4.0')
+    expect(skillDoc).not.toContain('v0.3.44')
     expect(skillDoc).not.toContain('v0.3.33')
     expect(skillDoc).not.toContain('aisaaskit login --env sandbox')
     expect(skillDoc).toContain('aisaaskit login')
@@ -235,7 +238,8 @@ describe('published contracts', () => {
     expect(skillDoc).not.toContain('--only aisaas-dev')
     expect(skillDoc).not.toMatch(/```sh[\s\S]*?&&[\s\S]*?```/)
     const llmsDoc = readFileSync('public/llms.txt', 'utf8')
-    expect(llmsDoc).toContain('v0.3.44')
+    expect(llmsDoc).toContain('v0.4.0')
+    expect(llmsDoc).not.toContain('v0.3.44')
     expect(llmsDoc).not.toContain('v0.3.33')
     expect(llmsDoc).not.toContain('github.com/aisaaskit/aisaas')
     expect(llmsDoc).toContain('https://github.com/aisaaskit/kit')
@@ -248,7 +252,7 @@ describe('published contracts', () => {
     expect(llmsDoc).toContain('console cred')
     expect(llmsDoc).toContain('console collector')
     expect(llmsDoc).toContain('@aisaaskit/extractors')
-    expect(llmsDoc).toContain('v0.1.2')
+    expect(llmsDoc).toContain('@aisaaskit/contracts')
     expect(llmsDoc).toContain('@aisaaskit/kit/credits')
     expect(llmsDoc).toContain('@aisaaskit/kit/commerce')
     expect(llmsDoc).toContain('@aisaaskit/kit/email')
@@ -292,8 +296,8 @@ describe('published contracts', () => {
     expect(readmeDoc).toContain('https://github.com/aisaaskit/kit')
     expect(agentsDoc).not.toMatch(/astro/i)
     expect(agentsDoc).not.toContain('convee')
-    expect(lockDoc).toContain('cli_version: 0.3.44')
-    expect(lockDoc).toContain('sdk_version: 0.3.44')
+    expect(lockDoc).toContain('cli_version: 0.4.0')
+    expect(lockDoc).toContain('sdk_version: 0.4.0')
   })
   it('keeps FAQ markup in sync', () => {
     expect(faq.length).toBeGreaterThanOrEqual(8)
@@ -537,7 +541,7 @@ describe('published contracts', () => {
       )
       expect(
         await (await app.request('/api/health', {}, env)).json(),
-      ).toMatchObject({ ok: true, env: ENVIRONMENT, version: '0.3.44' })
+      ).toMatchObject({ ok: true, env: ENVIRONMENT, version: '0.4.0' })
     },
   )
 
@@ -746,7 +750,7 @@ describe('published contracts', () => {
       tools?: Array<{ name: string }>
     }
     expect(card.serverInfo?.name ?? card.name).toBe('aisaaskit-docs')
-    expect(card.serverInfo?.version ?? card.version).toBe('0.3.44')
+    expect(card.serverInfo?.version ?? card.version).toBe('0.4.0')
 
     const initRes = await app.request(
       'https://aisaaskit.app/mcp',
@@ -774,7 +778,7 @@ describe('published contracts', () => {
       result: { serverInfo: { name: string; version: string } }
     }
     expect(initJson.result.serverInfo.name).toBe('aisaaskit-docs')
-    expect(initJson.result.serverInfo.version).toBe('0.3.44')
+    expect(initJson.result.serverInfo.version).toBe('0.4.0')
 
     const pkgCallRes = await app.request(
       'https://aisaaskit.app/mcp',
@@ -804,7 +808,7 @@ describe('published contracts', () => {
         }
       }
     }
-    expect(pkgCallJson.result.structuredContent.version).toBe('0.3.44')
+    expect(pkgCallJson.result.structuredContent.version).toBe('0.4.0')
     expect(pkgCallJson.result.structuredContent.skills).toHaveLength(14)
 
     const searchCallRes = await app.request(
@@ -979,6 +983,7 @@ describe('published contracts', () => {
       expect(html, `${route} no stale --only aisaas-dev`).not.toContain(
         '--only aisaas-dev',
       )
+      expect(html, `${route} no stale v0.3.44`).not.toContain('0.3.44')
       expect(html, `${route} no stale v0.3.33`).not.toContain('v0.3.33')
       expect(html, `${route} no stale growth cred`).not.toContain('growth cred')
       expect(html, `${route} no stale growth collector`).not.toContain('growth collector')

@@ -16,7 +16,7 @@ export const PACKAGES_FAQ: readonly FaqItem[] = [
   {
     question: 'Are the AISaaS Kit npm packages and cloudflare-saas-starter-lite MIT licensed?',
     answer:
-      'Yes. All eight core MIT packages — aisaaskit, create-aisaaskit, @aisaaskit/cli, @aisaaskit/kit, @aisaaskit/core, @aisaaskit/sandbox-runner, @aisaaskit/plugin-patrol and @aisaaskit/extractors — plus all 14 pure aisaaskit-* L0–L2 skills and the companion https://github.com/aisaaskit/cloudflare-saas-starter-lite repository are MIT open-source with zero revenue share.',
+      'Yes. All ten core MIT packages — aisaaskit, create-aisaaskit, @aisaaskit/cli, @aisaaskit/kit, @aisaaskit/core, @aisaaskit/contracts, @aisaaskit/agent, @aisaaskit/sandbox-runner, @aisaaskit/plugin-patrol and @aisaaskit/extractors — plus all 14 pure aisaaskit-* L0–L2 skills and the companion https://github.com/aisaaskit/cloudflare-saas-starter-lite repository are MIT open-source with zero revenue share.',
   },
 ]
 
@@ -47,7 +47,7 @@ export function PackagesPage() {
           eyebrow={`Short answer · MIT TypeScript SDK v${version}`}
           heading="Modular TypeScript SDK & CLI for Cloudflare Workers AI SaaS"
           leadLabel="Short answer:"
-          summary="AISaaS Kit publishes eight MIT npm packages — aisaaskit (CLI), create-aisaaskit, @aisaaskit/cli, @aisaaskit/kit (Workers + D1/R2 runtime, Stripe/Paddle/Polar.sh/Creem commerce, Google & GitHub OAuth, Hybrid Credits, AI cost guardrails, RFC 8058 email, Agent v2 & edge SEO), @aisaaskit/core (contracts & exit codes 0..9), @aisaaskit/sandbox-runner, @aisaaskit/plugin-patrol (BYO Patrol Runner daemon) and @aisaaskit/extractors — alongside github.com/aisaaskit/kit, the companion MIT starter cloudflare-saas-starter-lite and 14 pure aisaaskit-* L0–L2 coding-agent skills."
+          summary="AISaaS Kit publishes ten core MIT npm packages — aisaaskit (CLI), create-aisaaskit, @aisaaskit/cli, @aisaaskit/kit (Workers + D1/R2 runtime, Stripe/Paddle/Polar.sh/Creem commerce, Google & GitHub OAuth, Hybrid Credits, AI cost guardrails, RFC 8058 email & edge SEO), @aisaaskit/core (schema types), @aisaaskit/contracts (CLI/Console/LoopLog schemas & exit codes 0..9), @aisaaskit/agent (Protocol v2 agents, evals, sandboxes & Hosted MCP), @aisaaskit/sandbox-runner, @aisaaskit/plugin-patrol (BYO Patrol Runner daemon) and @aisaaskit/extractors — alongside github.com/aisaaskit/kit, the companion MIT starter cloudflare-saas-starter-lite and 14 pure aisaaskit-* L0–L2 coding-agent skills."
         />
         <p className="sources">
           Direct registry &amp; source links ·{' '}

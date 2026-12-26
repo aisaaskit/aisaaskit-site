@@ -13,7 +13,7 @@ export interface RelatedLinkItem {
   description: string
 }
 
-export const version = '0.3.44'
+export const version = '0.4.0'
 
 export const packages: ComparisonRow[] = [
   [
@@ -42,6 +42,16 @@ export const packages: ComparisonRow[] = [
     'Share schema types, CLI contracts and deterministic exit codes 0..9.',
   ],
   [
+    '@aisaaskit/contracts',
+    version,
+    'Typed Zod contracts for CLI, Console dashboard API, LoopLogs, orchestration and version policy.',
+  ],
+  [
+    '@aisaaskit/agent',
+    version,
+    'Protocol v2 approval-gated agents, evals, lazy E2B/Cloudflare sandboxes, WorkspaceFS and Hosted MCP server/client.',
+  ],
+  [
     '@aisaaskit/sandbox-runner',
     version,
     'Host the isolated HTTP shell execution and file service on a Linux machine.',
@@ -53,7 +63,7 @@ export const packages: ComparisonRow[] = [
   ],
   [
     '@aisaaskit/extractors',
-    '0.1.2',
+    version,
     'Extract video, transcripts, social comments and web pages for structured AI analysis.',
   ],
 ].map(([metric, version, purpose]) => ({
@@ -82,7 +92,7 @@ export const links: RelatedLinkItem[] = [
     'Growth & evolution',
     '4-layer FinOps, lifecycle email/outreach, Opportunity Wiki, 2026 GEO matrix and L1–L4 loops.',
   ],
-  ['/packages', 'Packages', 'Browse 8 MIT npm modules and 14 pure aisaaskit-* skills.'],
+  ['/packages', 'Packages', 'Browse 10 MIT npm modules and 14 pure aisaaskit-* skills.'],
   ['/playground', 'Playground', 'Configure an agent in your browser.'],
   [
     '/pricing',

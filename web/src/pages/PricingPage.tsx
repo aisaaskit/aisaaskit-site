@@ -88,7 +88,7 @@ const BLUEPRINTS = [
   [
     'All-3 Blueprints Bundle (Save $148)',
     '$299 · one-time (tax included)',
-    'Full access to all 3 production vertical repositories inside private github.com/aisaaskit/blueprints — Compliance Scanner + Video/Transcript MCP + Agent Workbench with lazySandbox & lifetime v0.3.x updates. Private GitHub access granted by our team within 24h of checkout.',
+    'Full access to all 3 production vertical repositories inside private github.com/aisaaskit/blueprints — Compliance Scanner + Video/Transcript MCP + Agent Workbench with lazySandbox & lifetime v0.4.x updates. Private GitHub access granted by our team within 24h of checkout.',
   ],
 ] as const
 
