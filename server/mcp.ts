@@ -55,7 +55,7 @@ const CAPABILITY_INDEX = [
     title: 'Open-Core SDK ($0 forever) & AISaaS Console Cloud Pricing',
     url: 'https://aisaaskit.app/pricing',
     summary:
-      'MIT Open-Core SDK, CLI & 14 skills ($0 forever) plus Console Cloud tiers: Hobby ($0/mo, 2 apps, 50k events), Pro Indie ($29/mo, 5 apps, 500k events, 4-layer FinOps, daily Playwright QA & weekly 25-prompt GEO — 70% less than standalone GEO tools), Studio Fleet ($99/mo, 25 apps, 5 seats RBAC, autonomous L1 repair PRs, statistical experiments & Karpathy Opportunity Radar), Enterprise/Self-Hosted ($399/mo), Patrol & Eval Credit Packs ($10 / 250 cr, never expire) and Vertical Production Blueprints ($149–$299).',
+      'MIT Open-Core SDK, CLI & 16 pure aisaaskit-* skills ($0 forever) plus Console Cloud tiers: Hobby ($0/mo, 2 apps, 50k events), Pro Indie ($29/mo, 5 apps, 500k events, 4-layer FinOps, daily Playwright QA & weekly 25-prompt GEO — 70% less than standalone GEO tools), Studio Fleet ($99/mo, 25 apps, 5 seats RBAC, autonomous L1 repair PRs, statistical experiments & Karpathy Opportunity Radar), Enterprise/Self-Hosted ($399/mo), Patrol & Eval Credit Packs ($10 / 250 cr, never expire) and Vertical Production Blueprints ($149–$299).',
     kind: 'page' as const,
   },
 ]
@@ -113,16 +113,16 @@ export const aisaaskitMcpConfig: McpServerConfig<McpEnvBindings> = {
   name: 'aisaaskit-docs',
   version,
   title: 'AISaaS Kit Documentation & Scaffolder MCP',
-  description: `Read-only MCP server for searching AISaaS Kit v${version} documentation, Hybrid Credits/Commerce/Email/GEO capabilities, published npm packages, all 14 official skills, and generating verified tool-first agent setup commands.`,
+  description: `Read-only MCP server for searching AISaaS Kit v${version} documentation, Hybrid Credits/Commerce/Email/GEO capabilities, published npm packages, all 16 official L0–L2 aisaaskit-* skills, and generating verified tool-first agent setup commands.`,
   websiteUrl: 'https://aisaaskit.app',
   docsUrl: 'https://aisaaskit.app/docs',
   endpoint: 'https://aisaaskit.app/mcp',
   instructions:
-    'Use search_docs to find CLI/SDK guidance (including Hybrid Credits, Stripe/Paddle commerce, RFC 8058 lifecycle email, Opportunity Wiki, Encrypted Vault, GEO matrix and pricing), list_packages to inspect published npm modules and all 14 official skills, or generate_agent_setup to produce safe one-command-per-line setup scripts.',
+    'Use search_docs to find CLI/SDK guidance (including Hybrid Credits, Stripe/Paddle commerce, RFC 8058 lifecycle email, Opportunity Wiki, Encrypted Vault, GEO matrix, aisaaskit next / meta next and pricing), list_packages to inspect published npm modules and all 16 official L0–L2 aisaaskit-* skills, or generate_agent_setup to produce safe one-command-per-line setup scripts.',
   tools: [
     {
       name: 'search_docs',
-      description: 'Search AISaaS Kit docs pages, commercial capabilities, 14 official skills, pricing and FAQs by keyword.',
+      description: 'Search AISaaS Kit docs pages, commercial capabilities, 16 official L0–L2 skills, pricing and FAQs by keyword.',
       access: 'public',
       inputSchema: {
         type: 'object',
@@ -183,7 +183,7 @@ export const aisaaskitMcpConfig: McpServerConfig<McpEnvBindings> = {
     },
     {
       name: 'list_packages',
-      description: 'List published AISaaS Kit npm packages and all 14 official L1–L4 coding-agent skills.',
+      description: 'List published AISaaS Kit npm packages and all 16 official L0–L2 aisaaskit-* coding-agent skills.',
       access: 'public',
       inputSchema: {
         type: 'object',

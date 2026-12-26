@@ -51,8 +51,9 @@ export function Layout({
               AISaaS Kit
             </a>
             <p>
-              MIT open-core TypeScript SDK, CLI &amp; 14 coding-agent skills for
-              profitable AI SaaS on Cloudflare Workers, D1 and R2.
+              MIT open-core TypeScript SDK, CLI &amp; 16 pure{' '}
+              <code>aisaaskit-*</code> skills for profitable AI SaaS on Cloudflare
+              Workers, D1 and R2.
             </p>
             <a className="footer-mail" href="mailto:support@aisaaskit.app">
               support@aisaaskit.app

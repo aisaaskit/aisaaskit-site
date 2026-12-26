@@ -142,23 +142,26 @@ describe('published contracts', () => {
     expect(
       packages.find((p) => p.metric === '@aisaaskit/extractors')?.version,
     ).toBe('0.1.1')
-    expect(skills).toHaveLength(14)
+    expect(skills).toHaveLength(16)
     expect(skills.map(([name]) => name)).toEqual([
+      'aisaaskit-project-lifecycle',
+      'aisaaskit-platform-evolve',
       'aisaaskit-site-discovery',
       'aisaaskit-dev',
       'aisaaskit-app-walkthrough',
+      'aisaaskit-loop-growth',
       'aisaaskit-intake-triage',
-      'aisaaskit-competitor-research',
-      'aisaaskit-topic-research',
-      'wf-saas-qa-repair',
-      'wf-sdk-cli-qa-repair',
+      'aisaaskit-loop-qa',
+      'aisaaskit-loop-sdk',
+      'aisaaskit-loop-evolve',
       'aisaaskit-ui-craft',
-      'seo-geo-component-guard',
+      'aisaaskit-seo-geo',
+      'aisaaskit-topic-research',
+      'aisaaskit-competitor-research',
       'aisaaskit-game-release',
       'aisaaskit-ml-loop',
-      'wf-saas-growth-conversion',
-      'wf-meta-skill-workflow-evolve',
     ])
+    expect(skills.every(([name]) => name.startsWith('aisaaskit-'))).toBe(true)
     expect(Object.values(EXIT_CODES)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
   })
   it('lists every canonical page once including /docs/workflows, /docs/growth, /pricing and /audit', () => {
@@ -184,6 +187,20 @@ describe('published contracts', () => {
     expect(skillDoc).toContain('--project my-app')
     expect(skillDoc).toContain('v0.3.33')
     expect(skillDoc).toContain('aisaaskit-dev')
+    expect(skillDoc).toContain('aisaaskit-project-lifecycle')
+    expect(skillDoc).toContain('aisaaskit-platform-evolve')
+    expect(skillDoc).toContain('aisaaskit-seo-geo')
+    expect(skillDoc).toContain('aisaaskit-loop-qa')
+    expect(skillDoc).toContain('aisaaskit-loop-sdk')
+    expect(skillDoc).toContain('aisaaskit-loop-growth')
+    expect(skillDoc).toContain('aisaaskit-loop-evolve')
+    expect(skillDoc).toContain('aisaaskit next --json')
+    expect(skillDoc).toContain('aisaaskit meta next --json')
+    expect(skillDoc).not.toContain('seo-geo-component-guard')
+    expect(skillDoc).not.toContain('wf-saas-qa-repair')
+    expect(skillDoc).not.toContain('wf-sdk-cli-qa-repair')
+    expect(skillDoc).not.toContain('wf-saas-growth-conversion')
+    expect(skillDoc).not.toContain('wf-meta-skill-workflow-evolve')
     expect(skillDoc).toContain('@aisaaskit/kit/credits')
     expect(skillDoc).toContain('@aisaaskit/kit/commerce')
     expect(skillDoc).toContain('@aisaaskit/kit/email')
@@ -221,6 +238,18 @@ describe('published contracts', () => {
     expect(llmsDoc).toContain('React 19')
     expect(llmsDoc).not.toContain('Astro UI blocks')
     expect(llmsDoc).not.toContain('AgentChat.astro')
+    expect(llmsDoc).not.toContain('<<<<<<<')
+    expect(llmsDoc).not.toContain('seo-geo-component-guard')
+    expect(llmsDoc).not.toContain('wf-saas-qa-repair')
+    expect(llmsDoc).not.toContain('wf-sdk-cli-qa-repair')
+    expect(llmsDoc).not.toContain('wf-saas-growth-conversion')
+    expect(llmsDoc).not.toContain('wf-meta-skill-workflow-evolve')
+    expect(llmsDoc).toContain('aisaaskit-project-lifecycle')
+    expect(llmsDoc).toContain('aisaaskit-platform-evolve')
+    expect(llmsDoc).toContain('aisaaskit-seo-geo')
+    expect(llmsDoc).toContain('aisaaskit-loop-growth')
+    expect(llmsDoc).toContain('aisaaskit next')
+    expect(llmsDoc).toContain('aisaaskit meta next')
     const readmeDoc = readFileSync('README.md', 'utf8')
     const agentsDoc = readFileSync('AGENTS.md', 'utf8')
     const lockDoc = readFileSync('aisaas.lock', 'utf8')
@@ -742,7 +771,7 @@ describe('published contracts', () => {
       }
     }
     expect(pkgCallJson.result.structuredContent.version).toBe('0.3.33')
-    expect(pkgCallJson.result.structuredContent.skills).toHaveLength(14)
+    expect(pkgCallJson.result.structuredContent.skills).toHaveLength(16)
 
     const searchCallRes = await app.request(
       'https://aisaaskit.app/mcp',
@@ -916,6 +945,17 @@ describe('published contracts', () => {
       expect(html, `${route} no stale --only aisaas-dev`).not.toContain(
         '--only aisaas-dev',
       )
+      for (const legacySkill of [
+        'seo-geo-component-guard',
+        'wf-saas-qa-repair',
+        'wf-sdk-cli-qa-repair',
+        'wf-saas-growth-conversion',
+        'wf-meta-skill-workflow-evolve',
+      ]) {
+        expect(html, `${route} no legacy skill ${legacySkill}`).not.toContain(
+          legacySkill,
+        )
+      }
       expect(head.length).toBeGreaterThan(100)
     }
 

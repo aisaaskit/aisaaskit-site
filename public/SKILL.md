@@ -9,18 +9,25 @@ Use Node.js 24, npm, pnpm and Git. Run one command per line — never chain mult
 
 Generated apps (`tool-first`, `tool-first --minimal`, `game-portal`) use a unified **React 19 + TypeScript + Vite 6 + Tailwind CSS v4 + shadcn-style UI primitives + Hono** stack with Worker edge SEO/GEO meta & JSON-LD injection, `@aisaaskit/kit/commerce` (Stripe + Paddle checkout/webhooks/portal, Email Magic Link/OTP + Google OAuth, `?via=` affiliate attribution), `@aisaaskit/kit/credits` (2-phase `reserve/commit/release`, FIFO expiring grants + permanent top-up packs, 14-day `introCredits`), `@aisaaskit/kit/email` (RFC 8058 one-click unsubscribe, CAN-SPAM templates & 4 lifecycle drip sequences), zero-flash `<AuthProvider>`, native React `<AgentChat />`, and server-issued `HttpOnly` `aisaas_agent_sid` cookies for `/api/agent/*`.
 
-## 0. Install, equip all 14 unified skills & discover contracts progressively
+## 0. Install, equip all 16 pure `aisaaskit-*` skills & discover contracts progressively
 
 ```sh
 npm i -g aisaaskit
 aisaaskit skill install --global --agent all
 aisaaskit mcp config --client claude
+aisaaskit next --json
+aisaaskit meta next --json
 aisaaskit schema --json
 aisaaskit schema env.diff --compact --json
 aisaaskit schema "project init" --compact --json
 ```
 
-Equip all 14 unified `aisaaskit-*` & `wf-*` skills (`aisaaskit-site-discovery`, `aisaaskit-dev`, `aisaaskit-ui-craft`, `aisaaskit-app-walkthrough`, `aisaaskit-intake-triage`, `aisaaskit-competitor-research`, `aisaaskit-topic-research`, `seo-geo-component-guard`, `aisaaskit-game-release`, `aisaaskit-ml-loop`, `wf-saas-qa-repair`, `wf-sdk-cli-qa-repair`, `wf-saas-growth-conversion`, `wf-meta-skill-workflow-evolve`) or target one via `--only aisaaskit-dev`. Use `aisaaskit schema --json` (18 CLI services) and dot-notation queries instead of guessing flags. Mistyped flags surface structured `UNKNOWN_FLAG` notices with `Did you mean` suggestions. Always pass `--project <id>` on project-scoped commands. Audit any live URL in 10 seconds without global install via `npx aisaaskit qa seo --url https://your-app.com`.
+Equip all 16 unified pure `aisaaskit-*` skills organized in 3 layers (no legacy aliases) or target one via `--only aisaaskit-dev`:
+- **L0 Entrypoints (2)**: `aisaaskit-project-lifecycle` (S0–S5 single-project loop, paired with `aisaaskit next`), `aisaaskit-platform-evolve` (M0–M4 platform self-evolution, paired with `aisaaskit meta next`)
+- **L1 Workflows & Loops (8)**: Single-project pipeline (`aisaaskit-site-discovery`, `aisaaskit-dev`, `aisaaskit-app-walkthrough`, `aisaaskit-loop-growth`) + Platform & fleet loops (`aisaaskit-intake-triage`, `aisaaskit-loop-qa`, `aisaaskit-loop-sdk`, `aisaaskit-loop-evolve`)
+- **L2 Specialist Guards & Extensions (6)**: `aisaaskit-ui-craft`, `aisaaskit-seo-geo`, `aisaaskit-topic-research`, `aisaaskit-competitor-research`, `aisaaskit-game-release`, `aisaaskit-ml-loop`
+
+Use `aisaaskit next --json` inside any app repo for zero-network stage routing, `aisaaskit meta next --json` for platform evolution proposals, and `aisaaskit schema --json` (18 CLI services) with dot-notation queries instead of guessing flags. Mistyped flags surface structured `UNKNOWN_FLAG` notices with `Did you mean` suggestions. Always pass `--project <id>` on project-scoped commands. Audit any live URL in 10 seconds without global install via `npx aisaaskit qa seo --url https://your-app.com`.
 
 ## 1. Pre-build discovery & Karpathy Opportunity Wiki
 

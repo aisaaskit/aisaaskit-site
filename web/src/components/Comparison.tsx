@@ -52,8 +52,8 @@ const BENCHMARK_ROWS = [
     'Fragmented scripts without contract diffing, automated Axe WCAG AA checks or R2 screenshot evidence.',
   ],
   [
-    '4-layer unit economics & 14 agent skills',
-    'Same-origin `/e` funnels + 4-layer margin ledger (LLM + sandbox + edge vs. Stripe/Paddle revenue) + 14 unified `aisaaskit-*` & `wf-*` skills.',
+    '4-layer unit economics & 16 agent skills',
+    'Same-origin `/e` funnels + 4-layer margin ledger (LLM + sandbox + edge vs. Stripe/Paddle revenue) + 16 pure `aisaaskit-*` skills across L0–L2.',
     'Product analytics disconnected from OpenAI/Anthropic token bills and Stripe/Paddle net payouts.',
     'Manual CSV exports and unstandardized repo prompts that cause coding-agent drift.',
   ],

@@ -101,7 +101,7 @@ export function DocsCliPage() {
       </p>
       <Code
         code={
-          'npx aisaaskit qa seo --url https://your-app.com\naisaaskit --help\naisaaskit schema --json\naisaaskit schema env.diff --compact --json\naisaaskit schema "growth geo-evolve" --compact --json'
+          'npx aisaaskit qa seo --url https://your-app.com\naisaaskit next --json\naisaaskit meta next --json\naisaaskit --help\naisaaskit schema --json\naisaaskit schema env.diff --compact --json\naisaaskit schema "growth geo-evolve" --compact --json'
         }
       />
       <p>
@@ -142,8 +142,8 @@ export function DocsCliPage() {
       <h2 id="release">What shipped in v{version} (v0.3.22–v{version} highlights)</h2>
       <p>
         The <code>v{version}</code> release expands the unified CLI to 18 services
-        and 14 unified <code>aisaaskit-*</code> &amp; <code>wf-*</code> coding-agent
-        skills across monetization, FinOps, lifecycle email and 2026 AI-search GEO:
+        and 16 pure <code>aisaaskit-*</code> coding-agent skills (L0/L1/L2) across
+        monetization, FinOps, lifecycle email and 2026 AI-search GEO:
       </p>
       <ul>
         <li>
@@ -185,13 +185,15 @@ export function DocsCliPage() {
         </li>
         <li>
           <strong>
-            14 Unified Skills, Dynamic Capabilities &amp; Hosted MCP QA:
+            16 Pure <code>aisaaskit-*</code> Skills (L0–L2), Dual-Pipeline Routing
+            &amp; Hosted MCP QA:
           </strong>{' '}
-          Consolidates all L1–L4 agent playbooks into 14{' '}
-          <code>aisaaskit-*</code> and <code>wf-*</code> skills, retains{' '}
-          <code>ai capabilities show/set</code>, <code>ai sandbox costs</code>,{' '}
-          <code>ai sandbox verify</code>, <code>qa mcp</code> and{' '}
-          <code>qa smoke --sitemap</code>.
+          Unifies all agent playbooks into 16 pure <code>aisaaskit-*</code> skills
+          across L0 Entrypoints (2), L1 Workflows &amp; Loops (8) and L2 Specialist
+          Guards (6) with <code>aisaaskit next</code> / <code>aisaaskit meta next</code>,
+          while retaining <code>ai capabilities show/set</code>,{' '}
+          <code>ai sandbox costs</code>, <code>ai sandbox verify</code>,{' '}
+          <code>qa mcp</code> and <code>qa smoke --sitemap</code>.
         </li>
       </ul>
       <Code
@@ -222,8 +224,8 @@ export function DocsCliPage() {
       {(
         [
           [
-            'Discovery, Karpathy Opportunity Wiki & project lifecycle (discover, wiki, project)',
-            'aisaaskit discover brief "invoice extractor" --json\naisaaskit wiki query "invoice extractor" --json\naisaaskit wiki eval runs --limit 5 --json\naisaaskit project init my-app --template tool-first --json\naisaaskit project upgrade --dry-run --json\naisaaskit project verify --json\naisaaskit doctor --json',
+            'Discovery, Karpathy Opportunity Wiki & project lifecycle (next, discover, wiki, project)',
+            'aisaaskit next --json\naisaaskit discover brief "invoice extractor" --json\naisaaskit wiki query "invoice extractor" --json\naisaaskit wiki eval runs --limit 5 --json\naisaaskit project init my-app --template tool-first --json\naisaaskit project upgrade --dry-run --json\naisaaskit project verify --json\naisaaskit doctor --json',
           ],
           [
             'AISaaS Console, Workspaces & Encrypted Vault (console, workspace, growth cred)',
@@ -234,8 +236,8 @@ export function DocsCliPage() {
             'aisaaskit env check --env sandbox --json\naisaaskit env diff --from sandbox --to production --json\naisaaskit db status --env sandbox --json\naisaaskit qa seo --json\naisaaskit qa billing --dir . --json\naisaaskit qa pricing-parity --project my-app --json\naisaaskit qa mcp --url https://aisaaskit.app/mcp --json\naisaaskit qa smoke --url https://aisaaskit.app --sitemap --json\naisaaskit qa walkthrough --serve --browser --all-pages --json',
           ],
           [
-            'AI gateways, routing, capabilities, evals, 14 skills & MCP (ai, skill, mcp)',
-            'aisaaskit ai gateways list --json\naisaaskit ai routing show --project my-app --env sandbox --json\naisaaskit ai capabilities show --project my-app --env production --json\naisaaskit ai sandbox costs --project my-app --env production --json\naisaaskit ai eval run --json\naisaaskit ai sandbox verify --dir . --json\naisaaskit skill list --json\naisaaskit skill install --global --agent all --dry-run --json\naisaaskit mcp config --client claude',
+            'AI gateways, routing, capabilities, evals, 16 skills & MCP (ai, skill, mcp, meta)',
+            'aisaaskit meta next --json\naisaaskit ai gateways list --json\naisaaskit ai routing show --project my-app --env sandbox --json\naisaaskit ai capabilities show --project my-app --env production --json\naisaaskit ai sandbox costs --project my-app --env production --json\naisaaskit ai eval run --json\naisaaskit ai sandbox verify --dir . --json\naisaaskit skill list --json\naisaaskit skill install --global --agent all --dry-run --json\naisaaskit mcp config --client claude',
           ],
           [
             '2026 GEO matrix, lifecycle email, outreach & operations (growth, mail, ops)',

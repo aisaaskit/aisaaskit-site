@@ -56,28 +56,28 @@ export const DOCS_GROWTH_FAQ: readonly FaqItem[] = [
 
 const LOOPS = [
   {
-    metric: 'App & SDK Delivery / QA',
-    version: 'L1',
+    metric: 'App Delivery & QA Repair',
+    version: 'Loop 1 · L0 + L1',
     purpose:
-      'aisaaskit-site-discovery, aisaaskit-dev, aisaaskit-app-walkthrough, aisaaskit-intake-triage, aisaaskit-competitor-research, aisaaskit-topic-research, wf-saas-qa-repair & wf-sdk-cli-qa-repair: validate Wiki opportunities, ship apps, triage front-desk intake and run isolated browser & SDK repairs.',
+      'aisaaskit-project-lifecycle, aisaaskit-site-discovery, aisaaskit-dev, aisaaskit-app-walkthrough, aisaaskit-intake-triage & aisaaskit-loop-qa: validate Wiki opportunities, ship apps, triage front-desk intake and run isolated browser repairs.',
   },
   {
-    metric: 'UI Craft, GEO, Games & ML',
-    version: 'L2',
+    metric: 'SDK Audits & Specialist Guards',
+    version: 'Loop 2 · L1 + L2',
     purpose:
-      'aisaaskit-ui-craft, seo-geo-component-guard, aisaaskit-game-release and aisaaskit-ml-loop: enforce architectural UI polish, 15+ SSR SEO/GEO guards, HTML5/mini-game asset budgets and 3–5B vertical small-model canary routing.',
+      'aisaaskit-loop-sdk, aisaaskit-ui-craft, aisaaskit-seo-geo, aisaaskit-topic-research, aisaaskit-competitor-research, aisaaskit-game-release & aisaaskit-ml-loop: enforce SDK contracts, architectural UI polish, 15+ SSR SEO/GEO guards, research briefs, HTML5 game budgets and 3–5B vertical model canary routing.',
   },
   {
     metric: 'Growth, FinOps & Outreach',
-    version: 'L3',
+    version: 'Loop 3 · L1',
     purpose:
-      'wf-saas-growth-conversion with growth seo-matrix, keyword-expand, geo-evolve, email & outreach: run 8D diagnostics, 4-layer Hybrid Credits FinOps, RFC 8058 lifecycle drips, AI-citation outreach and confound-protected experiments.',
+      'aisaaskit-loop-growth with growth seo-matrix, keyword-expand, geo-evolve, email & outreach: run 8D diagnostics, 4-layer Hybrid Credits FinOps, RFC 8058 lifecycle drips, AI-citation outreach and confound-protected experiments.',
   },
   {
-    metric: 'Meta-Evolution',
-    version: 'L4',
+    metric: 'Platform Meta-Evolution',
+    version: 'Loop 4 · L0 + L1',
     purpose:
-      'wf-meta-skill-workflow-evolve with Console LoopLogs & ai eval: diagnose recurring regressions, propose single-variable skill or workflow edits, verify via blind replay gates and promote only with A4 human sign-off.',
+      'aisaaskit-platform-evolve & aisaaskit-loop-evolve with aisaaskit meta next, Console LoopLogs & ai eval: diagnose recurring regressions, propose single-variable skill or workflow edits, verify via blind replay gates and promote only with A4 human sign-off.',
   },
 ] as const
 
@@ -232,20 +232,23 @@ aisaaskit growth indexnow --project my-app --env production --urls https://my-ap
       </div>
       <p>
         Execution traces, eval scorecards, QA findings and growth verdicts stream
-        into Control Plane LoopLogs. Four nested feedback loops across 14 official
-        skills turn production evidence into safer code, healthier margins and
-        sharper agent workflows without relaxing human approval boundaries.
+        into Control Plane LoopLogs. Four nested feedback loops powered by 16 pure{' '}
+        <code>aisaaskit-*</code> skills (across L0 Entrypoints, L1 Workflows &amp;
+        Loops and L2 Specialist Guards) turn production evidence into safer code,
+        healthier margins and sharper agent workflows without relaxing human
+        approval boundaries.
       </p>
       <ComparisonTable
         id="loop-levels"
-        heading="Four feedback loops (L1–L4)"
-        caption="Each loop operates on verified telemetry and enforces explicit promotion gates across all 14 official skills."
-        columns={['Loop', 'Level', 'Skills & closed-loop responsibility']}
+        heading="Four feedback loops across 16 L0–L2 skills"
+        caption="Each loop operates on verified telemetry and enforces explicit promotion gates across all 16 pure aisaaskit-* skills."
+        columns={['Loop', 'Layer', 'Skills & closed-loop responsibility']}
         rows={LOOPS}
       />
       <Code
         label="L4 LoopLogs, operational memory & blind-replay comparison"
-        code={`aisaaskit project logs --failures --env production --json
+        code={`aisaaskit meta next --json
+aisaaskit project logs --failures --env production --json
 aisaaskit ops inbox triage --env production --json
 aisaaskit ops memory search --help
 aisaaskit ai eval run --env sandbox --push --json

@@ -12,8 +12,8 @@ import {
 export const equip = `${install}
 aisaaskit skill install --global --agent claude
 aisaaskit mcp config --client claude
-aisaaskit login --env sandbox
-aisaaskit workspace list --json`
+aisaaskit next --json
+aisaaskit meta next --json`
 
 export const discover = `aisaaskit discover brief "invoice extractor" --json
 ${createCmd}
@@ -124,7 +124,7 @@ export const examples: ReadonlyArray<readonly [string, string, string]> = [
   [
     'Equip Coding Agent',
     equip,
-    'Install the CLI, equip all 14 official skills, print MCP config, authorize via OAuth and list your AISaaS Console workspaces.',
+    'Install the CLI, equip all 16 pure aisaaskit-* L0–L2 skills, print MCP config, and inspect your next single-project or platform-evolution step.',
   ],
   [
     'Agent + Sandbox (SDK)',

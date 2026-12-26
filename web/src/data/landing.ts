@@ -62,7 +62,7 @@ export const links: RelatedLinkItem[] = [
   [
     '/docs/workflows',
     'Agent workflows',
-    'Seven prompt recipes, approval guardrails and all 14 skills.',
+    'Seven prompt recipes, approval guardrails and all 16 L0–L2 skills.',
   ],
   ['/docs/cli', 'CLI reference', 'Inspect 18 services, Wiki, Vault, GEO matrix and exit codes 0..9.'],
   [
@@ -77,7 +77,7 @@ export const links: RelatedLinkItem[] = [
     'Growth & evolution',
     '4-layer FinOps, lifecycle email/outreach, Opportunity Wiki, 2026 GEO matrix and L1–L4 loops.',
   ],
-  ['/packages', 'Packages', 'Browse npm modules and 14 coding-agent skills.'],
+  ['/packages', 'Packages', 'Browse npm modules and 16 pure aisaaskit-* skills.'],
   ['/playground', 'Playground', 'Configure an agent in your browser.'],
   [
     '/pricing',
@@ -92,75 +92,88 @@ export const links: RelatedLinkItem[] = [
 ].map(([href, title, description]) => ({ href, title, description }))
 
 export const skills = [
+  // L0 — Dual-Pipeline Entrypoints (2)
+  [
+    'aisaaskit-project-lifecycle',
+    'L0 · Entrypoint',
+    'Primary S0–S5 single-project lifecycle entrypoint (Solo Local or Console Connected), paired with aisaaskit next.',
+  ],
+  [
+    'aisaaskit-platform-evolve',
+    'L0 · Entrypoint',
+    'Primary M0–M4 platform self-evolution entrypoint for friction triage, gates and rollout, paired with aisaaskit meta next.',
+  ],
+  // L1 — Workflows & Closed Loops (8: 4 Single-Project + 4 Platform/Fleet)
   [
     'aisaaskit-site-discovery',
-    'L1',
+    'L1 · Project Pipeline',
     'Validate demand, keywords, SERP competitors, pain points, domains and Opportunity Wiki entries before project init.',
   ],
   [
     'aisaaskit-dev',
-    'L1',
+    'L1 · Project Pipeline',
     'Initialize, adopt, wire capabilities, enforce dual-line SDK governance, check AppGraph contracts and plan releases.',
   ],
   [
     'aisaaskit-app-walkthrough',
-    'L1',
+    'L1 · Project Pipeline',
     'Run AppGraph-targeted (--affected-by latest) QA-isolated Playwright browser journeys and triage tickets.',
   ],
   [
+    'aisaaskit-loop-growth',
+    'L1 · Project Pipeline',
+    'Orchestrate multi-site 8D growth audits, D1 non-QA funnel forensics, 4-layer unit economics, GEO matrix and bounded experiments.',
+  ],
+  [
     'aisaaskit-intake-triage',
-    'L1',
+    'L1 · Platform & Fleet',
     'Route Console, Feishu and CLI front-desk requests into direct data answers, clarifications or dispatched tickets.',
   ],
   [
-    'aisaaskit-competitor-research',
-    'L1',
-    'Run read-only competitor teardowns across positioning, pricing/paywall, UX funnel, SEO/GEO visibility and counter-moves.',
+    'aisaaskit-loop-qa',
+    'L1 · Platform & Fleet',
+    'Orchestrate single-site functional walkthrough, defect triage, isolated worktree repair, sandbox verify and governed release.',
   ],
   [
-    'aisaaskit-topic-research',
-    'L1',
-    'Synthesize multi-source market, pricing, technical or policy research into comparison matrices and Go/No-Go briefs.',
+    'aisaaskit-loop-sdk',
+    'L1 · Platform & Fleet',
+    'Orchestrate @aisaaskit/core, @aisaaskit/kit, CLI, template and plugin contract audits with 4-gate canary rollout.',
   ],
   [
-    'wf-saas-qa-repair',
-    'L1',
-    'Orchestrate Closed-Loop 1: single-site walkthrough, defect triage, isolated worktree repair, sandbox verify and governed release.',
+    'aisaaskit-loop-evolve',
+    'L1 · Platform & Fleet',
+    'Consume LoopLog × AppGraph telemetry to propose single-variable skill/workflow edits verified via blind replay and A4 sign-off.',
   ],
-  [
-    'wf-sdk-cli-qa-repair',
-    'L1',
-    'Orchestrate Closed-Loop 2: @aisaaskit/core, @aisaaskit/kit, CLI, template and plugin contract audits with 4-gate canary rollout.',
-  ],
+  // L2 — Specialist Guards & Extensions (6)
   [
     'aisaaskit-ui-craft',
-    'L2',
+    'L2 · Specialist Guard',
     'Enforce architectural UI archetypes, anti-AI-slop design discipline, bespoke WebP/OG asset generation and multimodal visual critique.',
   ],
   [
-    'seo-geo-component-guard',
-    'L2',
+    'aisaaskit-seo-geo',
+    'L2 · Specialist Guard',
     'Enforce 15+ SSR SEO/GEO guards: first paint, canonical/hreflang, AnswerCard, FAQ JSON-LD parity and GSC/IndexNow signals.',
   ],
   [
+    'aisaaskit-topic-research',
+    'L2 · Specialist Guard',
+    'Synthesize multi-source market, pricing, technical or policy research into comparison matrices and Go/No-Go briefs.',
+  ],
+  [
+    'aisaaskit-competitor-research',
+    'L2 · Specialist Guard',
+    'Run read-only competitor teardowns across positioning, pricing/paywall, UX funnel, SEO/GEO visibility and counter-moves.',
+  ],
+  [
     'aisaaskit-game-release',
-    'L2',
+    'L2 · Specialist Guard',
     'Verify HTML5 portal and mini-game asset budgets, gameplay walkthroughs and ad hygiene (@aisaaskit/plugin-game).',
   ],
   [
     'aisaaskit-ml-loop',
-    'L2',
+    'L2 · Specialist Guard',
     'Curate PII-redacted datasets, train and quantize 3–5B vertical models and run 4-tier canary routing (@aisaaskit/plugin-ml).',
-  ],
-  [
-    'wf-saas-growth-conversion',
-    'L3',
-    'Orchestrate Closed-Loop 3: multi-site 8D growth audits, D1 non-QA funnel forensics, 4-layer unit economics and bounded experiments.',
-  ],
-  [
-    'wf-meta-skill-workflow-evolve',
-    'L4',
-    'Orchestrate Closed-Loop 4: consume LoopLog × AppGraph telemetry, verify single-variable edits via blind replay and gate on A4 sign-off.',
   ],
 ] as const
 
@@ -193,7 +206,7 @@ export const faq: FaqItem[] = [
     question:
       'What makes AISaaS Kit a coding-agent-first SaaS starter kit for Cloudflare Workers and D1?',
     answer:
-      'Every aisaaskit CLI command returns structured JSON with deterministic exit codes 0..9, 4-level progressive schema discovery (aisaaskit schema --json), 14 unified L1–L4 workflow skills (Claude Code, Codex, Cursor, Antigravity, Windsurf), machine-readable /SKILL.md + Hosted /mcp docs, and strict A4 human approval tokens before destructive D1 migrations or production pushes.',
+      'Every aisaaskit CLI command returns structured JSON with deterministic exit codes 0..9, 4-level progressive schema discovery (aisaaskit schema --json), aisaaskit next / aisaaskit meta next state guidance, 16 unified L0–L2 aisaaskit-* skills (Claude Code, Codex, Cursor, Antigravity, Windsurf), machine-readable /SKILL.md + Hosted /mcp docs, and strict A4 human approval tokens before destructive D1 migrations or production pushes.',
   },
   {
     question:
@@ -209,7 +222,7 @@ export const faq: FaqItem[] = [
   {
     question: 'Can I use @aisaaskit/kit outside Cloudflare Workers?',
     answer:
-      'Yes. Cloudflare Workers ($0–$5/mo baseline) is the first-class built-in deploy adapter today, while @aisaaskit/kit is built on portable Web-Standard Request/Response handlers and swappable adapters (Cloudflare D1, Node SQLite, PostgreSQL, MySQL, R2/S3 and KV/Redis). The entire core SDK, CLI and 14 coding-agent skills are MIT-licensed with zero lock-in.',
+      'Yes. Cloudflare Workers ($0–$5/mo baseline) is the first-class built-in deploy adapter today, while @aisaaskit/kit is built on portable Web-Standard Request/Response handlers and swappable adapters (Cloudflare D1, Node SQLite, PostgreSQL, MySQL, R2/S3 and KV/Redis). The entire core SDK, CLI and 16 pure aisaaskit-* coding-agent skills are MIT-licensed with zero lock-in.',
   },
   {
     question:

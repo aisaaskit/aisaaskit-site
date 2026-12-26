@@ -42,7 +42,7 @@ export const DOCS_QUICKSTART_FAQ: readonly FaqItem[] = [
     question:
       'Why is AISaaS Kit designed as a coding-agent-first SaaS starter kit for Cloudflare Workers and D1?',
     answer:
-      'Every aisaaskit CLI command outputs deterministic JSON with exit codes 0..9, exposes progressive schemas via aisaaskit schema --json, bundles 14 L1–L4 workflow skills for Claude Code, Codex, Cursor and Antigravity, and requires explicit human approval tokens before destructive D1 migrations or production pushes.',
+      'Every aisaaskit CLI command outputs deterministic JSON with exit codes 0..9, exposes progressive schemas via aisaaskit schema --json plus aisaaskit next / meta next routing, bundles 16 pure aisaaskit-* L0–L2 skills for Claude Code, Codex, Cursor and Antigravity, and requires explicit human approval tokens before destructive D1 migrations or production pushes.',
   },
   {
     question: 'Which npm packages should I install to use AISaaS Kit?',
@@ -68,7 +68,7 @@ export function DocsIndexPage() {
         eyebrow="Short answer · Coding-agent starter kit"
         heading="Scaffold a Cloudflare Workers + D1 AI SaaS in 3 steps"
         leadLabel="Short answer:"
-        summary="Install the aisaaskit CLI (npm i -g aisaaskit), register the 14 official L1–L4 workflow skills plus read-only MCP config for Claude Code, Codex, Cursor or Antigravity, and run npm create aisaaskit@latest my-app to scaffold a React 19 + TypeScript + Vite + Tailwind v4 + Hono app on Cloudflare Workers, D1 and R2 with built-in Stripe/Paddle + Hybrid Credits billing, AI guardrails and Playwright QA."
+        summary="Install the aisaaskit CLI (npm i -g aisaaskit), register all 16 pure aisaaskit-* L0–L2 skills plus read-only MCP config for Claude Code, Codex, Cursor or Antigravity, run aisaaskit next (or aisaaskit meta next for platform evolution), and scaffold a React 19 + TypeScript + Vite + Tailwind v4 + Hono app on Cloudflare Workers, D1 and R2 with built-in Stripe/Paddle + Hybrid Credits billing, AI guardrails and Playwright QA."
       />
       <h2>Recommended path: with a coding agent</h2>
       <p>
@@ -83,18 +83,24 @@ export function DocsIndexPage() {
       <p>Use Node.js 24 with npm, pnpm and Git.</p>
       <Code label="Terminal" code={install} />
 
-      <h3>2. Equip your agent with Skills and MCP</h3>
+      <h3>2. Equip your agent with 16 L0–L2 Skills and MCP</h3>
       <p>
-        Install the 14 official workflow skills globally and generate the read-only
-        MCP config for your coding agent. Swap <code>claude</code> for{' '}
-        <code>codex</code>, <code>cursor</code>, <code>antigravity</code>,{' '}
-        <code>windsurf</code> or <code>all</code> (for skills), and{' '}
-        <code>codex</code>, <code>cursor</code> or <code>generic</code> (for MCP).
+        Install all 16 pure <code>aisaaskit-*</code> skills globally (2 L0
+        entrypoints, 8 L1 workflows &amp; loops, 6 L2 specialist guards) and
+        generate the read-only MCP config for your coding agent. Swap{' '}
+        <code>claude</code> for <code>codex</code>, <code>cursor</code>,{' '}
+        <code>antigravity</code>, <code>windsurf</code> or <code>all</code> (for
+        skills), and <code>codex</code>, <code>cursor</code> or{' '}
+        <code>generic</code> (for MCP). Use <code>aisaaskit next --json</code> for
+        single-project stage guidance or <code>aisaaskit meta next --json</code> for
+        platform self-evolution.
       </p>
       <Code
-        label="Skills + MCP"
+        label="Skills + MCP + Next-step router"
         code={`aisaaskit skill install --global --agent claude
-aisaaskit mcp config --client claude`}
+aisaaskit mcp config --client claude
+aisaaskit next --json
+aisaaskit meta next --json`}
       />
 
       <h3>3. Connect AISaaS Console</h3>

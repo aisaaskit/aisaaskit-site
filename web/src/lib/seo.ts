@@ -28,9 +28,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   '/docs/workflows': {
     path: '/docs/workflows',
-    title: 'Agent Workflows & 14 Skills — AISaaS Kit Docs',
+    title: 'Agent Workflows & 16 Skills — AISaaS Kit Docs',
     description:
-      'Seven copy-paste coding-agent workflows, approval guardrails and 14 L1–L4 skills for building, testing and growing Cloudflare Workers + D1 AI SaaS apps.',
+      'Seven copy-paste coding-agent workflows, approval guardrails and 16 L0–L2 aisaaskit-* skills for building, testing and growing Cloudflare Workers SaaS.',
     breadcrumbLabel: 'Agent workflows',
   },
   '/docs/cli': {
@@ -70,9 +70,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   '/packages': {
     path: '/packages',
-    title: 'npm Packages & 14 Agent Skills — AISaaS Kit',
+    title: 'npm Packages & 16 Agent Skills — AISaaS Kit',
     description:
-      'Install aisaaskit, create-aisaaskit, @aisaaskit/kit, @aisaaskit/core, sandbox-runner and extractors plus 14 coding-agent skills for Cloudflare SaaS.',
+      'Install aisaaskit, create-aisaaskit, @aisaaskit/kit, @aisaaskit/core, sandbox-runner and extractors plus 16 L0–L2 aisaaskit-* coding-agent skills.',
     breadcrumbLabel: 'Packages',
   },
   '/playground': {
@@ -298,7 +298,7 @@ export function renderRouteHeadHtml(pathname: string): string {
                     'D1-native Hybrid Credits Ledger (@aisaaskit/kit/credits) with 2-phase reserve/commit/release, FIFO expiring grants + permanent top-ups and 14-day introCredits',
                     'RFC 8058 one-click unsubscribe + CAN-SPAM lifecycle email engine (@aisaaskit/kit/email) with 4 drip sequences and Console Vault outreach',
                     'Zero-install 10-second 2026 GEO & Edge SSR audit (npx aisaaskit qa seo), Karpathy Opportunity Wiki, IndexNow and 24/7 Playwright QA',
-                    'First-party /e conversion funnels, 4-layer AI unit economics with negative-margin alerts and 14 unified L1–L4 coding-agent skills',
+                    'First-party /e conversion funnels, 4-layer AI unit economics with negative-margin alerts and 16 unified L0–L2 aisaaskit-* coding-agent skills',
                   ],
                 },
               ]

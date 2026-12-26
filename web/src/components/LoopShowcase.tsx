@@ -97,10 +97,10 @@ aisaaskit growth experiment evaluate --project my-app --env production --json`,
         'Operator reviews diff and scorecard before promoting to aisaas.lock — or rolls back in one command.',
       ],
     ],
-    cmd: `aisaaskit project logs --failures --env production --json
+    cmd: `aisaaskit meta next --json
+aisaaskit project logs --failures --env production --json
 aisaaskit ops inbox triage --env production --json
-aisaaskit ai eval run --env sandbox --push --json
-aisaaskit ai eval compare --help`,
+aisaaskit ai eval run --env sandbox --push --json`,
   },
 ] as const
 
