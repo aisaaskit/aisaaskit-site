@@ -43,10 +43,10 @@ aisaaskit project verify --json`,
   },
   {
     id: 'copilot',
-    title: '2. Wire Hybrid Credits, Stripe/Paddle Commerce & Approval-Gated Agent',
+    title: '2. Wire Hybrid Credits, Multi-Driver Commerce & Approval-Gated Agent',
     skills: 'aisaaskit-dev · aisaaskit-ui-craft',
     prompt:
-      'Wire @aisaaskit/kit/commerce (Stripe + Paddle checkout/webhooks/portal, Email Magic Link/OTP + Google OAuth, and ?via= affiliate attribution) with @aisaaskit/kit/credits (2-phase reserve/commit/release, 14-day introCredits and non-expiring top-up packs), then add an approval-gated E2B sandbox copilot on /copilot and verify billing + AppGraph contracts.',
+      'Wire @aisaaskit/kit/commerce (Stripe, Paddle, Polar.sh & Creem checkout/webhooks/portal, Email Magic Link/OTP + Google & GitHub OAuth, and ?via= affiliate attribution) with @aisaaskit/kit/credits (2-phase reserve/commit/release, 14-day introCredits and non-expiring top-up packs), then add an approval-gated E2B sandbox copilot on /copilot and verify billing + AppGraph contracts.',
     commands: `aisaaskit project add agent --with-sandbox --sandbox-provider e2b --json
 aisaaskit qa billing --dir . --json
 aisaaskit ai eval run --json

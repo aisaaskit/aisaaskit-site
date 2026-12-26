@@ -28,9 +28,9 @@ const ECONOMICS_LAYERS: readonly ComparisonRow[] = [
   },
   {
     metric: 'Layer 4 · Net Revenue & Funnels',
-    version: 'Stripe/Paddle + /e',
+    version: 'Commerce + /e',
     purpose:
-      'Joins verified Stripe/Paddle net payouts and ?via= affiliate fees with QA/bot-isolated same-origin /e conversion funnels.',
+      'Joins verified Stripe/Paddle/Polar.sh/Creem net payouts and ?via= affiliate fees with QA/bot-isolated same-origin /e conversion funnels.',
   },
 ]
 
@@ -39,7 +39,7 @@ export const DOCS_GROWTH_FAQ: readonly FaqItem[] = [
     question:
       'How do I track AI unit economics and conversion funnels in a SaaS control plane?',
     answer:
-      'Mount createTrackingRoutes from @aisaaskit/kit/tracking for same-origin /e and /api/events conversion funnels with automatic ?utm_source=qa, internal=1 and bot/headless UA isolation, and forward LLM inference, sandbox compute and Stripe/Paddle net revenue into AISaaS Console (console.aisaaskit.app) or query aisaaskit growth economics --json for 4-layer gross-margin alerts.',
+      'Mount createTrackingRoutes from @aisaaskit/kit/tracking for same-origin /e and /api/events conversion funnels with automatic ?utm_source=qa, internal=1 and bot/headless UA isolation, and forward LLM inference, sandbox compute and Stripe/Paddle/Polar.sh/Creem net revenue into AISaaS Console (console.aisaaskit.app) or query aisaaskit growth economics --json for 4-layer gross-margin alerts.',
   },
   {
     question:
@@ -133,7 +133,7 @@ aisaaskit qa pricing-parity --project my-app --json`}
       <ComparisonTable
         id="unit-economics-layers"
         heading="4-layer AI unit economics & conversion funnel model"
-        caption="How AISaaS Console attributes LLM, sandbox, edge and Stripe/Paddle revenue alongside QA-isolated /e funnels."
+        caption="How AISaaS Console attributes LLM, sandbox, edge and Stripe/Paddle/Polar.sh/Creem revenue alongside QA-isolated /e funnels."
         columns={['Cost / Revenue Layer', 'Granularity', 'Control Plane attribution']}
         rows={ECONOMICS_LAYERS}
       />

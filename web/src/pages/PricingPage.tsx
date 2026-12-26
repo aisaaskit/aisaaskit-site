@@ -26,13 +26,13 @@ const CLOUD_TIERS: readonly CloudTier[] = [
     name: 'Hobby',
     price: '$0',
     period: '/mo',
-    quota: '2 apps · 50k events · 20 Patrol cr/mo',
+    quota: '2 apps · 50k events · 20 welcome cr',
     summary: 'For solo developers validating early AI tools on Cloudflare Workers.',
     ctaLabel: 'Start Free ↗',
     ctaHref: 'https://console.aisaaskit.app/access?tab=billing',
     features: [
       '2 connected apps & 50,000 QA-isolated /e events/mo',
-      '20 included monthly Patrol Credits (Rubric v5 SEO/GEO static patrols & eval runs)',
+      '20 welcome Patrol Credits (one-time, Rubric v5 SEO/GEO static patrols)',
       'Dynamic per-device OAuth CLI sessions (aisaas_usr_...)',
       'AppGraph contract diffs & plan-gated deploy ledger',
       'Unlimited local qa seo, qa billing, project verify, deploy & Playwright walkthroughs ($0 forever)',
@@ -115,8 +115,8 @@ const MATRIX_ROWS = [
     'Unlimited apps · Custom events & SSO',
   ],
   [
-    'Included monthly Patrol Credits',
-    '20 cr/mo (workspace-wide)',
+    'Included Patrol Credits',
+    '20 welcome cr (one-time, Rubric v5 SEO/GEO static patrols)',
     '250 cr/mo (Rubric v5 SEO/GEO & evals)',
     '1,200 cr/mo (workspace-wide)',
     '5,000 cr/mo + custom runner pool',
@@ -367,7 +367,10 @@ export function PricingPage() {
                 <li>Karpathy Opportunity Wiki Train/Holdout judge runs (<code>wiki eval</code>)</li>
                 <li>Coming Soon (Roadmap): Managed Cloud Playwright &amp; 4-engine prompt sweeps</li>
               </ul>
-              <a className="button" href="https://console.aisaaskit.app">
+              <a
+                className="button"
+                href="https://console.aisaaskit.app/access?tab=billing&buy=credit_pack_250"
+              >
                 Add Credit Pack in Console ↗
               </a>
             </article>
@@ -379,8 +382,9 @@ export function PricingPage() {
                 <strong>$149–$299</strong> <span>/ blueprint · lifetime updates</span>
               </div>
               <p>
-                Production-hardened vertical SaaS repositories pre-wired with Stripe
-                &amp; Paddle, Hybrid Credits (14-day <code>introCredits</code> +
+                Production-hardened vertical SaaS repositories pre-wired with
+                Stripe, Paddle, Polar.sh &amp; Creem commerce, Google &amp; GitHub
+                OAuth, Hybrid Credits (14-day <code>introCredits</code> +
                 monotonic top-ups), RFC 8058 lifecycle drips, Hosted{' '}
                 <code>/mcp</code> and passing Miniflare <code>qa billing</code> E2E
                 suites:

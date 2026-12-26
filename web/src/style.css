@@ -3444,7 +3444,9 @@ footer .footer-grid {
 .audit-monitor-cta code {
   background: #18181b;
   color: #e4e4e7;
-  border-color: #3f3f46;
+  border: 1px solid #3f3f46;
+  padding: 1px 5px;
+  border-radius: 4px;
 }
 .audit-monitor-actions {
   display: flex;

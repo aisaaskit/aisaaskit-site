@@ -15,19 +15,19 @@ const STARTER_MATRIX: readonly ComparisonRow[] = [
     metric: 'npm create aisaaskit@latest',
     version: 'Full CLI scaffold',
     purpose:
-      'React 19 + Vite 6 + Tailwind v4 + Hono SSR on Cloudflare Workers & D1, Paddle/Stripe commerce, Hybrid Credits, Agent v2 and 15-rule qa seo.',
+      'React 19 + Vite 6 + Tailwind v4 + Hono SSR on Cloudflare Workers & D1, Stripe/Paddle/Polar.sh/Creem commerce, Google & GitHub OAuth, Hybrid Credits, Agent v2 and 15-rule qa seo.',
   },
   {
     metric: 'cloudflare-saas-starter-lite',
     version: 'MIT GitHub starter',
     purpose:
-      'Minimal open-source Cloudflare Workers + D1 + Paddle/Stripe + SEO guardrails reference repo you can clone and inspect in minutes.',
+      'Minimal open-source Cloudflare Workers + D1 + Stripe/Paddle/Polar.sh/Creem + Google & GitHub OAuth + SEO guardrails reference repo you can clone and inspect in minutes.',
   },
   {
     metric: '@aisaaskit/kit + @aisaaskit/core',
     version: 'Drop-in npm SDK',
     purpose:
-      'Adopt Hybrid Credits FinOps, multi-driver commerce, RFC 8058 email, Hosted MCP and SSR SEO helpers inside an existing Workers or Node app.',
+      'Adopt Hybrid Credits FinOps, multi-driver commerce (Stripe, Paddle, Polar.sh, Creem), Google & GitHub OAuth, RFC 8058 email, Hosted MCP and SSR SEO helpers inside an existing Workers or Node app.',
   },
 ]
 
@@ -36,7 +36,7 @@ export const DOCS_QUICKSTART_FAQ: readonly FaqItem[] = [
     question:
       'How do I scaffold a Cloudflare Workers SaaS boilerplate with D1, Paddle billing, and SEO guardrails?',
     answer:
-      'Run npm create aisaaskit@latest my-app or clone https://github.com/aisaaskit/cloudflare-saas-starter-lite. Both ship React 19 + TypeScript + Vite 6 + Hono SSR on Cloudflare Workers and D1 ($0–$5/mo baseline) with pre-wired Paddle and Stripe billing, Hybrid Credits, and 15-rule SEO/GEO guardrails verified by npx aisaaskit qa seo.',
+      'Run npm create aisaaskit@latest my-app or clone https://github.com/aisaaskit/cloudflare-saas-starter-lite. Both ship React 19 + TypeScript + Vite 6 + Hono SSR on Cloudflare Workers and D1 ($0–$5/mo baseline) with pre-wired Stripe, Paddle, Polar.sh & Creem billing, Google & GitHub OAuth, Hybrid Credits, and 15-rule SEO/GEO guardrails verified by npx aisaaskit qa seo.',
   },
   {
     question:
@@ -68,7 +68,7 @@ export function DocsIndexPage() {
         eyebrow="Short answer · Coding-agent starter kit"
         heading="Scaffold a Cloudflare Workers + D1 AI SaaS in 3 steps"
         leadLabel="Short answer:"
-        summary="Install the aisaaskit CLI (npm i -g aisaaskit), register all 14 pure aisaaskit-* L0–L2 skills plus read-only MCP config for Claude Code, Codex, Cursor or Antigravity, run aisaaskit next (or aisaaskit meta next for platform evolution), and scaffold a React 19 + TypeScript + Vite + Tailwind v4 + Hono app on Cloudflare Workers, D1 and R2 with built-in Stripe/Paddle + Hybrid Credits billing, AI guardrails and Playwright QA."
+        summary="Install the aisaaskit CLI (npm i -g aisaaskit), register all 14 pure aisaaskit-* L0–L2 skills plus read-only MCP config for Claude Code, Codex, Cursor or Antigravity, run aisaaskit next (or aisaaskit meta next for platform evolution), and scaffold a React 19 + TypeScript + Vite + Tailwind v4 + Hono app on Cloudflare Workers, D1 and R2 with built-in Stripe/Paddle/Polar.sh/Creem + Hybrid Credits billing, Google & GitHub OAuth, AI guardrails and local Playwright QA."
       />
       <h2>Recommended path: with a coding agent</h2>
       <p>

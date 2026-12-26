@@ -55,7 +55,7 @@ const CAPABILITY_INDEX = [
     title: 'Open-Core SDK ($0 forever) & AISaaS Console Cloud Pricing',
     url: 'https://aisaaskit.app/pricing',
     summary:
-      'MIT Open-Core SDK, CLI & 14 pure aisaaskit-* skills ($0 forever, including unlimited local qa seo, qa walkthrough --browser, project verify & deploy) plus Console Cloud tiers: Hobby ($0/mo, 2 apps, 50k events, 20 Patrol cr/mo), Pro Indie ($29/mo, 5 apps, 500k events, 1P /e funnels, 4-layer AI cost ledger, scheduled Rubric v5 SEO/GEO static patrols & 250 Patrol cr/mo; Managed Cloud Playwright & 4-engine prompt tracking on roadmap), Studio Fleet ($99/mo, 25 apps, 5 seats RBAC, BYO Runner self-hosted patrol daemon — Managed GitHub App PR workflow on roadmap, statistical experiments & Karpathy Opportunity Radar), Enterprise/Self-Hosted ($399/mo), Patrol & Eval Credit Packs ($10 / 250 cr, never expire) and Vertical Production Blueprints ($149–$299, private GitHub repo access granted within 24 hours).',
+      'MIT Open-Core SDK, CLI & 14 pure aisaaskit-* skills ($0 forever, including unlimited local qa seo, qa walkthrough --browser, project verify & deploy) plus Console Cloud tiers: Hobby ($0/mo, 2 apps, 50k events, 20 welcome Patrol Credits one-time for Rubric v5 SEO/GEO static patrols), Pro Indie ($29/mo, 5 apps, 500k events, 1P /e funnels, 4-layer AI cost ledger, scheduled Rubric v5 SEO/GEO static patrols & 250 Patrol cr/mo; Managed Cloud Playwright & 4-engine prompt tracking on roadmap), Studio Fleet ($99/mo, 25 apps, 5 seats RBAC, BYO Runner self-hosted patrol daemon — Managed GitHub App PR workflow on roadmap, statistical experiments & Karpathy Opportunity Radar), Enterprise/Self-Hosted ($399/mo), Patrol & Eval Credit Packs ($10 / 250 cr, never expire) and Vertical Production Blueprints ($149–$299, private GitHub repo access granted within 24 hours).',
     kind: 'page' as const,
   },
 ]
@@ -118,7 +118,7 @@ export const aisaaskitMcpConfig: McpServerConfig<McpEnvBindings> = {
   docsUrl: 'https://aisaaskit.app/docs',
   endpoint: 'https://aisaaskit.app/mcp',
   instructions:
-    'Use search_docs to find CLI/SDK guidance (including Hybrid Credits, Stripe/Paddle commerce, RFC 8058 lifecycle email, Opportunity Wiki, Encrypted Vault, GEO matrix, aisaaskit next / meta next and pricing), list_packages to inspect published npm modules and all 14 official L0–L2 aisaaskit-* skills, or generate_agent_setup to produce safe one-command-per-line setup scripts.',
+    'Use search_docs to find CLI/SDK guidance (including Hybrid Credits, Stripe/Paddle/Polar.sh/Creem commerce, Google & GitHub OAuth, RFC 8058 lifecycle email, Opportunity Wiki, Encrypted Vault, GEO matrix, aisaaskit next / meta next and pricing), list_packages to inspect published npm modules and all 14 official L0–L2 aisaaskit-* skills, or generate_agent_setup to produce safe one-command-per-line setup scripts.',
   tools: [
     {
       name: 'search_docs',

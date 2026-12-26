@@ -53,8 +53,8 @@ const BENCHMARK_ROWS = [
   ],
   [
     '4-layer unit economics & 14 agent skills',
-    'Same-origin `/e` funnels + 4-layer margin ledger (LLM + sandbox + edge vs. Stripe/Paddle revenue) + 14 pure `aisaaskit-*` skills across L0–L2.',
-    'Product analytics disconnected from OpenAI/Anthropic token bills and Stripe/Paddle net payouts.',
+    'Same-origin `/e` funnels + 4-layer margin ledger (LLM + sandbox + edge vs. Stripe/Paddle/Polar.sh/Creem revenue) + 14 pure `aisaaskit-*` skills across L0–L2.',
+    'Product analytics disconnected from OpenAI/Anthropic token bills and payment provider net payouts.',
     'Manual CSV exports and unstandardized repo prompts that cause coding-agent drift.',
   ],
 ] as const
@@ -109,8 +109,9 @@ export function Comparison() {
           Short answer: running on Cloudflare Workers, D1 and R2 with AISaaS Kit
           drops fixed monthly infrastructure from $45–$120+/mo to $0–$5/mo, protects
           gross margins with Hybrid Credits FinOps and per-run AI spend caps, and
-          replaces 5+ disconnected SaaS subscriptions with built-in Stripe/Paddle
-          commerce, RFC 8058 lifecycle email, 15-rule GEO SSR and 24/7 Playwright QA.
+          replaces 5+ disconnected SaaS subscriptions with built-in
+          Stripe/Paddle/Polar.sh/Creem commerce, RFC 8058 lifecycle email, 15-rule
+          GEO SSR, and local CLI &amp; BYO Runner Playwright QA.
         </p>
         <table>
           <caption>

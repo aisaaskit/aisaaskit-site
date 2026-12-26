@@ -23,7 +23,7 @@ aisaaskit mcp config --client claude
 aisaaskit next --json`
 
 const agentPrompt =
-  'Read https://aisaaskit.app/SKILL.md and use aisaaskit to build an AI SaaS app with Stripe/Paddle + Hybrid Credits billing and an approval-gated agent copilot, verify contracts, run evals, and walk through sandbox.'
+  'Read https://aisaaskit.app/SKILL.md and use aisaaskit to build an AI SaaS app with Stripe/Paddle/Polar.sh/Creem + Hybrid Credits billing, Google/GitHub OAuth, and an approval-gated agent copilot, verify contracts, run evals, and walk through sandbox.'
 
 const WEDGE_PILLARS = [
   [
@@ -73,7 +73,7 @@ const synergy = [
 
 const loopStages = [
   ['01', 'Discover', 'Wiki, SERP & domains', '/docs/cli#discover'],
-  ['02', 'Build & Bill', 'Credits, Stripe & Paddle', '/docs/kit'],
+  ['02', 'Build & Bill', 'Credits & 4 Billing Drivers', '/docs/kit'],
   ['03', 'Deploy & QA', 'Plans & Playwright walks', '/docs/agent'],
   ['04', 'Self-Repair', 'Canary evals & LoopLogs', '/docs/evals'],
   ['05', 'FinOps & Growth', '4-layer margin & tests', '/docs/growth'],
@@ -127,7 +127,7 @@ const features = [
   [
     '07',
     '4-layer AI unit economics & L1–L4 closed-loop evolution',
-    'Unify LLM inference, sandbox compute, edge/distribution spend and Stripe/Paddle net revenue in AISaaS Console with negative-margin alerts, statistical observation-window experiments and A4-gated blind-replay skill evolution.',
+    'Unify LLM inference, sandbox compute, edge/distribution spend and Stripe/Paddle/Polar.sh/Creem net revenue in AISaaS Console with negative-margin alerts, statistical observation-window experiments and A4-gated blind-replay skill evolution.',
     '/docs/growth',
     'console.aisaaskit.app · 14 skills · L0–L2',
   ],

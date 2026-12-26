@@ -62,12 +62,12 @@ export const DOCS_KIT_FAQ: readonly FaqItem[] = [
 export function DocsKitPage() {
   return (
     <DocsLayout
-      description="Portable Web-Standard TypeScript runtime with Hybrid Credits FinOps, multi-driver Stripe & Paddle commerce, RFC 8058 lifecycle email, AI routing, Hosted MCP, first-party tracking and edge SEO/GEO."
+      description="Portable Web-Standard TypeScript runtime with Hybrid Credits FinOps, multi-driver Stripe, Paddle, Polar.sh & Creem commerce, Google & GitHub OAuth, RFC 8058 lifecycle email, AI routing, Hosted MCP, first-party tracking and edge SEO/GEO."
       illustration={{
         src: '/img/portable-runtime.webp',
         alt: 'Isometric illustration of a Web-Standard motherboard with swappable SQL, object storage, AI router and security modules',
         caption:
-          'Hot-swappable SQL, storage, Hybrid Credits Ledger, Stripe/Paddle commerce, lifecycle email, AI router and Hosted MCP behind one Web-Standard runtime.',
+          'Hot-swappable SQL, storage, Hybrid Credits Ledger, Stripe/Paddle/Polar.sh/Creem commerce, Google & GitHub OAuth, lifecycle email, AI router and Hosted MCP behind one Web-Standard runtime.',
       }}
     >
       <AnswerCard

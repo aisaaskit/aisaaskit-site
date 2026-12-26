@@ -42,9 +42,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   '/docs/kit': {
     path: '/docs/kit',
-    title: 'Kit SDK: D1, Paddle & AI Guardrails — AISaaS Kit',
+    title: 'Kit SDK: D1, Billing & AI Guardrails — AISaaS Kit',
     description:
-      'Portable TypeScript SDK (@aisaaskit/kit): Cloudflare D1/PG/R2 adapters, Paddle & Stripe billing, AI cost guardrails, Hosted MCP and edge SEO/GEO.',
+      'Portable TypeScript SDK (@aisaaskit/kit): D1/PG/R2 adapters, Stripe/Paddle/Polar.sh/Creem billing, Google & GitHub OAuth, Hosted MCP and edge SEO/GEO.',
     breadcrumbLabel: 'Kit runtime',
   },
   '/docs/agent': {

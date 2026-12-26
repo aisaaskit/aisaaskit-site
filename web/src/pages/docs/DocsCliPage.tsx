@@ -24,7 +24,7 @@ const QA_CLI_TABLE: readonly ComparisonRow[] = [
     metric: 'aisaaskit qa billing --dir .',
     version: 'Miniflare D1 E2E',
     purpose:
-      'Verifies 2-phase Hybrid Credits reserve/commit/release, 14-day introCredits unlocks, FIFO buckets and Stripe/Paddle refund clawbacks.',
+      'Verifies 2-phase Hybrid Credits reserve/commit/release, 14-day introCredits unlocks, FIFO buckets and Stripe/Paddle/Polar.sh/Creem refund clawbacks.',
   },
   {
     metric: 'aisaaskit qa smoke --sitemap',
@@ -89,7 +89,7 @@ export function DocsCliPage() {
         eyebrow={`Short answer · Agent-first CLI v${version}`}
         heading="5-domain S0–S5 JSON CLI with FinOps, Wiki, 2026 GEO & Playwright QA"
         leadLabel="Short answer:"
-        summary="The aisaaskit CLI centers on 5 core S0–S5 pipeline domains (discover, project — including project db and project env — deploy, qa, growth) plus Platform/Ops (console cred, console collector, workspace, ai, ops, meta) and Plugins (wiki, mail, mcp), with progressive schema discovery (schema --json), deterministic exit codes 0..9, zero-install 15-rule GEO/SSR auditing (npx aisaaskit qa seo --url https://your-app.com), Miniflare Hybrid Credits & Paddle/Stripe billing E2E checks (qa billing, qa pricing-parity), Karpathy Opportunity Wiki and headless Playwright walkthroughs."
+        summary="The aisaaskit CLI centers on 5 core S0–S5 pipeline domains (discover, project — including project db and project env — deploy, qa, growth) plus Platform/Ops (console cred, console collector, workspace, ai, ops, meta) and Plugins (wiki, mail, mcp), with progressive schema discovery (schema --json), deterministic exit codes 0..9, zero-install 15-rule GEO/SSR auditing (npx aisaaskit qa seo --url https://your-app.com), Miniflare Hybrid Credits & multi-driver Stripe/Paddle/Polar.sh/Creem billing E2E checks (qa billing, qa pricing-parity), Karpathy Opportunity Wiki and local Playwright walkthroughs."
       />
       <h2>Discover a command or run a 10-second live URL audit</h2>
       <p>
