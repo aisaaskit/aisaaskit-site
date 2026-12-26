@@ -71,6 +71,30 @@ export function renderInlineCode(text: string): React.ReactNode {
   )
 }
 
+const ECOSYSTEM_PROPERTIES = [
+  {
+    domain: 'listvaro.com',
+    name: 'Listvaro',
+    href: 'https://listvaro.com',
+    description:
+      'Fast browser-native list, CSV, and data cleaning utilities running on Cloudflare Workers with zero-latency edge tools and Hosted MCP.',
+  },
+  {
+    domain: 'challengecontract.com',
+    name: 'Challenge Contract',
+    href: 'https://challengecontract.com',
+    description:
+      'Printable accountability contracts and 30-day habit trackers with local-first privacy, zero signup wall and structured GEO templates.',
+  },
+  {
+    domain: 'nametracingsheets.com',
+    name: 'Name Tracing Sheets',
+    href: 'https://nametracingsheets.com',
+    description:
+      'Printable custom name and cursive handwriting worksheets delivered on Cloudflare edge with instant browser print-to-PDF.',
+  },
+] as const
+
 export function Comparison() {
   return (
     <>
@@ -120,7 +144,7 @@ export function Comparison() {
         </table>
       </section>
       <section className="section" id="showcase">
-        <div className="eyebrow">Production showcase · Live profitable closed loops</div>
+        <div className="eyebrow">Production showcase · Built with AISaaS Kit</div>
         <h2>Shipped &amp; autonomously operated on AISaaS Kit</h2>
         <p className="intro">
           Live revenue-generating properties running continuous Playwright browser
@@ -189,9 +213,9 @@ export function Comparison() {
               </div>
               <h3>DTCShield</h3>
               <p>
-                DTC e-commerce compliance scanner on Workers + D1 running Hybrid
-                Credits FinOps, RFC 8058 lifecycle drips, 15-rule GEO SSR guards,
-                automated IndexNow pushes and daily desktop/mobile Chromium patrols.
+                FDA/FTC/Meta health &amp; supplement compliance scanner for Shopify
+                storefronts on Workers + D1 — running Hybrid Credits FinOps, RFC
+                8058 drips, 15-rule GEO SSR guards and daily Chromium patrols.
               </p>
             </div>
           </a>
@@ -257,6 +281,35 @@ export function Comparison() {
               </p>
             </div>
           </a>
+        </div>
+        <div
+          className="ecosystem-strip"
+          aria-labelledby="built-with-ecosystem-heading"
+        >
+          <div className="ecosystem-strip-head">
+            <div className="eyebrow" id="built-with-ecosystem-heading">
+              Built with AISaaS Kit · More live properties
+            </div>
+            <span className="ecosystem-strip-meta">
+              Cloudflare Workers · Edge SSR · Zero login wall
+            </span>
+          </div>
+          <div className="ecosystem-grid">
+            {ECOSYSTEM_PROPERTIES.map((site) => (
+              <a
+                key={site.href}
+                href={site.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className="kicker">
+                  {site.domain} <span>↗</span>
+                </div>
+                <h3>{site.name}</h3>
+                <p>{site.description}</p>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
     </>

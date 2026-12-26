@@ -1324,4 +1324,21 @@ describe('Live GEO & Edge SSR Auditor (/api/audit & /api/audit/badge.svg)', () =
     expect(res.status).toBe(200)
     expect(await res.text()).toBe(`v=MCPv1; k=ed25519; p=${pubKey}`)
   })
+
+  it('renders Built with AISaaS Kit production ecosystem links on SSR homepage without nofollow', () => {
+    const { html } = renderRoute('/')
+    const expectedUrls = [
+      'https://dtcshield.com',
+      'https://challengecontract.com',
+      'https://listvaro.com',
+      'https://nametracingsheets.com',
+    ]
+    for (const url of expectedUrls) {
+      const anchorPattern = new RegExp(`<a[^>]*href="${url.replace(/\./g, '\\.')}"[^>]*>`, 'i')
+      const match = html.match(anchorPattern)
+      expect(match, `missing homepage link for ${url}`).not.toBeNull()
+      expect(match?.[0]).not.toMatch(/nofollow/i)
+    }
+    expect(html).toContain('Built with AISaaS Kit')
+  })
 })

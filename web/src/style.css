@@ -2317,6 +2317,72 @@ button:disabled {
   }
 }
 
+.ecosystem-strip {
+  margin-top: 32px;
+}
+.ecosystem-strip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 14px;
+}
+.ecosystem-strip-head .eyebrow {
+  margin-bottom: 0;
+}
+.ecosystem-strip-meta {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+  background: white;
+}
+.ecosystem-grid a {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 24px;
+  color: inherit;
+  min-width: 0;
+  transition: background-color 150ms ease;
+}
+.ecosystem-grid a:not(:first-child) {
+  border-left: 1px solid var(--line);
+}
+.ecosystem-grid a:hover {
+  background: var(--wash);
+  text-decoration: none;
+}
+.ecosystem-grid .kicker {
+  justify-content: space-between;
+  gap: 8px;
+}
+.ecosystem-grid h3 {
+  font-size: 19px;
+  margin: 14px 0 8px;
+}
+.ecosystem-grid p {
+  font-size: 14px;
+  line-height: 1.58;
+}
+@media (max-width: 860px) {
+  .ecosystem-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ecosystem-grid a {
+    padding: 18px 20px 20px;
+    border-left: 0;
+  }
+  .ecosystem-grid a + a {
+    border-top: 1px solid var(--line);
+  }
+}
+
 /* Batch 2: Outcome Hero, Zero-Install GTM Wedge & Open-Core Pricing Page */
 .hero h1.outcome-title {
   font-size: clamp(38px, 4.2vw, 56px);
