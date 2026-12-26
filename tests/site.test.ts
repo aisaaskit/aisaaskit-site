@@ -889,10 +889,22 @@ describe('published contracts', () => {
     expect(badJson.result.content[0]?.text).toContain('lowercase')
   })
 
-  it('prerenders all 13 routes with single h1, GitHub links, GTM wedge, commercial docs and /pricing + /audit FAQ JSON-LD parity', () => {
-    expect(PRERENDER_ROUTES).toHaveLength(13)
+  it('prerenders all 16 routes with single h1, GitHub links, legal pages, GTM wedge, commercial docs and /pricing + /audit FAQ JSON-LD parity', () => {
+    expect(PRERENDER_ROUTES).toHaveLength(16)
     expect(PRERENDER_ROUTES).toContain('/pricing')
     expect(PRERENDER_ROUTES).toContain('/audit')
+    expect(PRERENDER_ROUTES).toContain('/terms')
+    expect(PRERENDER_ROUTES).toContain('/privacy')
+    expect(PRERENDER_ROUTES).toContain('/refunds')
+
+    for (const legalRoute of ['/terms', '/privacy', '/refunds'] as const) {
+      const legalHtml = renderRoute(legalRoute).html
+      expect(legalHtml, `${legalRoute} Convee`).toContain('Convee')
+      expect(legalHtml, `${legalRoute} Paddle.com`).toContain('Paddle.com')
+      expect(legalHtml, `${legalRoute} support email`).toContain('support@aisaaskit.app')
+    }
+    expect(renderRoute('/terms').html).toContain('not a payment processor')
+    expect(renderRoute('/refunds').html).toContain('14-day full refund guarantee')
 
     for (const route of PRERENDER_ROUTES) {
       const { html, head } = renderRoute(route)

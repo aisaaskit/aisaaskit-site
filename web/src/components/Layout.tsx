@@ -83,6 +83,18 @@ export function Layout({
             <a href="/llms.txt">llms.txt</a>
           </nav>
         </div>
+        <div className="wrap footer-legal-bar">
+          <span>
+            Operated by <strong>Convee</strong> · Developer SDK &amp; QA/GEO SaaS (not a
+            payment processor) · Paid cloud orders handled by <strong>Paddle.com</strong> as
+            Merchant of Record.
+          </span>
+          <nav className="footer-legal-links" aria-label="Legal">
+            <a href="/terms">Terms of Service</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/refunds">Refund Policy (14-Day)</a>
+          </nav>
+        </div>
       </footer>
     </>
   )

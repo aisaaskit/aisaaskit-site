@@ -97,8 +97,8 @@ const features = [
   ],
   [
     '03',
-    'Multi-driver Stripe & Paddle commerce + Magic Link/OAuth',
-    'Mount @aisaaskit/kit/commerce for Stripe + Paddle checkout, customer portals and idempotent webhooks, Email Magic Link/OTP + Google OAuth sign-in, Better Auth/Clerk/Supabase bridges and ?via= affiliate attribution.',
+    'Bring-your-own Stripe & Paddle SDK adapters + Magic Link/OAuth',
+    'Mount @aisaaskit/kit/commerce code adapters to connect your own Stripe or Paddle merchant account, Email Magic Link/OTP + Google OAuth sign-in, Better Auth/Clerk/Supabase bridges and ?via= affiliate attribution.',
     '/docs/kit#commerce',
     '@aisaaskit/kit/commerce · ?via= affiliates',
   ],

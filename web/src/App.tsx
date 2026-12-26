@@ -9,6 +9,7 @@ import { DocsIndexPage } from './pages/docs/DocsIndexPage.js'
 import { DocsKitPage } from './pages/docs/DocsKitPage.js'
 import { DocsWorkflowsPage } from './pages/docs/DocsWorkflowsPage.js'
 import { HomePage } from './pages/HomePage.js'
+import { LegalPage } from './pages/LegalPage.js'
 import { NotFoundPage } from './pages/NotFoundPage.js'
 import { PackagesPage } from './pages/PackagesPage.js'
 import { PlaygroundPage } from './pages/PlaygroundPage.js'
@@ -41,6 +42,12 @@ function PageSwitch() {
       return <PricingPage />
     case '/audit':
       return <AuditPage />
+    case '/terms':
+      return <LegalPage kind="terms" />
+    case '/privacy':
+      return <LegalPage kind="privacy" />
+    case '/refunds':
+      return <LegalPage kind="refunds" />
     default:
       return <NotFoundPage />
   }

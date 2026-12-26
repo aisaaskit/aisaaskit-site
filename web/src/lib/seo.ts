@@ -96,6 +96,27 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       'Audit any Next.js, Lovable, Bolt or Cloudflare site in 10 seconds across 15 empirical 2026 AI Search / GEO & Edge SSR checks and grab a README badge.',
     breadcrumbLabel: 'GEO Auditor',
   },
+  '/terms': {
+    path: '/terms',
+    title: 'Terms of Service — AISaaS Kit & Console',
+    description:
+      'Terms of Service for AISaaS Kit and AISaaS Console operated by Convee, with Paddle.com as Merchant of Record for cloud plans and blueprints.',
+    breadcrumbLabel: 'Terms of Service',
+  },
+  '/privacy': {
+    path: '/privacy',
+    title: 'Privacy Policy — AISaaS Kit & Console',
+    description:
+      'Privacy Policy for AISaaS Kit and AISaaS Console by Convee: OAuth authentication, Paddle.com billing privacy, telemetry security and deletion.',
+    breadcrumbLabel: 'Privacy Policy',
+  },
+  '/refunds': {
+    path: '/refunds',
+    title: 'Refund Policy — 14-Day Guarantee | AISaaS Kit',
+    description:
+      '14-day full refund policy for AISaaS Console Cloud plans, Patrol Credit Packs and Vertical Production Blueprints billed via Paddle.com.',
+    breadcrumbLabel: 'Refund Policy',
+  },
   '/404': {
     path: '/404',
     title: 'Page not found — AISaaS Kit',

@@ -181,10 +181,13 @@ export function PricingPage() {
         <p className="intro">
           Ship unlimited AI SaaS apps on your own $5/mo Cloudflare Workers account
           with our MIT-licensed SDK, CLI and 14 coding-agent skills (
-          <strong>$0 forever, zero revenue share</strong>). Connect{' '}
+          <strong>$0 forever, open-source developer toolkit</strong>). Connect{' '}
           <a href="https://console.aisaaskit.app">AISaaS Console Cloud</a> when you
           want 4-layer AI margin alerts, daily cloud Playwright QA, weekly GEO
-          visibility tracking and autonomous fleet operations.
+          visibility tracking and autonomous fleet operations. Paid Console plans,
+          credit packs, and Blueprints are operated by Convee and billed via{' '}
+          <strong>Paddle.com</strong> as Merchant of Record with a{' '}
+          <a href="/refunds">14-day refund policy</a>.
         </p>
 
         <section className="pricing-section pricing-tiers-first" aria-labelledby="cloud-tiers-heading">
@@ -289,9 +292,10 @@ export function PricingPage() {
           </div>
           <ul className="open-core-list">
             <li>
-              <strong>Multi-Driver Commerce &amp; Auth:</strong> Stripe + Paddle
-              checkout, customer portals &amp; webhooks, Email Magic Link/OTP +
-              Google OAuth, and <code>?via=</code> affiliate attribution.
+              <strong>Bring-Your-Own Billing SDK Wrappers &amp; Auth:</strong>{' '}
+              TypeScript client/webhook helpers for developers&apos; own Stripe or
+              Paddle accounts, Email Magic Link/OTP + Google OAuth, and{' '}
+              <code>?via=</code> affiliate attribution.
             </li>
             <li>
               <strong>Hybrid Credits FinOps Ledger:</strong> D1-native 2-phase{' '}
