@@ -16,7 +16,7 @@ export const PACKAGES_FAQ: readonly FaqItem[] = [
   {
     question: 'Are the AISaaS Kit npm packages and cloudflare-saas-starter-lite MIT licensed?',
     answer:
-      'Yes. aisaaskit, create-aisaaskit, @aisaaskit/kit, @aisaaskit/core, @aisaaskit/sandbox-runner, @aisaaskit/extractors, all 16 pure aisaaskit-* L0–L2 skills and the companion https://github.com/aisaaskit/cloudflare-saas-starter-lite repository are MIT open-source with zero revenue share.',
+      'Yes. aisaaskit, create-aisaaskit, @aisaaskit/kit, @aisaaskit/core, @aisaaskit/sandbox-runner, @aisaaskit/extractors, all 14 pure aisaaskit-* L0–L2 skills and the companion https://github.com/aisaaskit/cloudflare-saas-starter-lite repository are MIT open-source with zero revenue share.',
   },
 ]
 
@@ -47,7 +47,7 @@ export function PackagesPage() {
           eyebrow={`Short answer · MIT TypeScript SDK v${version}`}
           heading="Modular TypeScript SDK & CLI for Cloudflare Workers AI SaaS"
           leadLabel="Short answer:"
-          summary="AISaaS Kit publishes eight MIT npm packages — led by aisaaskit (CLI), @aisaaskit/kit (Workers + D1/R2 runtime, Paddle & Stripe commerce, Hybrid Credits, AI cost guardrails, RFC 8058 email, Agent v2 & edge SEO), @aisaaskit/core (contracts & exit codes 0..9) and @aisaaskit/plugin-patrol — alongside github.com/aisaaskit/kit, the companion MIT starter cloudflare-saas-starter-lite and 16 pure aisaaskit-* L0–L2 coding-agent skills."
+          summary="AISaaS Kit publishes eight MIT npm packages — led by aisaaskit (CLI), @aisaaskit/kit (Workers + D1/R2 runtime, Paddle & Stripe commerce, Hybrid Credits, AI cost guardrails, RFC 8058 email, Agent v2 & edge SEO), @aisaaskit/core (contracts & exit codes 0..9) and @aisaaskit/plugin-patrol — alongside github.com/aisaaskit/kit, the companion MIT starter cloudflare-saas-starter-lite and 14 pure aisaaskit-* L0–L2 coding-agent skills."
         />
         <p className="sources">
           Direct registry &amp; source links ·{' '}
@@ -80,7 +80,7 @@ export function PackagesPage() {
             alt="Isometric illustration of modular AISaaS Kit npm packages wired together on a precision circuit grid"
           />
           <p className="art-caption">
-            Published MIT npm modules &amp; 16 pure aisaaskit-* L0–L2 coding-agent
+            Published MIT npm modules &amp; 14 pure aisaaskit-* L0–L2 coding-agent
             skills
           </p>
         </div>
@@ -110,12 +110,12 @@ export function PackagesPage() {
           />
         ))}
         <section id="skills" data-switch="">
-          <h2>Agent skills (16 pure aisaaskit-* · 3 layers)</h2>
+          <h2>Agent skills (14 pure aisaaskit-* · 3 layers)</h2>
           <p>
-            Choose your coding environment to install all 16 canonical skills across{' '}
+            Choose your coding environment to install all 14 canonical skills across{' '}
             <strong>L0 Entrypoints (2)</strong>,{' '}
-            <strong>L1 Workflows &amp; Loops (8)</strong> and{' '}
-            <strong>L2 Specialist Guards &amp; Extensions (6)</strong>. Run the
+            <strong>L1 Workflows &amp; Loops (7)</strong> and{' '}
+            <strong>L2 Specialist Guards &amp; Extensions (5)</strong>. Run the
             preview first and check the destination before installing.
           </p>
           <div className="choices" role="group" aria-label="Coding environment">

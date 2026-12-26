@@ -62,7 +62,7 @@ export const links: RelatedLinkItem[] = [
   [
     '/docs/workflows',
     'Agent workflows',
-    'Seven prompt recipes, approval guardrails and all 16 L0–L2 skills.',
+    'Seven prompt recipes, approval guardrails and all 14 L0–L2 skills.',
   ],
   ['/docs/cli', 'CLI reference', 'Inspect 18 services, Wiki, Vault, GEO matrix and exit codes 0..9.'],
   [
@@ -77,7 +77,7 @@ export const links: RelatedLinkItem[] = [
     'Growth & evolution',
     '4-layer FinOps, lifecycle email/outreach, Opportunity Wiki, 2026 GEO matrix and L1–L4 loops.',
   ],
-  ['/packages', 'Packages', 'Browse npm modules and 16 pure aisaaskit-* skills.'],
+  ['/packages', 'Packages', 'Browse npm modules and 14 pure aisaaskit-* skills.'],
   ['/playground', 'Playground', 'Configure an agent in your browser.'],
   [
     '/pricing',
@@ -101,9 +101,9 @@ export const skills = [
   [
     'aisaaskit-platform-evolve',
     'L0 · Entrypoint',
-    'Primary M0–M4 platform self-evolution entrypoint for friction triage, gates and rollout, paired with aisaaskit meta next.',
+    'Primary M0–M4 platform self-evolution entrypoint consuming LoopLog × AppGraph telemetry for blind-replay skill/workflow upgrades and A4 sign-off, paired with aisaaskit meta next.',
   ],
-  // L1 — Workflows & Closed Loops (8: 4 Single-Project + 4 Platform/Fleet)
+  // L1 — Workflows & Closed Loops (7: 4 Single-Project Core + 3 Platform/Fleet)
   [
     'aisaaskit-site-discovery',
     'L1 · Project Pipeline',
@@ -139,12 +139,7 @@ export const skills = [
     'L1 · Platform & Fleet',
     'Orchestrate @aisaaskit/core, @aisaaskit/kit, CLI, template and plugin contract audits with 4-gate canary rollout.',
   ],
-  [
-    'aisaaskit-loop-evolve',
-    'L1 · Platform & Fleet',
-    'Consume LoopLog × AppGraph telemetry to propose single-variable skill/workflow edits verified via blind replay and A4 sign-off.',
-  ],
-  // L2 — Specialist Guards & Extensions (6)
+  // L2 — Specialist Guards & Extensions (5)
   [
     'aisaaskit-ui-craft',
     'L2 · Specialist Guard',
@@ -156,14 +151,9 @@ export const skills = [
     'Enforce 15+ SSR SEO/GEO guards: first paint, canonical/hreflang, AnswerCard, FAQ JSON-LD parity and GSC/IndexNow signals.',
   ],
   [
-    'aisaaskit-topic-research',
+    'aisaaskit-research',
     'L2 · Specialist Guard',
-    'Synthesize multi-source market, pricing, technical or policy research into comparison matrices and Go/No-Go briefs.',
-  ],
-  [
-    'aisaaskit-competitor-research',
-    'L2 · Specialist Guard',
-    'Run read-only competitor teardowns across positioning, pricing/paywall, UX funnel, SEO/GEO visibility and counter-moves.',
+    'Run dual-mode read-only research: multi-source topic synthesis (market, pricing, policy) and competitor teardowns (positioning, paywall, UX funnel, SEO/GEO gap & counter-moves).',
   ],
   [
     'aisaaskit-game-release',
@@ -206,7 +196,7 @@ export const faq: FaqItem[] = [
     question:
       'What makes AISaaS Kit a coding-agent-first SaaS starter kit for Cloudflare Workers and D1?',
     answer:
-      'Every aisaaskit CLI command returns structured JSON with deterministic exit codes 0..9, 4-level progressive schema discovery (aisaaskit schema --json), aisaaskit next / aisaaskit meta next state guidance, 16 unified L0–L2 aisaaskit-* skills (Claude Code, Codex, Cursor, Antigravity, Windsurf), machine-readable /SKILL.md + Hosted /mcp docs, and strict A4 human approval tokens before destructive D1 migrations or production pushes.',
+      'Every aisaaskit CLI command returns structured JSON with deterministic exit codes 0..9, 4-level progressive schema discovery (aisaaskit schema --json), aisaaskit next / aisaaskit meta next state guidance, 14 pure L0–L2 aisaaskit-* skills (Claude Code, Codex, Cursor, Antigravity, Windsurf), machine-readable /SKILL.md + Hosted /mcp docs, and strict A4 human approval tokens before destructive D1 migrations or production pushes.',
   },
   {
     question:
@@ -222,7 +212,7 @@ export const faq: FaqItem[] = [
   {
     question: 'Can I use @aisaaskit/kit outside Cloudflare Workers?',
     answer:
-      'Yes. Cloudflare Workers ($0–$5/mo baseline) is the first-class built-in deploy adapter today, while @aisaaskit/kit is built on portable Web-Standard Request/Response handlers and swappable adapters (Cloudflare D1, Node SQLite, PostgreSQL, MySQL, R2/S3 and KV/Redis). The entire core SDK, CLI and 16 pure aisaaskit-* coding-agent skills are MIT-licensed with zero lock-in.',
+      'Yes. Cloudflare Workers ($0–$5/mo baseline) is the first-class built-in deploy adapter today, while @aisaaskit/kit is built on portable Web-Standard Request/Response handlers and swappable adapters (Cloudflare D1, Node SQLite, PostgreSQL, MySQL, R2/S3 and KV/Redis). The entire core SDK, CLI and 14 pure aisaaskit-* coding-agent skills are MIT-licensed with zero lock-in.',
   },
   {
     question:

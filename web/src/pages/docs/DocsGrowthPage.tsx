@@ -65,7 +65,7 @@ const LOOPS = [
     metric: 'SDK Audits & Specialist Guards',
     version: 'Loop 2 · L1 + L2',
     purpose:
-      'aisaaskit-loop-sdk, aisaaskit-ui-craft, aisaaskit-seo-geo, aisaaskit-topic-research, aisaaskit-competitor-research, aisaaskit-game-release & aisaaskit-ml-loop: enforce SDK contracts, architectural UI polish, 15+ SSR SEO/GEO guards, research briefs, HTML5 game budgets and 3–5B vertical model canary routing.',
+      'aisaaskit-loop-sdk, aisaaskit-ui-craft, aisaaskit-seo-geo, aisaaskit-research, aisaaskit-game-release & aisaaskit-ml-loop: enforce SDK contracts, architectural UI polish, 15+ SSR SEO/GEO guards, dual-mode topic & competitor research, HTML5 game budgets and 3–5B vertical model canary routing.',
   },
   {
     metric: 'Growth, FinOps & Outreach',
@@ -75,9 +75,9 @@ const LOOPS = [
   },
   {
     metric: 'Platform Meta-Evolution',
-    version: 'Loop 4 · L0 + L1',
+    version: 'Loop 4 · L0',
     purpose:
-      'aisaaskit-platform-evolve & aisaaskit-loop-evolve with aisaaskit meta next, Console LoopLogs & ai eval: diagnose recurring regressions, propose single-variable skill or workflow edits, verify via blind replay gates and promote only with A4 human sign-off.',
+      'aisaaskit-platform-evolve with aisaaskit meta next, Console LoopLogs & ai eval: diagnose recurring regressions, propose single-variable skill or workflow edits, verify via blind replay gates and promote only with A4 human sign-off.',
   },
 ] as const
 
@@ -232,7 +232,7 @@ aisaaskit growth indexnow --project my-app --env production --urls https://my-ap
       </div>
       <p>
         Execution traces, eval scorecards, QA findings and growth verdicts stream
-        into Control Plane LoopLogs. Four nested feedback loops powered by 16 pure{' '}
+        into Control Plane LoopLogs. Four nested feedback loops powered by 14 pure{' '}
         <code>aisaaskit-*</code> skills (across L0 Entrypoints, L1 Workflows &amp;
         Loops and L2 Specialist Guards) turn production evidence into safer code,
         healthier margins and sharper agent workflows without relaxing human
@@ -240,8 +240,8 @@ aisaaskit growth indexnow --project my-app --env production --urls https://my-ap
       </p>
       <ComparisonTable
         id="loop-levels"
-        heading="Four feedback loops across 16 L0–L2 skills"
-        caption="Each loop operates on verified telemetry and enforces explicit promotion gates across all 16 pure aisaaskit-* skills."
+        heading="Four feedback loops across 14 L0–L2 skills"
+        caption="Each loop operates on verified telemetry and enforces explicit promotion gates across all 14 pure aisaaskit-* skills."
         columns={['Loop', 'Layer', 'Skills & closed-loop responsibility']}
         rows={LOOPS}
       />

@@ -58,9 +58,9 @@ const synergy = [
     '/docs/cli',
   ],
   [
-    'Skills · 16 SOPs',
+    'Skills · 14 SOPs',
     '3-layer agent playbooks',
-    '16 pure aisaaskit-* skills across L0 entrypoints (2), L1 workflows & loops (8) and L2 specialist guards (6) for Claude Code, Codex, Cursor and Antigravity.',
+    '14 pure aisaaskit-* skills across L0 entrypoints (2), L1 workflows & loops (7) and L2 specialist guards (5) for Claude Code, Codex, Cursor and Antigravity.',
     '/docs/workflows',
   ],
   [
@@ -78,7 +78,7 @@ const loopStages = [
   ['04', 'Self-Repair', 'Canary evals & LoopLogs', '/docs/evals'],
   ['05', 'FinOps & Growth', '4-layer margin & tests', '/docs/growth'],
   ['06', 'GEO & Email', 'RFC 8058 drips & matrix', '/docs/growth#distribution'],
-  ['07', 'L4 Evolve', 'Blind replay → 16 Skills', '/docs/growth#evolution'],
+  ['07', 'L4 Evolve', 'Blind replay → 14 Skills', '/docs/growth#evolution'],
 ] as const
 
 const features = [
@@ -129,7 +129,7 @@ const features = [
     '4-layer AI unit economics & L1–L4 closed-loop evolution',
     'Unify LLM inference, sandbox compute, edge/distribution spend and Stripe/Paddle net revenue in AISaaS Console with negative-margin alerts, statistical observation-window experiments and A4-gated blind-replay skill evolution.',
     '/docs/growth',
-    'console.aisaaskit.app · 16 skills · L0–L2',
+    'console.aisaaskit.app · 14 skills · L0–L2',
   ],
 ] as const
 
@@ -257,7 +257,7 @@ export function HomePage() {
                   />
                 </div>
                 <p className="agent-note">
-                  Equips all 16 pure <code>aisaaskit-*</code> skills (L0–L2) · Swap <code>claude</code> for{' '}
+                  Equips all 14 pure <code>aisaaskit-*</code> skills (L0–L2) · Swap <code>claude</code> for{' '}
                   <code>codex</code>, <code>cursor</code>, <code>antigravity</code>{' '}
                   or <code>all</code> · <a href="/docs/workflows">7 prompt recipes →</a>
                 </p>
@@ -368,7 +368,7 @@ export function HomePage() {
             eyebrow={`Entity definition · v${version}`}
             heading="What is AISaaS Kit?"
             leadLabel="Short answer:"
-            summary="AISaaS Kit is an MIT open-core TypeScript AI SaaS stack (@aisaaskit/core, @aisaaskit/kit, the aisaaskit CLI, 16 pure aisaaskit-* coding-agent skills across L0–L2 and console.aisaaskit.app) for shipping and autonomously growing profitable AI SaaS on Cloudflare Workers, D1 and R2 at a $0–$5/mo edge baseline. It unifies multi-driver Stripe & Paddle billing, a D1-native Hybrid Credits FinOps ledger, RFC 8058 lifecycle email drips, 15-rule GEO SSR prerendering, 24/7 Playwright browser QA and 4-layer AI unit economics."
+            summary="AISaaS Kit is an MIT open-core TypeScript AI SaaS stack (@aisaaskit/core, @aisaaskit/kit, the aisaaskit CLI, 14 pure aisaaskit-* coding-agent skills across L0–L2 and console.aisaaskit.app) for shipping and autonomously growing profitable AI SaaS on Cloudflare Workers, D1 and R2 at a $0–$5/mo edge baseline. It unifies multi-driver Stripe & Paddle billing, a D1-native Hybrid Credits FinOps ledger, RFC 8058 lifecycle email drips, 15-rule GEO SSR prerendering, 24/7 Playwright browser QA and 4-layer AI unit economics."
             highlights={[
               '$5/mo edge runtime & full portability: Cloudflare Workers (<10ms V8 cold start), D1 SQL and R2 storage out of the box, plus swappable Node SQLite, PostgreSQL, MySQL and S3 Web-Standard adapters with zero lock-in.',
               'Stripe & Paddle + Hybrid Credits FinOps: Managed @aisaaskit/kit/commerce (Stripe + Paddle checkout/webhooks/portal, Email Magic Link/OTP + Google OAuth, ?via= affiliates) paired with @aisaaskit/kit/credits (2-phase reserve/commit/release, FIFO expiring grants + permanent top-ups, 14-day introCredits & anti-underpricing gates).',
@@ -381,7 +381,7 @@ export function HomePage() {
         <section className="section synergy-wrap" aria-labelledby="synergy-heading">
           <div className="eyebrow">Commercial &amp; engineering stack</div>
           <div className="section-head">
-            <h2 id="synergy-heading">Runtime × CLI × 16 Skills × Growth Cloud</h2>
+            <h2 id="synergy-heading">Runtime × CLI × 14 Skills × Growth Cloud</h2>
             <a href="/pricing">Compare MIT Open-Core vs. Console Cloud →</a>
           </div>
           <div className="synergy">
@@ -488,11 +488,11 @@ export function HomePage() {
               </div>
               <div className="visual-card-body">
                 <div className="kicker">
-                  16 Official Skills · L0–L2 Architecture <span>↗</span>
+                  14 Official Skills · L0–L2 Architecture <span>↗</span>
                 </div>
                 <h3>Coding-agent playbooks &amp; A4 release gates</h3>
                 <p>
-                  Equip Claude Code, Codex, Cursor or Antigravity with 16 pure{' '}
+                  Equip Claude Code, Codex, Cursor or Antigravity with 14 pure{' '}
                   <code>aisaaskit-*</code> skills across L0/L1/L2,{' '}
                   <code>aisaaskit next</code> / <code>meta next</code> routing and
                   zero-plaintext Vault credentials.
@@ -605,7 +605,7 @@ export function HomePage() {
             rows={packages}
           />
           <a className="more" href="/packages">
-            Installation commands and all 16 skills →
+            Installation commands and all 14 skills →
           </a>
         </div>
 
@@ -617,7 +617,7 @@ export function HomePage() {
                 Ship your next profitable AI SaaS on $5/mo Cloudflare Workers
               </h2>
               <p>
-                Install the MIT SDK and all 16 pure <code>aisaaskit-*</code>{' '}
+                Install the MIT SDK and all 14 pure <code>aisaaskit-*</code>{' '}
                 coding-agent skills locally with zero lock-in, or audit any
                 production URL across 15 empirical 2026 GEO &amp; Edge SSR checks
                 in 10 seconds.
@@ -658,7 +658,7 @@ export function HomePage() {
                 <a href="https://www.npmjs.com/package/@aisaaskit/core">
                   @aisaaskit/core ↗
                 </a>{' '}
-                · <a href="/packages">All packages &amp; 16 skills →</a>
+                · <a href="/packages">All packages &amp; 14 skills →</a>
               </p>
             </div>
           </div>

@@ -101,7 +101,7 @@ const MATRIX_COLUMNS = [
 
 const MATRIX_ROWS = [
   [
-    'MIT SDK, CLI & 16 Agent Skills',
+    'MIT SDK, CLI & 14 Agent Skills',
     'Full access ($0 forever)',
     'Full access ($0 forever)',
     'Full access ($0 forever)',
@@ -146,9 +146,9 @@ const MATRIX_ROWS = [
 
 export const PRICING_FAQ: readonly FaqItem[] = [
   {
-    question: 'Is the AISaaS Kit SDK, CLI and 16-skill pack really $0 forever with zero lock-in?',
+    question: 'Is the AISaaS Kit SDK, CLI and 14-skill pack really $0 forever with zero lock-in?',
     answer:
-      'Yes. @aisaaskit/core, @aisaaskit/kit (including Hybrid Credits Ledger, Stripe & Paddle commerce, Email Magic Link/OTP + Google OAuth, RFC 8058 lifecycle email, Agent Protocol v2, Hosted MCP and edge SEO/GEO), create-aisaaskit templates, @aisaaskit/extractors and all 16 pure aisaaskit-* skills across L0–L2 are MIT-licensed. You deploy directly to your own Cloudflare account (or Node/Postgres/S3) and keep 100% of your Stripe and Paddle revenue.',
+      'Yes. @aisaaskit/core, @aisaaskit/kit (including Hybrid Credits Ledger, Stripe & Paddle commerce, Email Magic Link/OTP + Google OAuth, RFC 8058 lifecycle email, Agent Protocol v2, Hosted MCP and edge SEO/GEO), create-aisaaskit templates, @aisaaskit/extractors and all 14 pure aisaaskit-* skills across L0–L2 are MIT-licensed. You deploy directly to your own Cloudflare account (or Node/Postgres/S3) and keep 100% of your Stripe and Paddle revenue.',
   },
   {
     question: 'What cloud infrastructure bill do I pay Cloudflare directly?',
@@ -180,7 +180,7 @@ export function PricingPage() {
         <h1>MIT Open-Core SDK. Autonomous Growth Cloud.</h1>
         <p className="intro">
           Ship unlimited AI SaaS apps on your own $5/mo Cloudflare Workers account
-          with our MIT-licensed SDK, CLI and 16 pure <code>aisaaskit-*</code>{' '}
+          with our MIT-licensed SDK, CLI and 14 pure <code>aisaaskit-*</code>{' '}
           coding-agent skills (
           <strong>$0 forever, open-source developer toolkit</strong>). Connect{' '}
           <a href="https://console.aisaaskit.app">AISaaS Console Cloud</a> when you
@@ -270,7 +270,7 @@ export function PricingPage() {
             <div>
               <div className="kicker">MIT LICENSE · ZERO LOCK-IN · 0% REVENUE SHARE</div>
               <h2 id="open-core-heading">
-                MIT Open-Core SDK, CLI &amp; 16 Pure Agent Skills
+                MIT Open-Core SDK, CLI &amp; 14 Pure Agent Skills
               </h2>
               <p>
                 Everything required to scaffold, monetize, verify and deploy
@@ -322,8 +322,8 @@ export function PricingPage() {
               <code>lazySandbox</code>, and Streamable HTTP <code>/mcp</code>.
             </li>
             <li>
-              <strong>16 Pure Coding-Agent Skills (L0–L2):</strong> 2 L0
-              entrypoints, 8 L1 workflows &amp; loops and 6 L2 specialist guards —
+              <strong>14 Pure Coding-Agent Skills (L0–L2):</strong> 2 L0
+              entrypoints, 7 L1 workflows &amp; loops and 5 L2 specialist guards —
               100% pure <code>aisaaskit-*</code> for Claude Code, Codex, Cursor,
               Antigravity and Windsurf.
             </li>
@@ -340,7 +340,7 @@ export function PricingPage() {
           eyebrow="Short answer · Transparent two-layer model"
           heading="What is free forever vs. managed in Console Cloud?"
           leadLabel="Short answer:"
-          summary="100% of your app runtime — @aisaaskit/core, @aisaaskit/kit (Stripe & Paddle commerce, Hybrid Credits Ledger, RFC 8058 lifecycle email, Agent Protocol v2, Hosted MCP, edge SEO/GEO), create-aisaaskit templates, the aisaaskit CLI and all 16 pure aisaaskit-* L0–L2 skills — is MIT open-source ($0 forever) with zero vendor lock-in. Optional AISaaS Console Cloud plans start at $0/mo (Hobby), scale to $29/mo (Pro Indie — 70% less than standalone GEO tools), $99/mo (Studio Fleet with 5-seat RBAC, autonomous L1 repair PRs & Karpathy Opportunity Radar) and $399/mo (Enterprise / Self-Hosted), complemented by non-expiring Patrol & Eval Credit Packs ($10 / 250 cr) and Vertical Production Blueprints ($149–$299)."
+          summary="100% of your app runtime — @aisaaskit/core, @aisaaskit/kit (Stripe & Paddle commerce, Hybrid Credits Ledger, RFC 8058 lifecycle email, Agent Protocol v2, Hosted MCP, edge SEO/GEO), create-aisaaskit templates, the aisaaskit CLI and all 14 pure aisaaskit-* L0–L2 skills — is MIT open-source ($0 forever) with zero vendor lock-in. Optional AISaaS Console Cloud plans start at $0/mo (Hobby), scale to $29/mo (Pro Indie — 70% less than standalone GEO tools), $99/mo (Studio Fleet with 5-seat RBAC, autonomous L1 repair PRs & Karpathy Opportunity Radar) and $399/mo (Enterprise / Self-Hosted), complemented by non-expiring Patrol & Eval Credit Packs ($10 / 250 cr) and Vertical Production Blueprints ($149–$299)."
         />
 
         <section className="pricing-section" aria-labelledby="addons-heading">
@@ -428,7 +428,7 @@ export function PricingPage() {
           <table>
             <caption>
               Side-by-side comparison of AISaaS Console Cloud tiers. All tiers run
-              atop the MIT-licensed AISaaS Kit SDK, CLI and 16 pure aisaaskit-* skills.
+              atop the MIT-licensed AISaaS Kit SDK, CLI and 14 pure aisaaskit-* skills.
             </caption>
             <thead>
               <tr>

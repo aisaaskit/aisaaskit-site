@@ -124,7 +124,7 @@ export const examples: ReadonlyArray<readonly [string, string, string]> = [
   [
     'Equip Coding Agent',
     equip,
-    'Install the CLI, equip all 16 pure aisaaskit-* L0–L2 skills, print MCP config, and inspect your next single-project or platform-evolution step.',
+    'Install the CLI, equip all 14 pure aisaaskit-* L0–L2 skills, print MCP config, and inspect your next single-project or platform-evolution step.',
   ],
   [
     'Agent + Sandbox (SDK)',

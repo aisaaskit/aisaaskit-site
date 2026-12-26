@@ -11,12 +11,12 @@ export const DOCS_WORKFLOWS_FAQ: readonly FaqItem[] = [
     question:
       'How do coding agents use AISaaS Kit as a starter kit for Cloudflare Workers and D1?',
     answer:
-      'Install all 16 pure aisaaskit-* skills across L0–L2 with aisaaskit skill install --global --agent all and connect the read-only MCP config (aisaaskit mcp config --client claude). Agents start with aisaaskit next or aisaaskit meta next, discover exact flags via aisaaskit schema --json, scaffold Workers + D1 apps, run qa billing and Playwright walkthroughs on sandbox, and pause for an explicit human approval token before production.',
+      'Install all 14 pure aisaaskit-* skills across L0–L2 with aisaaskit skill install --global --agent all and connect the read-only MCP config (aisaaskit mcp config --client claude). Agents start with aisaaskit next or aisaaskit meta next, discover exact flags via aisaaskit schema --json, scaffold Workers + D1 apps, run qa billing and Playwright walkthroughs on sandbox, and pause for an explicit human approval token before production.',
   },
   {
-    question: 'Which coding agents support the 16 official AISaaS Kit workflow skills?',
+    question: 'Which coding agents support the 14 official AISaaS Kit workflow skills?',
     answer:
-      'The CLI installs all 16 pure aisaaskit-* skills (2 L0 entrypoints, 8 L1 workflows & loops, 6 L2 specialist guards) directly for Claude Code, Codex, Cursor, Antigravity, Windsurf and OpenCode, backed by the machine-readable https://aisaaskit.app/SKILL.md guide and Hosted Streamable HTTP /mcp docs endpoint.',
+      'The CLI installs all 14 pure aisaaskit-* skills (2 L0 entrypoints, 7 L1 workflows & loops, 5 L2 specialist guards) directly for Claude Code, Codex, Cursor, Antigravity, Windsurf and OpenCode, backed by the machine-readable https://aisaaskit.app/SKILL.md guide and Hosted Streamable HTTP /mcp docs endpoint.',
   },
   {
     question: 'Can a coding agent deploy to production or run destructive D1 migrations alone?',
@@ -80,7 +80,7 @@ aisaaskit growth cred list --env production --json`,
   {
     id: 'growth',
     title: '5. Multi-site growth audit, 2026 GEO matrix & competitor research',
-    skills: 'aisaaskit-loop-growth · aisaaskit-competitor-research · aisaaskit-topic-research',
+    skills: 'aisaaskit-loop-growth · aisaaskit-research',
     prompt:
       'Check Control Plane analytics freshness first, run a cross-site growth audit, 8-dimension diagnosis, 4-layer unit economics and live 2026 SEO/GEO matrix probe for my-app, expand non-cannibalizing keywords via growth keyword-expand and queue deduplicated GEO evolution work orders.',
     commands: `aisaaskit growth sync status --env production --json
@@ -107,7 +107,7 @@ aisaaskit growth indexnow --project my-app --env production --urls https://my-ap
   {
     id: 'release',
     title: '7. SDK contract audit, L4 blind replay & reviewed production release',
-    skills: 'aisaaskit-platform-evolve · aisaaskit-loop-sdk · aisaaskit-loop-evolve',
+    skills: 'aisaaskit-platform-evolve · aisaaskit-loop-sdk',
     prompt:
       'Run aisaaskit meta next --json to inspect platform health, verify dual-line SDK compliance and sandbox checks are green, generate a production deployment plan with aisaaskit deploy plan --env production --json, summarize the commit, migrations and build proof, and STOP to wait for my explicit production approval token before pushing.',
     commands: `aisaaskit meta next --json
@@ -163,12 +163,12 @@ export function DocsWorkflowsPage() {
   return (
     <DocsLayout
       heading="Agent workflows"
-      description="Seven ready-to-copy prompt recipes, human-vs-agent approval guardrails and all 16 pure aisaaskit-* skills across L0–L2 for building, monetizing and growing AI SaaS with a coding agent."
+      description="Seven ready-to-copy prompt recipes, human-vs-agent approval guardrails and all 14 pure aisaaskit-* skills across L0–L2 for building, monetizing and growing AI SaaS with a coding agent."
       illustration={{
         src: '/img/agent-workflows.webp',
         alt: 'Isometric illustration of coding-agent skill cards feeding a CLI console and scanned release capsule',
         caption:
-          '16 pure aisaaskit-* skills across 3 layers (L0 Entrypoints · L1 Workflows & Loops · L2 Specialist Guards) under explicit human production guardrails.',
+          '14 pure aisaaskit-* skills across 3 layers (L0 Entrypoints · L1 Workflows & Loops · L2 Specialist Guards) under explicit human production guardrails.',
       }}
     >
       <AnswerCard
@@ -177,7 +177,7 @@ export function DocsWorkflowsPage() {
         eyebrow="Short answer · Coding-agent-first starter kit"
         heading="Autonomous Cloudflare Workers + D1 workflows with human release gates"
         leadLabel="Short answer:"
-        summary="AISaaS Kit equips Claude Code, Codex, Cursor, Antigravity and Windsurf with 16 pure aisaaskit-* skills organized in 3 layers (2 L0 entrypoints paired with aisaaskit next / meta next, 8 L1 workflows & loops, 6 L2 specialist guards), progressive JSON CLI schemas (exit codes 0..9), Hosted /mcp documentation and strict A4 human approval tokens."
+        summary="AISaaS Kit equips Claude Code, Codex, Cursor, Antigravity and Windsurf with 14 pure aisaaskit-* skills organized in 3 layers (2 L0 entrypoints paired with aisaaskit next / meta next, 7 L1 workflows & loops, 5 L2 specialist guards), progressive JSON CLI schemas (exit codes 0..9), Hosted /mcp documentation and strict A4 human approval tokens."
       />
       <p>
         Equip your agent once with{' '}
@@ -216,12 +216,12 @@ export function DocsWorkflowsPage() {
         rows={GUARDRAILS}
       />
 
-      <h2 id="skills-matrix">Official skills matrix (16 skills · 3 layers)</h2>
+      <h2 id="skills-matrix">Official skills matrix (14 skills · 3 layers)</h2>
       <p>
-        All 16 canonical skills use pure <code>aisaaskit-*</code> naming with zero
+        All 14 canonical skills use pure <code>aisaaskit-*</code> naming with zero
         legacy aliases, organized into <strong>L0 Entrypoints (2)</strong>,{' '}
-        <strong>L1 Workflows &amp; Closed Loops (8: 4 single-project + 4 platform/fleet)</strong>{' '}
-        and <strong>L2 Specialist Guards &amp; Extensions (6)</strong>. Install
+        <strong>L1 Workflows &amp; Closed Loops (7: 4 single-project core + 3 platform/fleet)</strong>{' '}
+        and <strong>L2 Specialist Guards &amp; Extensions (5)</strong>. Install
         globally with <code>aisaaskit skill install --global --agent all</code>,
         route your next step with <code>aisaaskit next</code> /{' '}
         <code>aisaaskit meta next</code>, or target one workflow with{' '}
