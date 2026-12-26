@@ -595,48 +595,72 @@ export function HomePage() {
         <Comparison />
 
         <div className="section">
-          <div className="eyebrow">MIT Open-Core Ecosystem</div>
-          <div className="art-frame home-visual">
-            <ResponsivePicture
-              src="/img/ecosystem-packages.webp"
-              webpSrc="/img/ecosystem-packages.webp"
-              width={1280}
-              height={720}
-              alt="Isometric illustration of seven modular AISaaS Kit packages connected on a precision circuit grid"
-            />
-            <p className="art-caption">
-              Modular MIT npm ecosystem · CLI, scaffolder, portable Kit runtime,
-              core contracts, sandbox runner and extractors (v0.1.1)
-            </p>
-          </div>
+          <div className="eyebrow">MIT Open-Core Packages · v{version}</div>
           <ComparisonTable
-            heading="Packages"
-            caption="Published MIT npm modules"
+            heading="Published MIT npm modules"
+            caption="Modular TypeScript SDK, CLI and runtime adapters"
             columns={['Package', 'Version', 'Responsibility']}
             rows={packages}
           />
-          <p className="sources">
-            Open-source links ·{' '}
-            <a href="https://github.com/aisaaskit/cloudflare-saas-starter-lite">
-              cloudflare-saas-starter-lite (MIT Starter) ↗
-            </a>{' '}
-            ·{' '}
-            <a href="https://www.npmjs.com/package/aisaaskit">
-              npm: aisaaskit ↗
-            </a>{' '}
-            ·{' '}
-            <a href="https://www.npmjs.com/package/@aisaaskit/kit">
-              npm: @aisaaskit/kit ↗
-            </a>{' '}
-            ·{' '}
-            <a href="https://www.npmjs.com/package/@aisaaskit/core">
-              npm: @aisaaskit/core ↗
-            </a>
-          </p>
           <a className="more" href="/packages">
             Installation commands and all 14 skills →
           </a>
         </div>
+
+        <section className="section obsidian-cta" aria-labelledby="obsidian-cta-heading">
+          <div className="obsidian-cta-grid">
+            <div>
+              <div className="eyebrow">MIT Open-Core · v{version}</div>
+              <h2 id="obsidian-cta-heading">
+                Ship your next profitable AI SaaS on $5/mo Cloudflare Workers
+              </h2>
+              <p>
+                Install the MIT SDK and all 14 coding-agent skills locally with
+                zero lock-in, or audit any production URL across 15 empirical
+                2026 GEO &amp; Edge SSR checks in 10 seconds.
+              </p>
+              <div className="obsidian-cta-actions">
+                <a className="button blue" href="/docs">
+                  Start Building Free <span>→</span>
+                </a>
+                <a className="button obsidian-ghost" href="/audit">
+                  Run 10s Live Audit
+                </a>
+                <a
+                  className="button obsidian-ghost"
+                  href="https://github.com/aisaaskit/kit"
+                >
+                  GitHub (MIT) ↗
+                </a>
+              </div>
+            </div>
+            <div className="obsidian-cta-code">
+              <Code
+                label="Zero-install audit or scaffold"
+                code={`npx aisaaskit qa seo --url https://your-app.com\nnpm create aisaaskit@latest my-app`}
+              />
+              <p className="obsidian-sources">
+                <a href="https://github.com/aisaaskit/cloudflare-saas-starter-lite">
+                  cloudflare-saas-starter-lite ↗
+                </a>{' '}
+                ·{' '}
+                <a href="https://www.npmjs.com/package/aisaaskit">
+                  npm: aisaaskit ↗
+                </a>{' '}
+                ·{' '}
+                <a href="https://www.npmjs.com/package/@aisaaskit/kit">
+                  @aisaaskit/kit ↗
+                </a>{' '}
+                ·{' '}
+                <a href="https://www.npmjs.com/package/@aisaaskit/core">
+                  @aisaaskit/core ↗
+                </a>{' '}
+                · <a href="/packages">All packages &amp; 14 skills →</a>
+              </p>
+            </div>
+          </div>
+        </section>
+
         <div className="section">
           <FaqAccordion items={faq} />
         </div>

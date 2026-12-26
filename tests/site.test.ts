@@ -917,6 +917,9 @@ describe('published contracts', () => {
     expect(homeHtml).toContain('https://www.npmjs.com/package/aisaaskit')
     expect(homeHtml).toContain('https://www.npmjs.com/package/@aisaaskit/kit')
     expect(homeHtml).toContain('https://www.npmjs.com/package/@aisaaskit/core')
+    // Zero literal Markdown backticks leaked into rendered visible HTML text
+    const homeVisible = homeHtml.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '')
+    expect(homeVisible, 'no literal markdown backticks on /').not.toMatch(/`[^`<]{2,40}`/)
 
     // Every canonical URL in public/sitemap.xml must be 1-hop reachable via native <a href> from /
     const sitemapXml = readFileSync('public/sitemap.xml', 'utf8')

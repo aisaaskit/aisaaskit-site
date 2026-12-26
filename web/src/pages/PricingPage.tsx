@@ -210,14 +210,53 @@ export function PricingPage() {
           visibility tracking and autonomous fleet operations.
         </p>
 
-        <AnswerCard
-          id="pricing-short-answer"
-          variant="capsule"
-          eyebrow="Short answer · Transparent two-layer model"
-          heading="What is free forever vs. managed in Console Cloud?"
-          leadLabel="Short answer:"
-          summary="100% of your app runtime — @aisaaskit/core, @aisaaskit/kit (Stripe & Paddle commerce, Hybrid Credits Ledger, RFC 8058 lifecycle email, Agent Protocol v2, Hosted MCP, edge SEO/GEO), create-aisaaskit templates, the aisaaskit CLI and all 14 official skills — is MIT open-source ($0 forever) with zero vendor lock-in. Optional AISaaS Console Cloud plans start at $0/mo (Hobby), scale to $29/mo (Pro Indie — 70% less than standalone GEO tools), $99/mo (Studio Fleet with 5-seat RBAC, autonomous L1 repair PRs & Karpathy Opportunity Radar) and $399/mo (Enterprise / Self-Hosted), complemented by non-expiring Patrol & Eval Credit Packs ($10 / 250 cr) and Vertical Production Blueprints ($149–$299)."
-        />
+        <section className="pricing-section pricing-tiers-first" aria-labelledby="cloud-tiers-heading">
+          <div className="pricing-tiers-head">
+            <div>
+              <div className="eyebrow">Managed Control Plane · console.aisaaskit.app</div>
+              <h2 id="cloud-tiers-heading">AISaaS Console Cloud Tiers</h2>
+            </div>
+            <a className="mit-strip-pill" href="#open-core-heading">
+              <span>MIT SDK &amp; CLI</span> <strong>$0 forever</strong> · View included modules ↓
+            </a>
+          </div>
+
+          <div className="pricing-grid">
+            {CLOUD_TIERS.map((tier) => (
+              <article
+                key={tier.id}
+                className={tier.featured ? 'tier-card featured' : 'tier-card'}
+                aria-labelledby={`tier-${tier.id}`}
+              >
+                <div className="tier-top">
+                  <div className="tier-name-row">
+                    <h3 id={`tier-${tier.id}`}>{tier.name}</h3>
+                    {tier.badge ? (
+                      <span className="tier-badge">{tier.badge}</span>
+                    ) : null}
+                  </div>
+                  <div className="tier-price">
+                    <strong>{tier.price}</strong>
+                    <span>{tier.period}</span>
+                  </div>
+                  <div className="tier-quota">{tier.quota}</div>
+                  <p>{tier.summary}</p>
+                </div>
+                <ul className="tier-features">
+                  {tier.features.map((feat) => (
+                    <li key={feat}>{feat}</li>
+                  ))}
+                </ul>
+                <a
+                  className={tier.featured ? 'button blue tier-cta' : 'button tier-cta'}
+                  href={tier.ctaHref}
+                >
+                  {tier.ctaLabel}
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
 
         <section className="open-core-card" aria-labelledby="open-core-heading">
           <div className="open-core-head">
@@ -286,51 +325,14 @@ export function PricingPage() {
           />
         </section>
 
-        <section className="pricing-section" aria-labelledby="cloud-tiers-heading">
-          <div className="eyebrow">Managed Control Plane · console.aisaaskit.app</div>
-          <h2 id="cloud-tiers-heading">AISaaS Console Cloud Tiers</h2>
-          <p className="intro">
-            Start free on Hobby. Upgrade when automated FinOps margin protection,
-            24/7 cloud Playwright patrols, weekly multi-LLM GEO visibility and
-            autonomous fleet PRs save more than an hour of engineering time a month.
-          </p>
-
-          <div className="pricing-grid">
-            {CLOUD_TIERS.map((tier) => (
-              <article
-                key={tier.id}
-                className={tier.featured ? 'tier-card featured' : 'tier-card'}
-                aria-labelledby={`tier-${tier.id}`}
-              >
-                <div className="tier-top">
-                  <div className="tier-name-row">
-                    <h3 id={`tier-${tier.id}`}>{tier.name}</h3>
-                    {tier.badge ? (
-                      <span className="tier-badge">{tier.badge}</span>
-                    ) : null}
-                  </div>
-                  <div className="tier-price">
-                    <strong>{tier.price}</strong>
-                    <span>{tier.period}</span>
-                  </div>
-                  <div className="tier-quota">{tier.quota}</div>
-                  <p>{tier.summary}</p>
-                </div>
-                <ul className="tier-features">
-                  {tier.features.map((feat) => (
-                    <li key={feat}>{feat}</li>
-                  ))}
-                </ul>
-                <a
-                  className={tier.featured ? 'button blue tier-cta' : 'button tier-cta'}
-                  href={tier.ctaHref}
-                >
-                  {tier.ctaLabel}
-                </a>
-              </article>
-            ))}
-          </div>
-        </section>
+        <AnswerCard
+          id="pricing-short-answer"
+          variant="capsule"
+          eyebrow="Short answer · Transparent two-layer model"
+          heading="What is free forever vs. managed in Console Cloud?"
+          leadLabel="Short answer:"
+          summary="100% of your app runtime — @aisaaskit/core, @aisaaskit/kit (Stripe & Paddle commerce, Hybrid Credits Ledger, RFC 8058 lifecycle email, Agent Protocol v2, Hosted MCP, edge SEO/GEO), create-aisaaskit templates, the aisaaskit CLI and all 14 official skills — is MIT open-source ($0 forever) with zero vendor lock-in. Optional AISaaS Console Cloud plans start at $0/mo (Hobby), scale to $29/mo (Pro Indie — 70% less than standalone GEO tools), $99/mo (Studio Fleet with 5-seat RBAC, autonomous L1 repair PRs & Karpathy Opportunity Radar) and $399/mo (Enterprise / Self-Hosted), complemented by non-expiring Patrol & Eval Credit Packs ($10 / 250 cr) and Vertical Production Blueprints ($149–$299)."
+        />
 
         <section className="pricing-section" aria-labelledby="addons-heading">
           <div className="eyebrow">On-demand bursts &amp; turn-key starters</div>

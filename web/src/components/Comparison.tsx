@@ -2,62 +2,6 @@ import React from 'react'
 import { version } from '../data/landing.js'
 import { ResponsivePicture } from './ResponsivePicture.js'
 
-const COLUMNS = [
-  'Delivery & Infra',
-  'Commerce & FinOps',
-  'GEO & Lifecycle',
-  '24/7 QA & Evals',
-  'Autonomous Loops',
-] as const
-
-const TOOLS = [
-  [
-    'AISaaS Kit',
-    '/pricing',
-    '$0–$5/mo Cloudflare Workers + portable SQL/S3 adapters',
-    'Stripe & Paddle + Hybrid Credits Ledger (14d introCredits)',
-    '15-rule GEO SSR (qa seo), Opportunity Wiki & RFC 8058 email',
-    'Playwright patrols (?utm_source=qa), qa billing & canary evals',
-    '14 L1–L4 Skills, 4-layer margin alerts & blind-replay evolution',
-  ],
-  [
-    'Cloudflare Agents SDK',
-    'https://developers.cloudflare.com/agents/',
-    'Workers & Durable Objects deployment with Wrangler',
-    'Bring your own Stripe/Paddle webhooks & credit ledger',
-    'Bring your own SSR meta, JSON-LD & email engine',
-    'Define project Playwright suites and release criteria',
-    'Agent tracing and Workers observability logs',
-  ],
-  [
-    'Mastra',
-    'https://mastra.ai/docs/agents/human-in-the-loop',
-    'Agent application framework & cloud/serverless deploy',
-    'Custom SaaS billing, credit buckets & margin tracking',
-    'Manual SEO/GEO schema parity & lifecycle email wiring',
-    'Scorers for agent and workflow outputs',
-    'Trace agent and workflow spans',
-  ],
-  [
-    'Trigger.dev',
-    'https://trigger.dev/docs/ai/evals',
-    'Background task worker orchestration',
-    'Pair with separate web framework & billing database',
-    'Not a web/SSR or GEO acquisition runtime',
-    'Build evaluation runs as background tasks',
-    'Inspect task runs, queues and traces',
-  ],
-  [
-    'Next.js SaaS boilerplate',
-    '',
-    '$45–$120+/mo typical Vercel Pro + Supabase Pro stack',
-    'Basic Stripe subscription template; no FIFO Hybrid Credits',
-    'Manual JSON-LD parity, AI crawler policy & GEO tracking',
-    'Manual Playwright setup; QA traffic often pollutes funnels',
-    'Human-only README; no JSON CLI or L1–L4 self-repair loops',
-  ],
-] as const
-
 const BENCHMARK_COLUMNS = [
   'AISaaS Kit (Cloudflare Workers + D1 + R2)',
   'Traditional Boilerplate (Next.js + Vercel + Supabase/Postgres)',
@@ -115,10 +59,26 @@ const BENCHMARK_ROWS = [
   ],
 ] as const
 
+export function renderInlineCode(text: string): React.ReactNode {
+  if (!text.includes('`')) return text
+  const parts = text.split(/(`[^`]+`)/g)
+  return parts.map((part, idx) =>
+    part.startsWith('`') && part.endsWith('`') && part.length > 2 ? (
+      <code key={idx}>{part.slice(1, -1)}</code>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    ),
+  )
+}
+
 export function Comparison() {
   return (
     <>
-      <section className="section compare benchmark" id="architecture-benchmark">
+      <section
+        className="section compare benchmark"
+        id="architecture-benchmark"
+        data-geo-block="comparison-table"
+      >
         <div className="eyebrow">Unit economics &amp; stack benchmark</div>
         <h2>Why overseas AI SaaS builders switch to Cloudflare Workers + AISaaS Kit</h2>
         <p className="intro">
@@ -151,62 +111,13 @@ export function Comparison() {
                 {cells.map((cell, i) => (
                   <td key={BENCHMARK_COLUMNS[i]}>
                     <span aria-hidden="true">{BENCHMARK_COLUMNS[i]}</span>
-                    {cell}
+                    {renderInlineCode(cell)}
                   </td>
                 ))}
               </tr>
             ))}
           </tbody>
         </table>
-      </section>
-      <section className="section compare">
-        <div className="eyebrow">Ecosystem comparison</div>
-        <h2>How AISaaS Kit compares across the lifecycle</h2>
-        <p className="intro">
-          Agent SDKs handle tool loops; traditional SaaS starters handle basic CRUD
-          and Stripe checkout. AISaaS Kit unifies edge runtime, Hybrid Credits
-          FinOps, 2026 GEO acquisition, Playwright verification and autonomous
-          coding-agent operations in one MIT open-core contract.
-        </p>
-        <table>
-          <caption>
-            Lifecycle coverage by platform category. Integrations and custom modules
-            vary by project.
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">Platform</th>
-              {COLUMNS.map((label) => (
-                <th key={label} scope="col">
-                  {label}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {TOOLS.map(([name, url, ...cells]) => (
-              <tr key={name}>
-                <th scope="row">{url ? <a href={url}>{name}</a> : name}</th>
-                {cells.map((cell, i) => (
-                  <td key={COLUMNS[i]}>
-                    <span aria-hidden="true">{COLUMNS[i]}</span>
-                    {cell}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="sources">
-          Reference guides ·{' '}
-          <a href="https://developers.cloudflare.com/agents/tools/sandbox/">
-            Cloudflare Sandbox
-          </a>{' '}
-          · <a href="https://mastra.ai/docs/evals/overview">Mastra evals</a> ·{' '}
-          <a href="https://trigger.dev/product/human-in-the-loop">
-            Trigger.dev approvals
-          </a>
-        </p>
       </section>
       <section className="section" id="showcase">
         <div className="eyebrow">Production showcase · Live profitable closed loops</div>

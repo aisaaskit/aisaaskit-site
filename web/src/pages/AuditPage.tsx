@@ -376,15 +376,6 @@ export function AuditPage() {
           zero login, zero API keys.
         </p>
 
-        <AnswerCard
-          id="audit-short-answer"
-          variant="capsule"
-          eyebrow="Short answer · Why zero-JS first paint matters in 2026"
-          heading="What makes a SaaS visible to ChatGPT, Claude, Perplexity & Google AI Overviews?"
-          leadLabel="Short answer:"
-          summary="AI answer crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot) prioritize fast, zero-login-wall SSR HTML containing >=60 visible words on first paint, a concise AnswerCard summary, valid Organization/SoftwareApplication/FAQPage JSON-LD in exact parity with visible <details> markup, explicit robots.txt permissions and a clean Markdown /llms.txt index. Client-only <div id='root'></div> SPAs look empty to non-JS crawlers."
-        />
-
         <section className="audit-box" aria-label="Run live URL audit">
           <form
             className="audit-form"
@@ -592,6 +583,17 @@ export function AuditPage() {
             )}
           </section>
         </ResultSpacer>
+
+        <div className="pricing-section audit-geo-capsule">
+          <AnswerCard
+            id="audit-short-answer"
+            variant="capsule"
+            eyebrow="Short answer · Why zero-JS first paint matters in 2026"
+            heading="What makes a SaaS visible to ChatGPT, Claude, Perplexity & Google AI Overviews?"
+            leadLabel="Short answer:"
+            summary="AI answer crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot) prioritize fast, zero-login-wall SSR HTML containing >=60 visible words on first paint, a concise AnswerCard summary, valid Organization/SoftwareApplication/FAQPage JSON-LD in exact parity with visible <details> markup, explicit robots.txt permissions and a clean Markdown /llms.txt index. Client-only <div id='root'></div> SPAs look empty to non-JS crawlers."
+          />
+        </div>
 
         <div className="pricing-section">
           <FaqAccordion

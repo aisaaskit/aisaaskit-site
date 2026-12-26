@@ -47,10 +47,14 @@ export function PackagesPage() {
           eyebrow={`Short answer · MIT TypeScript SDK v${version}`}
           heading="Modular TypeScript SDK & CLI for Cloudflare Workers AI SaaS"
           leadLabel="Short answer:"
-          summary="AISaaS Kit publishes seven MIT npm packages — led by aisaaskit (CLI), @aisaaskit/kit (Workers + D1/R2 runtime, Paddle & Stripe commerce, Hybrid Credits, AI cost guardrails, RFC 8058 email, Agent v2 & edge SEO) and @aisaaskit/core (contracts & exit codes 0..9) — alongside the companion MIT starter repository cloudflare-saas-starter-lite and 14 official coding-agent skills."
+          summary="AISaaS Kit publishes eight MIT npm packages — led by aisaaskit (CLI), @aisaaskit/kit (Workers + D1/R2 runtime, Paddle & Stripe commerce, Hybrid Credits, AI cost guardrails, RFC 8058 email, Agent v2 & edge SEO), @aisaaskit/core (contracts & exit codes 0..9) and @aisaaskit/plugin-patrol — alongside github.com/aisaaskit/kit, the companion MIT starter cloudflare-saas-starter-lite and 14 official coding-agent skills."
         />
         <p className="sources">
-          Direct registry &amp; starter links ·{' '}
+          Direct registry &amp; source links ·{' '}
+          <a href="https://github.com/aisaaskit/kit">
+            GitHub: aisaaskit/kit (MIT Monorepo) ↗
+          </a>{' '}
+          ·{' '}
           <a href="https://www.npmjs.com/package/aisaaskit">
             npm: aisaaskit ↗
           </a>{' '}
@@ -73,10 +77,10 @@ export function PackagesPage() {
             webpSrc="/img/ecosystem-packages.webp"
             width={1280}
             height={720}
-            alt="Isometric illustration of seven modular AISaaS Kit npm packages wired together on a precision circuit grid"
+            alt="Isometric illustration of modular AISaaS Kit npm packages wired together on a precision circuit grid"
           />
           <p className="art-caption">
-            Seven published npm modules &amp; 14 official L1–L4 coding-agent
+            Published MIT npm modules &amp; 14 official L1–L4 coding-agent
             skills
           </p>
         </div>

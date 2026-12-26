@@ -80,7 +80,6 @@ export function SiteHeader({ onDrawerChange, scrimDismissSignal }: SiteHeaderPro
             [
               ['/docs', 'Docs'],
               ['/audit', 'Audit'],
-              ['/packages', 'Packages'],
               ['/playground', 'Playground'],
               ['/pricing', 'Pricing'],
             ] as const
@@ -98,9 +97,6 @@ export function SiteHeader({ onDrawerChange, scrimDismissSignal }: SiteHeaderPro
           </a>
           <a className="ext-link" href="https://github.com/aisaaskit/kit">
             GitHub ↗
-          </a>
-          <a className="npm" href="https://www.npmjs.com/org/aisaaskit">
-            npm ↗
           </a>
           <a className="button dark" href={links[0].href}>
             Quickstart <span>→</span>

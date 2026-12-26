@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import { links } from '../data/landing.js'
 import { usePathname } from '../lib/router.js'
 import { trackSiteEvent } from '../lib/tracker.js'
 import { SiteHeader } from './SiteHeader.js'
@@ -45,36 +44,43 @@ export function Layout({
       />
       <main id="main">{children}</main>
       <footer>
-        <div className="wrap">
-          <a className="brand" href="/">
-            <img src="/mark.png" alt="" width={28} height={21} />
-            AISaaS Kit
-          </a>
-          <nav aria-label="Footer">
-            {links
-              .filter((item) =>
-                [
-                  '/docs',
-                  '/docs/workflows',
-                  '/docs/growth',
-                  '/packages',
-                  '/playground',
-                  '/pricing',
-                  '/audit',
-                ].includes(item.href),
-              )
-              .map((item) => (
-                <a key={item.href} href={item.href}>
-                  {item.title}
-                </a>
-              ))}
-            <a href="https://console.aisaaskit.app">Console ↗</a>
-            <a href="https://github.com/aisaaskit/kit">GitHub ↗</a>
-            <a href="https://www.npmjs.com/org/aisaaskit">npm ↗</a>
-            <a href="/mcp">MCP</a>
+        <div className="wrap footer-grid">
+          <div className="footer-brand">
+            <a className="brand" href="/">
+              <img src="/mark.png" alt="" width={28} height={21} />
+              AISaaS Kit
+            </a>
+            <p>
+              MIT open-core TypeScript SDK, CLI &amp; 14 coding-agent skills for
+              profitable AI SaaS on Cloudflare Workers, D1 and R2.
+            </p>
+            <a className="footer-mail" href="mailto:support@aisaaskit.app">
+              support@aisaaskit.app
+            </a>
+          </div>
+          <nav className="footer-col" aria-label="Product">
+            <div className="footer-heading">Product</div>
+            <a href="/audit">10s GEO Auditor</a>
+            <a href="/pricing">Open-Core &amp; Pricing</a>
+            <a href="/playground">CLI Playground</a>
+            <a href="/packages">Packages &amp; Skills</a>
+            <a href="https://console.aisaaskit.app">Console Cloud ↗</a>
+          </nav>
+          <nav className="footer-col" aria-label="Documentation">
+            <div className="footer-heading">Documentation</div>
+            <a href="/docs">Quickstart</a>
+            <a href="/docs/kit">Kit Runtime</a>
+            <a href="/docs/cli">CLI Reference</a>
+            <a href="/docs/workflows">Agent Workflows</a>
+            <a href="/docs/growth">Growth &amp; GEO</a>
+          </nav>
+          <nav className="footer-col" aria-label="Ecosystem & Machine">
+            <div className="footer-heading">Ecosystem</div>
+            <a href="https://github.com/aisaaskit/kit">GitHub (MIT) ↗</a>
+            <a href="https://www.npmjs.com/org/aisaaskit">npm Registry ↗</a>
+            <a href="/mcp">Hosted MCP</a>
             <a href="/SKILL.md">SKILL.md</a>
             <a href="/llms.txt">llms.txt</a>
-            <a href="mailto:support@aisaaskit.app">support@aisaaskit.app</a>
           </nav>
         </div>
       </footer>
